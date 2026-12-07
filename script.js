@@ -40,11 +40,6 @@ var RT=[
 {r:'مسیر ۵',rg:'چالوس و نوشهر',o:'امیر حسینی',c:49,cv:89},
 {r:'مسیر ۶',rg:'رامسر و تنکابن',o:'سعید نوری',c:45,cv:82}
 ];
-var CO=[
-{tr:'الف — کلیدی',c:42,s:92.5,co:2.1},
-{tr:'ب — توسعه‌پذیر',c:89,s:49.8,co:2.8},
-{tr:'ج — خرد/تنوع',c:156,s:18.3,co:1.9}
-];
 var CH=[
 {n:'سوپرمارکت البرز',ct:'بابل',lo:22,av:12},
 {n:'عمده‌فروش بازار آمل',ct:'آمل',lo:18,av:10},
@@ -100,13 +95,6 @@ var av=(p.pf.s+p.pf.l+p.pf.p)/3;
 var cls=av>=85?'excellent':av>=75?'warning':'critical';
 var sc=av>=85?'#10b981':av>=75?'#f59e0b':'#ef4444';
 return '<div class="perfect-card '+cls+'"><div class="perfect-head"><div><div class="perfect-name">'+p.n+'</div><div class="perfect-city">'+p.r+'</div></div><div class="perfect-score" style="color:'+sc+'">'+fN(av,1)+'</div></div><div class="perfect-rows"><div class="perfect-row"><span class="label">عکس قفسه</span><div class="bar"><span style="width:'+p.pf.s+'%"></span></div><span class="val">'+p.pf.s+'</span></div><div class="perfect-row"><span class="label">چیدمان</span><div class="bar"><span style="width:'+p.pf.l+'%"></span></div><span class="val">'+p.pf.l+'</span></div><div class="perfect-row"><span class="label">ابزار فروش</span><div class="bar"><span style="width:'+p.pf.p+'%"></span></div><span class="val">'+p.pf.p+'</span></div></div></div>';
-}).join('');
-
-document.getElementById('costBody').innerHTML=CO.map(function(c){
-var pct=(c.co/c.s)*100;
-var b=pct<3?'b-green':pct<6?'b-yellow':'b-red';
-var l=pct<3?'بازده بالا':pct<6?'قابل قبول':'نیاز به بهبود';
-return '<tr><td><strong>'+c.tr+'</strong></td><td>'+c.c.toLocaleString('fa-IR')+'</td><td class="money">'+fN(c.s,1)+'</td><td class="money">'+fN(c.co,1)+'</td><td><span style="font-weight:700;color:'+(pct>5?'#dc2626':'#0f172a')+'">'+fN(pct,1)+'٪</span></td><td><span class="badge '+b+'">'+l+'</span></td></tr>';
 }).join('');
 
 document.getElementById('churnBody').innerHTML=CH.map(function(c){
