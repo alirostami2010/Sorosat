@@ -17,15 +17,15 @@
 <button class="tab-btn" data-tab="sales">فروش</button>
 <button class="tab-btn" data-tab="advanced">تحلیل پیشرفته</button>
 <button class="tab-btn" data-tab="forecast">پیش‌بینی</button>
-<button class="tab-btn" data-tab="crm">CRM</button>
-<button class="tab-btn" data-tab="kpi">KPI</button>
+<button class="tab-btn" data-tab="crm">مشتریان</button>
+<button class="tab-btn" data-tab="kpi">شاخص‌ها</button>
 </nav>
 <main>
 
 <section id="dashboard" class="tab-panel active">
 <div class="mini-stat-grid four">
 <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">تحقق هدف فروش</span><span class="mini-delta down">▼۱۲٪</span></div><div class="mini-stat-bottom"><span class="mini-value">۸۷٪</span><span class="mini-bars down"><span style="height:85%"></span><span style="height:75%"></span><span style="height:78%"></span><span style="height:55%"></span><span style="height:45%"></span></span></div></div>
-<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">حاشیه سود ناخالص</span><span class="mini-delta flat">هدف ۱۸٪</span></div><div class="mini-stat-bottom"><span class="mini-value">۱۶.۵٪</span><span class="mini-bars warn"><span style="height:50%"></span><span style="height:60%"></span><span style="height:55%"></span><span style="height:65%"></span><span style="height:70%"></span></span></div></div>
+<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">مشتریان فعال</span><span class="mini-delta flat">هدف ۲۲۰</span></div><div class="mini-stat-bottom"><span class="mini-value">۱۸۶</span><span class="mini-bars warn"><span style="height:50%"></span><span style="height:55%"></span><span style="height:60%"></span><span style="height:65%"></span><span style="height:70%"></span></span></div></div>
 <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">وصول مطالبات</span><span class="mini-delta up">▲۶٪</span></div><div class="mini-stat-bottom"><span class="mini-value">۹۱٪</span><span class="mini-bars up"><span style="height:40%"></span><span style="height:55%"></span><span style="height:65%"></span><span style="height:75%"></span><span style="height:88%"></span></span></div></div>
 <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">نرخ مرجوعی</span><span class="mini-delta down">هدف ۲٪</span></div><div class="mini-stat-bottom"><span class="mini-value">۲.۸٪</span><span class="mini-bars warn"><span style="height:70%"></span><span style="height:62%"></span><span style="height:58%"></span><span style="height:50%"></span><span style="height:42%"></span></span></div></div>
 </div>
@@ -37,29 +37,26 @@
 <div class="card table-wrap"><table><thead><tr><th>شاخص</th><th>هدف</th><th>وضعیت فعلی</th><th>وضعیت</th></tr></thead><tbody>
 <tr><td>مشتریان فعال</td><td>۲۲۰</td><td>۱۸۶</td><td><span class="badge b-yellow">نیاز به اقدام</span></td></tr>
 <tr><td>پوشش ویزیت</td><td>۹۰٪</td><td>۸۴٪</td><td><span class="badge b-yellow">در مسیر</span></td></tr>
-<tr><td>گردش موجودی</td><td>۶ بار در سال</td><td>۵.۲</td><td><span class="badge b-blue">قابل بهبود</span></td></tr>
 <tr><td>مشتری جدید ماه</td><td>۱۵</td><td>۹</td><td><span class="badge b-red">عقب‌تر از هدف</span></td></tr>
-<tr><td>NPS رضایت مشتری</td><td>۵۰+</td><td>۴۲</td><td><span class="badge b-yellow">در مسیر</span></td></tr>
 </tbody></table></div>
 </section>
 
 <section id="sales" class="tab-panel">
-<div class="mini-stat-grid">
-<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">هدف کل فروش</span><span class="mini-delta flat">ماه جاری</span></div><div class="mini-stat-bottom"><span class="mini-value">۱۷۵<span class="unit">B</span></span><span class="mini-bars flat"><span style="height:50%"></span><span style="height:50%"></span><span style="height:50%"></span><span style="height:50%"></span><span style="height:50%"></span></span></div></div>
-<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">فروش محقق شده</span><span class="mini-delta up">▲۴.۲٪</span></div><div class="mini-stat-bottom"><span class="mini-value">۱۶۰.۶<span class="unit">B</span></span><span class="mini-bars up"><span style="height:40%"></span><span style="height:55%"></span><span style="height:50%"></span><span style="height:70%"></span><span style="height:85%"></span></span></div></div>
+<div class="mini-stat-grid" style="grid-template-columns:repeat(5,minmax(0,1fr))">
+<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">هدف کل فروش</span><span class="mini-delta flat">ماه جاری</span></div><div class="mini-stat-bottom"><span class="mini-value">۱۷۵<span class="unit">میلیارد</span></span><span class="mini-bars flat"><span style="height:50%"></span><span style="height:50%"></span><span style="height:50%"></span><span style="height:50%"></span><span style="height:50%"></span></span></div></div>
+<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">فروش محقق</span><span class="mini-delta up">▲۴.۲٪</span></div><div class="mini-stat-bottom"><span class="mini-value">۱۶۰.۶<span class="unit">میلیارد</span></span><span class="mini-bars up"><span style="height:40%"></span><span style="height:55%"></span><span style="height:50%"></span><span style="height:70%"></span><span style="height:85%"></span></span></div></div>
 <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">وصول مطالبات</span><span class="mini-delta up">▲۳.۵٪</span></div><div class="mini-stat-bottom"><span class="mini-value">۹۱٪</span><span class="mini-bars up"><span style="height:55%"></span><span style="height:62%"></span><span style="height:70%"></span><span style="height:78%"></span><span style="height:88%"></span></span></div></div>
 <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">نرخ مرجوعی</span><span class="mini-delta down">هدف ۲٪</span></div><div class="mini-stat-bottom"><span class="mini-value">۲.۷٪</span><span class="mini-bars warn"><span style="height:65%"></span><span style="height:58%"></span><span style="height:52%"></span><span style="height:45%"></span><span style="height:38%"></span></span></div></div>
 <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">ویزیت موفق</span><span class="mini-delta up">▲۸٪</span></div><div class="mini-stat-bottom"><span class="mini-value">۱,۷۹۲</span><span class="mini-bars up"><span style="height:30%"></span><span style="height:45%"></span><span style="height:58%"></span><span style="height:72%"></span><span style="height:90%"></span></span></div></div>
-<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">حاشیه سود ناخالص</span><span class="mini-delta flat">هدف ۱۸٪</span></div><div class="mini-stat-bottom"><span class="mini-value">۱۶.۸٪</span><span class="mini-bars warn"><span style="height:55%"></span><span style="height:62%"></span><span style="height:58%"></span><span style="height:68%"></span><span style="height:72%"></span></span></div></div>
 </div>
 <h2 class="section-title">عملکرد ویزیتورها</h2>
-<div class="card table-wrap"><table><thead><tr><th>رتبه</th><th>ویزیتور</th><th>هدف (B)</th><th>فروش (B)</th><th>تحقق</th><th>تغییر</th><th>وصول</th><th>مرجوعی</th><th>ویزیت</th><th>وضعیت</th></tr></thead><tbody id="salesBody"></tbody></table></div>
+<div class="card table-wrap"><table><thead><tr><th>رتبه</th><th>ویزیتور</th><th>هدف (میلیارد)</th><th>فروش (میلیارد)</th><th>تحقق</th><th>تغییر</th><th>وصول</th><th>مرجوعی</th><th>ویزیت</th><th>وضعیت</th></tr></thead><tbody id="salesBody"></tbody></table></div>
 <div class="grid two-col" style="margin-top:18px">
 <div class="card"><div class="chart-header">هدف در مقابل فروش <span class="sub">میلیارد ریال</span></div><div class="chart-box"><canvas id="targetChart"></canvas></div></div>
-<div class="card tier-overview"><h3>دسته‌بندی A/B/C بازار</h3>
-<div class="tier-item tier-a"><div class="tier-badge">A</div><div class="tier-info"><strong>مشتریان VIP</strong><span>۴۲ مشتری · ۵۸٪ درآمد</span><div class="tier-bar"><span style="width:58%"></span></div></div><div class="tier-pct">۵۸٪</div></div>
-<div class="tier-item tier-b"><div class="tier-badge">B</div><div class="tier-info"><strong>مشتریان توسعه‌پذیر</strong><span>۸۹ مشتری · ۳۱٪ درآمد</span><div class="tier-bar"><span style="width:31%"></span></div></div><div class="tier-pct">۳۱٪</div></div>
-<div class="tier-item tier-c"><div class="tier-badge">C</div><div class="tier-info"><strong>مشتریان خرد</strong><span>۱۵۶ مشتری · ۱۱٪ درآمد</span><div class="tier-bar"><span style="width:11%"></span></div></div><div class="tier-pct">۱۱٪</div></div>
+<div class="card tier-overview"><h3>دسته‌بندی بازار</h3>
+<div class="tier-item tier-a"><div class="tier-badge">الف</div><div class="tier-info"><strong>مشتریان کلیدی</strong><span>۴۲ مشتری · ۵۸٪ درآمد</span><div class="tier-bar"><span style="width:58%"></span></div></div><div class="tier-pct">۵۸٪</div></div>
+<div class="tier-item tier-b"><div class="tier-badge">ب</div><div class="tier-info"><strong>مشتریان توسعه‌پذیر</strong><span>۸۹ مشتری · ۳۱٪ درآمد</span><div class="tier-bar"><span style="width:31%"></span></div></div><div class="tier-pct">۳۱٪</div></div>
+<div class="tier-item tier-c"><div class="tier-badge">ج</div><div class="tier-info"><strong>مشتریان خرد</strong><span>۱۵۶ مشتری · ۱۱٪ درآمد</span><div class="tier-bar"><span style="width:11%"></span></div></div><div class="tier-pct">۱۱٪</div></div>
 </div></div>
 <div class="grid two-col" style="margin-top:14px">
 <div class="card"><div class="chart-header">روند فروش کل منطقه <span class="sub">میلیارد ریال</span></div><div class="chart-box"><canvas id="trendSalesChart"></canvas></div></div>
@@ -71,55 +68,50 @@
 
 <section id="advanced" class="tab-panel">
 <div class="mini-stat-grid four">
-<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">Sell-out</span><span class="mini-delta up">▲۵٪</span></div><div class="mini-stat-bottom"><span class="mini-value">۱۵۱.۲<span class="unit">B</span></span><span class="mini-bars up"><span style="height:40%"></span><span style="height:52%"></span><span style="height:65%"></span><span style="height:75%"></span><span style="height:85%"></span></span></div></div>
-<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">Perfect Store</span><span class="mini-delta flat">هدف ۸۵</span></div><div class="mini-stat-bottom"><span class="mini-value">۸۰.۶</span><span class="mini-bars warn"><span style="height:60%"></span><span style="height:68%"></span><span style="height:72%"></span><span style="height:75%"></span><span style="height:80%"></span></span></div></div>
-<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">Cost-to-Serve</span><span class="mini-delta up">▲۰.۴-</span></div><div class="mini-stat-bottom"><span class="mini-value">۴.۷٪</span><span class="mini-bars up"><span style="height:70%"></span><span style="height:62%"></span><span style="height:55%"></span><span style="height:48%"></span><span style="height:40%"></span></span></div></div>
+<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">فروش به مصرف‌کننده</span><span class="mini-delta up">▲۵٪</span></div><div class="mini-stat-bottom"><span class="mini-value">۱۵۱.۲<span class="unit">میلیارد</span></span><span class="mini-bars up"><span style="height:40%"></span><span style="height:52%"></span><span style="height:65%"></span><span style="height:75%"></span><span style="height:85%"></span></span></div></div>
+<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">استاندارد قفسه</span><span class="mini-delta flat">هدف ۸۵</span></div><div class="mini-stat-bottom"><span class="mini-value">۸۰.۶</span><span class="mini-bars warn"><span style="height:60%"></span><span style="height:68%"></span><span style="height:72%"></span><span style="height:75%"></span><span style="height:80%"></span></span></div></div>
+<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">هزینه خدمات</span><span class="mini-delta up">▲ بهبود</span></div><div class="mini-stat-bottom"><span class="mini-value">۴.۷٪</span><span class="mini-bars up"><span style="height:70%"></span><span style="height:62%"></span><span style="height:55%"></span><span style="height:48%"></span><span style="height:40%"></span></span></div></div>
 <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">در خطر ریزش</span><span class="mini-delta down">هشدار</span></div><div class="mini-stat-bottom"><span class="mini-value">۵</span><span class="mini-bars down"><span style="height:35%"></span><span style="height:45%"></span><span style="height:55%"></span><span style="height:65%"></span><span style="height:75%"></span></span></div></div>
 </div>
+
 <div class="grid two-col" style="margin-top:18px">
 <div class="card health-card">
 <div class="health-ring"><svg width="130" height="130" viewBox="0 0 130 130"><circle cx="65" cy="65" r="55" fill="none" stroke="#eef2f7" stroke-width="10"/><circle cx="65" cy="65" r="55" fill="none" stroke="url(#hg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="345.6" stroke-dashoffset="48.4"/><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#14b8a6"/><stop offset="100%" stop-color="#0d9488"/></linearGradient></defs></svg><div class="health-ring-inner"><div><div class="health-score">۸۶</div><div class="health-label">از ۱۰۰</div></div></div></div>
-<div class="health-info"><h3>شاخص سلامت منطقه</h3><p>ترکیب وزنی ۶ KPI اصلی</p><div class="health-breakdown"><div class="health-bd-row"><span>فروش</span><strong>۸۷</strong></div><div class="health-bd-row"><span>حاشیه سود</span><strong>۹۲</strong></div><div class="health-bd-row"><span>وصول</span><strong>۹۱</strong></div><div class="health-bd-row"><span>مرجوعی</span><strong>۷۱</strong></div><div class="health-bd-row"><span>مشتری فعال</span><strong>۸۵</strong></div><div class="health-bd-row"><span>ویزیت</span><strong>۸۴</strong></div></div></div>
+<div class="health-info"><h3>شاخص سلامت منطقه</h3><p>ترکیب وزنی شاخص‌های کلیدی</p><div class="health-breakdown"><div class="health-bd-row"><span>فروش</span><strong>۸۷</strong></div><div class="health-bd-row"><span>وصول</span><strong>۹۱</strong></div><div class="health-bd-row"><span>مرجوعی</span><strong>۷۱</strong></div><div class="health-bd-row"><span>مشتری فعال</span><strong>۸۵</strong></div><div class="health-bd-row"><span>ویزیت</span><strong>۸۴</strong></div></div></div>
 </div>
 <div class="card"><div class="chart-header">بینش‌های خودکار</div><div class="insights">
-<div class="insight danger">۲ ویزیتور با گپ Sell-in vs Sell-out بالای ۱۰٪ — کالا در انبار فروشگاه‌ها رسوب کرده</div>
+<div class="insight danger">۲ ویزیتور با گپ فروش به فروشگاه و مصرف‌کننده بالای ۱۰٪ — کالا در انبار فروشگاه‌ها رسوب کرده</div>
 <div class="insight warn">۵ مشتری در معرض ریزش — سکوت خرید بالاتر از ۱.۵ برابر عادت</div>
 <div class="insight success">نرخ وصول مطالبات ۳.۵٪ بهبود یافته — بهترین عملکرد ۳ ماه اخیر</div>
-<div class="insight info">Perfect Store در ساری ۹۱.۵ — الگوی قابل تکرار</div>
-<div class="insight warn">مرجوعی رامسر و تنکابن ۴.۱٪ — بالاتر از آستانه</div>
+<div class="insight info">استاندارد قفسه در ساری ۹۱.۵ — الگوی قابل تکرار در سایر مناطق</div>
+<div class="insight warn">مرجوعی رامسر و تنکابن ۴.۱٪ — بالاتر از آستانه مجاز</div>
 </div></div>
 </div>
-<h2 class="section-title">Sell-in vs Sell-out</h2>
-<div class="card table-wrap"><table><thead><tr><th>ویزیتور</th><th>منطقه</th><th>Sell-in</th><th>Sell-out</th><th>گپ</th><th>گپ٪</th><th>وضعیت</th></tr></thead><tbody id="sellinBody"></tbody></table></div>
-<h2 class="section-title">Perfect Store</h2>
+
+<h2 class="section-title">تحلیل گردش کالا — فروش به فروشگاه و مصرف‌کننده</h2>
+<div class="card table-wrap"><table><thead><tr><th>ویزیتور</th><th>منطقه</th><th>فروش به فروشگاه</th><th>فروش به مصرف‌کننده</th><th>گپ</th><th>گپ٪</th><th>وضعیت</th></tr></thead><tbody id="sellinBody"></tbody></table></div>
+
+<h2 class="section-title">اجرای استاندارد قفسه</h2>
 <div class="perfect-grid" id="perfectGrid"></div>
-<h2 class="section-title">Cost-to-Serve</h2>
-<div class="card table-wrap"><table><thead><tr><th>دسته</th><th>تعداد</th><th>فروش</th><th>هزینه</th><th>هزینه/فروش</th><th>حاشیه خالص</th><th>بازده</th></tr></thead><tbody id="costBody"></tbody></table></div>
-<h2 class="section-title">Churn Prediction</h2>
+
+<h2 class="section-title">هزینه خدمات هر دسته مشتری</h2>
+<div class="card table-wrap"><table><thead><tr><th>دسته</th><th>تعداد</th><th>فروش</th><th>هزینه</th><th>هزینه/فروش</th><th>بازده</th></tr></thead><tbody id="costBody"></tbody></table></div>
+
+<h2 class="section-title">پیش‌بینی ریزش مشتری</h2>
 <div class="card table-wrap"><table><thead><tr><th>مشتری</th><th>شهر</th><th>آخرین خرید</th><th>عادت خرید</th><th>نسبت</th><th>سطح ریسک</th><th>اقدام</th></tr></thead><tbody id="churnBody"></tbody></table></div>
-<h2 class="section-title">قیمت‌گذاری پویا</h2>
-<div class="card"><div class="pricing-list" id="pricingList"></div></div>
 </section>
 
 <section id="forecast" class="tab-panel">
 <div class="mini-stat-grid four">
-<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">پیش‌بینی اسفند</span><span class="mini-delta up">▲۳۷٪</span></div><div class="mini-stat-bottom"><span class="mini-value">۲۲۰<span class="unit">B</span></span><span class="mini-bars up"><span style="height:30%"></span><span style="height:42%"></span><span style="height:58%"></span><span style="height:72%"></span><span style="height:92%"></span></span></div></div>
+<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">پیش‌بینی اسفند</span><span class="mini-delta up">▲۳۷٪</span></div><div class="mini-stat-bottom"><span class="mini-value">۲۲۰<span class="unit">میلیارد</span></span><span class="mini-bars up"><span style="height:30%"></span><span style="height:42%"></span><span style="height:58%"></span><span style="height:72%"></span><span style="height:92%"></span></span></div></div>
 <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">اوج فصلی</span><span class="mini-delta flat">نوروز</span></div><div class="mini-stat-bottom"><span class="mini-value">۲.۲×</span><span class="mini-bars warn"><span style="height:45%"></span><span style="height:50%"></span><span style="height:60%"></span><span style="height:70%"></span><span style="height:95%"></span></span></div></div>
 <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">رشد سالانه</span><span class="mini-delta up">▲۱۴٪</span></div><div class="mini-stat-bottom"><span class="mini-value">+۱۴٪</span><span class="mini-bars up"><span style="height:40%"></span><span style="height:50%"></span><span style="height:62%"></span><span style="height:75%"></span><span style="height:88%"></span></span></div></div>
-<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">LTV/CAC</span><span class="mini-delta up">عالی</span></div><div class="mini-stat-bottom"><span class="mini-value">۴.۲×</span><span class="mini-bars up"><span style="height:55%"></span><span style="height:62%"></span><span style="height:70%"></span><span style="height:78%"></span><span style="height:90%"></span></span></div></div>
+<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">دقت پیش‌بینی</span><span class="mini-delta up">▲۲٪</span></div><div class="mini-stat-bottom"><span class="mini-value">۹۲٪</span><span class="mini-bars up"><span style="height:70%"></span><span style="height:75%"></span><span style="height:82%"></span><span style="height:85%"></span><span style="height:90%"></span></span></div></div>
 </div>
 <div class="grid two-col" style="margin-top:18px">
 <div class="card"><div class="chart-header">ضریب فصلی مازندران</div><div class="chart-box"><canvas id="seasonChart"></canvas></div></div>
-<div class="card"><div class="chart-header">پیش‌بینی فروش</div><div class="chart-box"><canvas id="forecastChart"></canvas></div></div>
+<div class="card"><div class="chart-header">پیش‌بینی فروش <span class="sub">میلیارد ریال</span></div><div class="chart-box"><canvas id="forecastChart"></canvas></div></div>
 </div>
-<div class="grid two-col" style="margin-top:14px">
-<div class="card"><div class="chart-header">قیف فروش</div><div class="funnel" id="funnelBody"></div></div>
-<div class="card"><div class="chart-header">شاخص‌های کلیدی مشتری</div>
-<div class="tier-item"><div class="tier-badge" style="background:#ccfbf1;color:#0f766e">LTV</div><div class="tier-info"><strong>ارزش طول عمر مشتری</strong><span>میانگین ۲۸.۵ میلیون تومان</span></div><div class="tier-pct">۲۸.۵M</div></div>
-<div class="tier-item"><div class="tier-badge" style="background:#fef3c7;color:#92400e">CAC</div><div class="tier-info"><strong>هزینه جذب مشتری</strong><span>میانگین ۶.۸ میلیون تومان</span></div><div class="tier-pct">۶.۸M</div></div>
-<div class="tier-item"><div class="tier-badge" style="background:#dcfce7;color:#166534">NPS</div><div class="tier-info"><strong>رضایت مشتری</strong><span>۴۲ — قابل بهبود تا ۵۰</span></div><div class="tier-pct">۴۲</div></div>
-<div class="tier-item"><div class="tier-badge" style="background:#dbeafe;color:#1e40af">Churn</div><div class="tier-info"><strong>نرخ ریزش ماهانه</strong><span>هدف: زیر ۵٪</span></div><div class="tier-pct">۶.۲٪</div></div>
-</div></div>
 </section>
 
 <section id="crm" class="tab-panel">
@@ -147,13 +139,12 @@
 </section>
 
 <section id="kpi" class="tab-panel">
-<h2 class="section-title">جدول KPI و وزن‌دهی</h2>
-<div class="card table-wrap"><table><thead><tr><th>KPI</th><th>هدف</th><th>عملکرد فعلی</th><th>پیشرفت</th><th>وزن</th><th>وضعیت</th></tr></thead><tbody>
-<tr><td>فروش ریالی</td><td>۱۰۰٪</td><td>۸۷٪</td><td><div class="progress danger"><span style="width:87%"></span></div></td><td>۲۵٪</td><td><span class="badge b-red">نیاز به اقدام</span></td></tr>
-<tr><td>حاشیه سود ناخالص</td><td>۱۸٪</td><td>۱۶.۵٪</td><td><div class="progress warn"><span style="width:92%"></span></div></td><td>۲۰٪</td><td><span class="badge b-yellow">در مسیر</span></td></tr>
-<tr><td>وصول مطالبات</td><td>۹۵٪</td><td>۹۱٪</td><td><div class="progress warn"><span style="width:91%"></span></div></td><td>۲۰٪</td><td><span class="badge b-yellow">در مسیر</span></td></tr>
-<tr><td>نرخ مرجوعی</td><td>زیر ۲٪</td><td>۲.۸٪</td><td><div class="progress danger"><span style="width:71%"></span></div></td><td>۱۵٪</td><td><span class="badge b-red">نیاز به اقدام</span></td></tr>
-<tr><td>مشتری فعال</td><td>۲۲۰</td><td>۱۸۶</td><td><div class="progress warn"><span style="width:85%"></span></div></td><td>۱۰٪</td><td><span class="badge b-yellow">در مسیر</span></td></tr>
+<h2 class="section-title">جدول شاخص‌های کلیدی و وزن‌دهی</h2>
+<div class="card table-wrap"><table><thead><tr><th>شاخص</th><th>هدف</th><th>عملکرد فعلی</th><th>پیشرفت</th><th>وزن</th><th>وضعیت</th></tr></thead><tbody>
+<tr><td>فروش ریالی</td><td>۱۰۰٪</td><td>۸۷٪</td><td><div class="progress danger"><span style="width:87%"></span></div></td><td>۳۰٪</td><td><span class="badge b-red">نیاز به اقدام</span></td></tr>
+<tr><td>وصول مطالبات</td><td>۹۵٪</td><td>۹۱٪</td><td><div class="progress warn"><span style="width:91%"></span></div></td><td>۲۵٪</td><td><span class="badge b-yellow">در مسیر</span></td></tr>
+<tr><td>نرخ مرجوعی</td><td>زیر ۲٪</td><td>۲.۸٪</td><td><div class="progress danger"><span style="width:71%"></span></div></td><td>۲۰٪</td><td><span class="badge b-red">نیاز به اقدام</span></td></tr>
+<tr><td>مشتری فعال</td><td>۲۲۰</td><td>۱۸۶</td><td><div class="progress warn"><span style="width:85%"></span></div></td><td>۱۵٪</td><td><span class="badge b-yellow">در مسیر</span></td></tr>
 <tr><td>پوشش ویزیت</td><td>۹۰٪</td><td>۸۴٪</td><td><div class="progress"><span style="width:93%"></span></div></td><td>۱۰٪</td><td><span class="badge b-green">خوب</span></td></tr>
 </tbody></table></div>
 </section>
