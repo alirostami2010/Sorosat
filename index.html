@@ -1,400 +1,14 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>داشبورد مدیریت منطقه | آجیل و خشکبار</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<style>
-  :root {
-    --bg: #f5f7fa;
-    --bg-accent: #eef2f7;
-    --card: #ffffff;
-    --text: #0f172a;
-    --muted: #64748b;
-    --muted-2: #94a3b8;
-    --brand: #0d9488;
-    --brand-dark: #0f766e;
-    --brand-light: #ccfbf1;
-    --amber: #f59e0b;
-    --danger: #ef4444;
-    --success: #10b981;
-    --line: #e2e8f0;
-    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
-    --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.07);
-    --radius-lg: 18px;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: 'Vazirmatn', Tahoma, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
-  }
-  body::before {
-    content: '';
-    position: fixed; inset: 0;
-    background:
-      radial-gradient(circle at 100% 0%, rgba(13, 148, 136, 0.08), transparent 45%),
-      radial-gradient(circle at 0% 100%, rgba(245, 158, 11, 0.05), transparent 40%);
-    pointer-events: none; z-index: 0;
-  }
-  .app { max-width: 1320px; margin: 0 auto; padding: 0 24px 40px; position: relative; z-index: 1; }
-  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0 18px; margin-bottom: 8px; }
-  .brand { display: flex; align-items: center; gap: 14px; }
-  .brand-logo {
-    width: 46px; height: 46px; border-radius: 13px;
-    background: linear-gradient(135deg, #0d9488, #14b8a6);
-    display: grid; place-items: center; color: #fff;
-    font-weight: 800; font-size: 20px;
-    box-shadow: 0 6px 16px rgba(13, 148, 136, 0.28);
-  }
-  .brand-text h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
-  .brand-text p { margin: 0; font-size: 12px; color: var(--muted); }
-  .live-dot {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: #fff; padding: 8px 14px; border-radius: 999px;
-    border: 1px solid var(--line); box-shadow: var(--shadow-sm);
-    font-weight: 500; font-size: 13px;
-  }
-  .live-dot::before {
-    content: ''; width: 8px; height: 8px; border-radius: 50%;
-    background: var(--success); box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
-    animation: pulse 2s infinite;
-  }
-  @keyframes pulse {
-    0%, 100% { box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15); }
-    50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0.05); }
-  }
-  .tabs {
-    display: flex; gap: 6px; background: #fff; padding: 6px;
-    border-radius: 14px; border: 1px solid var(--line);
-    box-shadow: var(--shadow-sm); margin-bottom: 22px;
-    overflow-x: auto; scrollbar-width: none;
-  }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tab-btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 10px 18px; border: 0; background: transparent;
-    color: var(--muted); font-family: inherit; font-size: 14px; font-weight: 600;
-    cursor: pointer; border-radius: 10px; transition: all 0.2s ease; white-space: nowrap;
-  }
-  .tab-btn:hover { background: var(--bg-accent); color: var(--text); }
-  .tab-btn.active {
-    background: var(--brand); color: #fff;
-    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
-  }
-  .tab-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }
-  .tab-panel { display: none; animation: fadeIn 0.35s ease; }
-  .tab-panel.active { display: block; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-  .grid { display: grid; gap: 14px; }
-  .two-col { grid-template-columns: 1.3fr 1fr; }
-  .card {
-    background: var(--card); border: 1px solid var(--line);
-    border-radius: var(--radius-lg); padding: 20px;
-    box-shadow: var(--shadow-sm); transition: box-shadow 0.2s ease;
-  }
-  .card:hover { box-shadow: var(--shadow-md); }
-
-  /* ======== MINI KPI STATS ======== */
-  .mini-stat-grid {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 10px;
-  }
-  .mini-stat-grid.four {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .mini-stat {
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 11px 13px;
-    position: relative;
-    overflow: hidden;
-    transition: box-shadow 0.15s, transform 0.15s;
-    box-shadow: var(--shadow-sm);
-  }
-  .mini-stat:hover {
-    box-shadow: var(--shadow-md);
-    transform: translateY(-1px);
-  }
-  .mini-stat::before {
-    content: '';
-    position: absolute;
-    top: 0; right: 0;
-    width: 100%; height: 2px;
-    background: linear-gradient(90deg, var(--brand), var(--amber));
-    opacity: 0.6;
-  }
-  .mini-stat-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 5px;
-  }
-  .mini-label {
-    font-size: 11.5px;
-    color: var(--muted);
-    font-weight: 500;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .mini-delta {
-    font-size: 10.5px;
-    font-weight: 700;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-  .mini-delta.up { color: var(--success); }
-  .mini-delta.down { color: var(--danger); }
-  .mini-delta.flat { color: var(--muted); }
-  .mini-stat-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 8px;
-  }
-  .mini-value {
-    font-size: 19px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-    font-variant-numeric: tabular-nums;
-  }
-  .mini-value .unit {
-    font-size: 11px;
-    font-weight: 500;
-    color: var(--muted);
-    margin-right: 2px;
-  }
-  .spark {
-    width: 56px;
-    height: 24px;
-    flex-shrink: 0;
-    opacity: 0.9;
-  }
-
-  .section-title {
-    margin: 22px 0 14px; font-size: 15px; font-weight: 700;
-    display: flex; align-items: center; gap: 8px;
-  }
-  .section-title::before {
-    content: ''; width: 4px; height: 16px; border-radius: 2px;
-    background: linear-gradient(180deg, var(--brand), var(--amber));
-  }
-  .chart-box { position: relative; height: 280px; }
-  .chart-header { font-size: 13.5px; font-weight: 700; margin-bottom: 12px; color: var(--text); }
-  .chart-header .sub { font-size: 11.5px; font-weight: 500; color: var(--muted); margin-right: 6px; }
-
-  .table-wrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; min-width: 900px; }
-  th, td {
-    text-align: right; padding: 11px 10px; border-bottom: 1px solid var(--line);
-    font-size: 13px; vertical-align: middle;
-  }
-  th {
-    color: var(--muted); font-weight: 600; font-size: 11.5px;
-    background: #f8fafc; letter-spacing: 0.03em;
-  }
-  tr:last-child td { border-bottom: 0; }
-  tbody tr { transition: background 0.15s ease; }
-  tbody tr:hover { background: #f8fafc; }
-
-  /* ======== TOP ROW (rank #1) ======== */
-  tbody tr.top-row {
-    background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 50%, #fffbeb 100%);
-    position: relative;
-  }
-  tbody tr.top-row:hover {
-    background: linear-gradient(90deg, #fef3c7 0%, #fde68a 60%, #fef3c7 100%);
-  }
-  tbody tr.top-row td:first-child {
-    box-shadow: inset -3px 0 0 0 #f59e0b;
-  }
-  tbody tr.top-row .salesperson-name {
-    color: #78350f;
-    font-weight: 800;
-  }
-  tbody tr.top-row .salesperson-region {
-    color: #a16207;
-  }
-  .crown-icon {
-    display: inline-block;
-    width: 13px; height: 13px;
-    fill: #d97706;
-    vertical-align: -2px;
-    margin-right: 4px;
-  }
-  tbody tr.top-row .progress {
-    background: rgba(245, 158, 11, 0.25);
-  }
-  tbody tr.top-row .progress > span {
-    background: linear-gradient(90deg, #fbbf24, #d97706);
-    box-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
-  }
-
-  .badge {
-    display: inline-flex; align-items: center; gap: 5px;
-    padding: 3px 10px; border-radius: 999px;
-    font-size: 11.5px; font-weight: 600; white-space: nowrap;
-  }
-  .badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-  .b-green { background: #dcfce7; color: #166534; }
-  .b-yellow { background: #fef3c7; color: #92400e; }
-  .b-red { background: #fee2e2; color: #991b1b; }
-  .b-blue { background: #dbeafe; color: #1e40af; }
-  .b-gray { background: #f1f5f9; color: #475569; }
-  .progress { height: 7px; background: #eef2f7; border-radius: 999px; overflow: hidden; min-width: 80px; }
-  .progress > span {
-    display: block; height: 100%; border-radius: 999px;
-    background: linear-gradient(90deg, #14b8a6, var(--brand));
-    transition: width 0.6s ease;
-  }
-  .progress.warn > span { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
-  .progress.danger > span { background: linear-gradient(90deg, #f87171, #ef4444); }
-
-  .rank-badge {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 26px; height: 26px; border-radius: 50%;
-    font-weight: 800; font-size: 12px; color: #fff;
-  }
-  .rank-1 { background: linear-gradient(135deg, #fbbf24, #d97706); box-shadow: 0 3px 8px rgba(245, 158, 11, 0.4); }
-  .rank-2 { background: linear-gradient(135deg, #cbd5e1, #94a3b8); }
-  .rank-3 { background: linear-gradient(135deg, #d97706, #b45309); }
-  .rank-other { background: #e2e8f0; color: #475569; }
-
-  .delta-up { color: #059669; font-weight: 700; font-size: 12px; }
-  .delta-down { color: #dc2626; font-weight: 700; font-size: 12px; }
-  .delta-flat { color: #64748b; font-weight: 700; font-size: 12px; }
-
-  /* ======== TIER ======== */
-  .tier-overview h3 { font-size: 13.5px; margin: 0 0 12px; font-weight: 700; }
-  .tier-item {
-    display: flex; align-items: center; gap: 10px;
-    padding: 10px 12px; border-radius: 10px;
-    background: #f8fafc; margin-bottom: 8px;
-    border: 1px solid #eef2f7;
-  }
-  .tier-item:last-child { margin-bottom: 0; }
-  .tier-badge {
-    width: 32px; height: 32px; border-radius: 8px;
-    display: grid; place-items: center; font-weight: 800; font-size: 13px;
-    flex-shrink: 0;
-  }
-  .tier-a .tier-badge { background: #fee2e2; color: #991b1b; }
-  .tier-b .tier-badge { background: #fef3c7; color: #92400e; }
-  .tier-c .tier-badge { background: #dbeafe; color: #1e40af; }
-  .tier-info { flex: 1; min-width: 0; }
-  .tier-info strong { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 1px; }
-  .tier-info span { font-size: 11px; color: var(--muted); }
-  .tier-bar { height: 4px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 5px; }
-  .tier-bar span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--brand), #14b8a6); }
-  .tier-pct { font-size: 14px; font-weight: 800; color: var(--text); }
-
-  /* ======== ROUTES GRID ======== */
-  .routes-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-  }
-  .route-card {
-    display: flex; align-items: center; gap: 10px;
-    padding: 11px 13px; border-radius: 11px;
-    background: #fff; border: 1px solid var(--line);
-    box-shadow: var(--shadow-sm);
-    transition: box-shadow 0.15s, transform 0.15s;
-  }
-  .route-card:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
-  .route-icon {
-    width: 30px; height: 30px; border-radius: 8px;
-    background: var(--brand-light); color: var(--brand-dark);
-    display: grid; place-items: center; flex-shrink: 0;
-  }
-  .route-icon svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; }
-  .route-info { flex: 1; min-width: 0; }
-  .route-info strong { font-size: 12px; display: block; line-height: 1.4; }
-  .route-info span { font-size: 10.5px; color: var(--muted); }
-  .route-pct {
-    font-size: 11.5px; font-weight: 700;
-    padding: 3px 8px; border-radius: 999px;
-    background: #e0f2fe; color: #0369a1;
-    flex-shrink: 0;
-  }
-
-  .salesperson-name { font-weight: 700; font-size: 13px; }
-  .salesperson-region { font-size: 11px; color: var(--muted); margin-top: 1px; }
-  .money { font-weight: 600; font-variant-numeric: tabular-nums; font-size: 12.5px; }
-
-  form.crm-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .crm-form-header {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line);
-  }
-  .crm-form-header h3 { margin: 0; font-size: 14px; font-weight: 700; }
-  .crm-form-header span { font-size: 11.5px; color: var(--muted); }
-  input, select, textarea {
-    width: 100%; padding: 9px 13px; border: 1px solid var(--line);
-    border-radius: 10px; font-family: inherit; font-size: 13.5px;
-    background: #fff; color: var(--text);
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
-  }
-  input:focus, select:focus, textarea:focus {
-    outline: none; border-color: var(--brand);
-    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
-  }
-  input::placeholder, textarea::placeholder { color: var(--muted-2); }
-  textarea { min-height: 40px; resize: vertical; font-family: inherit; }
-  .btn {
-    border: 0; padding: 9px 16px; border-radius: 10px;
-    font-family: inherit; font-size: 13.5px; font-weight: 600;
-    cursor: pointer; transition: all 0.15s ease;
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  }
-  .btn-primary {
-    background: var(--brand); color: #fff;
-    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.22);
-  }
-  .btn-primary:hover {
-    background: var(--brand-dark); transform: translateY(-1px);
-    box-shadow: 0 6px 16px rgba(13, 148, 136, 0.3);
-  }
-  .btn-link {
-    background: transparent; border: 0; color: var(--danger);
-    cursor: pointer; font-family: inherit; font-size: 12.5px;
-    font-weight: 500; padding: 5px 9px; border-radius: 6px;
-    transition: background 0.15s ease;
-  }
-  .btn-link:hover { background: #fee2e2; }
-  .muted { color: var(--muted); }
-
-  @media (max-width: 1200px) {
-    .mini-stat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .mini-stat-grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .routes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (max-width: 900px) {
-    .two-col { grid-template-columns: 1fr; }
-    form.crm-form { grid-template-columns: 1fr 1fr; }
-  }
-  @media (max-width: 640px) {
-    .app { padding: 0 14px 30px; }
-    .brand-text h1 { font-size: 16px; }
-    .mini-stat-grid, .mini-stat-grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .routes-grid { grid-template-columns: 1fr; }
-    form.crm-form { grid-template-columns: 1fr; }
-    .card { padding: 16px; border-radius: 14px; }
-    .spark { width: 46px; }
-  }
-</style>
 </head>
 <body>
 <div class="app">
@@ -403,704 +17,198 @@
       <div class="brand-logo">م</div>
       <div class="brand-text">
         <h1>داشبورد مدیریت منطقه</h1>
-        <p>آجیل و خشکبار · منطقه مرکزی</p>
+        <p>آجیل و خشکبار · استان مازندران</p>
       </div>
     </div>
     <div class="live-dot">فعال</div>
   </header>
 
   <nav class="tabs">
-    <button class="tab-btn active" data-tab="dashboard">
-      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
-      داشبورد
-    </button>
-    <button class="tab-btn" data-tab="sales">
-      <svg viewBox="0 0 24 24"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>
-      فروش
-    </button>
-    <button class="tab-btn" data-tab="crm">
-      <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-      CRM مشتریان
-    </button>
-    <button class="tab-btn" data-tab="kpi">
-      <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
-      جدول KPI
-    </button>
+    <button class="tab-btn active" data-tab="dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>داشبورد</button>
+    <button class="tab-btn" data-tab="sales"><svg viewBox="0 0 24 24"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>فروش</button>
+    <button class="tab-btn" data-tab="advanced"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v6M12 17v6M4.22 4.22l4.24 4.24M15.54 15.54l4.24 4.24M1 12h6M17 12h6M4.22 19.78l4.24-4.24M15.54 8.46l4.24-4.24"/></svg>تحلیل پیشرفته</button>
+    <button class="tab-btn" data-tab="forecast"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>پیش‌بینی</button>
+    <button class="tab-btn" data-tab="crm"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>CRM</button>
+    <button class="tab-btn" data-tab="kpi"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>KPI</button>
   </nav>
 
   <main>
-    <!-- ============ DASHBOARD ============ -->
     <section id="dashboard" class="tab-panel active">
       <div class="mini-stat-grid four">
-        <div class="mini-stat">
-          <div class="mini-stat-top">
-            <span class="mini-label">تحقق هدف فروش</span>
-            <span class="mini-delta down">▼۱۲٪</span>
-          </div>
-          <div class="mini-stat-bottom">
-            <span class="mini-value">۸۷٪</span>
-            <svg class="spark" viewBox="0 0 80 24" preserveAspectRatio="none">
-              <polyline points="0,6 16,10 32,9 48,14 64,12 80,19 L80,24 L0,24 Z" fill="rgba(239,68,68,0.12)" stroke="none"/>
-              <polyline points="0,6 16,10 32,9 48,14 64,12 80,19" fill="none" stroke="#ef4444" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-        </div>
-        <div class="mini-stat">
-          <div class="mini-stat-top">
-            <span class="mini-label">حاشیه سود ناخالص</span>
-            <span class="mini-delta flat">هدف ۱۸٪</span>
-          </div>
-          <div class="mini-stat-bottom">
-            <span class="mini-value">۱۶.۵٪</span>
-            <svg class="spark" viewBox="0 0 80 24" preserveAspectRatio="none">
-              <polyline points="0,14 16,12 32,13 48,10 64,11 80,9" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-        </div>
-        <div class="mini-stat">
-          <div class="mini-stat-top">
-            <span class="mini-label">وصول مطالبات</span>
-            <span class="mini-delta up">▲۶٪</span>
-          </div>
-          <div class="mini-stat-bottom">
-            <span class="mini-value">۹۱٪</span>
-            <svg class="spark" viewBox="0 0 80 24" preserveAspectRatio="none">
-              <polyline points="0,18 16,15 32,13 48,12 64,9 80,6 L80,24 L0,24 Z" fill="rgba(16,185,129,0.12)" stroke="none"/>
-              <polyline points="0,18 16,15 32,13 48,12 64,9 80,6" fill="none" stroke="#10b981" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-        </div>
-        <div class="mini-stat">
-          <div class="mini-stat-top">
-            <span class="mini-label">نرخ مرجوعی</span>
-            <span class="mini-delta down">هدف ۲٪</span>
-          </div>
-          <div class="mini-stat-bottom">
-            <span class="mini-value">۲.۸٪</span>
-            <svg class="spark" viewBox="0 0 80 24" preserveAspectRatio="none">
-              <polyline points="0,8 16,11 32,10 48,13 64,14 80,16" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-        </div>
+        <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">تحقق هدف فروش</span><span class="mini-delta down">▼۱۲٪</span></div><div class="mini-stat-bottom"><span class="mini-value">۸۷٪</span><span class="mini-bars down"><span style="height:85%"></span><span style="height:75%"></span><span style="height:78%"></span><span style="height:55%"></span><span style="height:45%"></span></span></div></div>
+        <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">حاشیه سود ناخالص</span><span class="mini-delta flat">هدف ۱۸٪</span></div><div class="mini-stat-bottom"><span class="mini-value">۱۶.۵٪</span><span class="mini-bars warn"><span style="height:50%"></span><span style="height:60%"></span><span style="height:55%"></span><span style="height:65%"></span><span style="height:70%"></span></span></div></div>
+        <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">وصول مطالبات</span><span class="mini-delta up">▲۶٪</span></div><div class="mini-stat-bottom"><span class="mini-value">۹۱٪</span><span class="mini-bars up"><span style="height:40%"></span><span style="height:55%"></span><span style="height:65%"></span><span style="height:75%"></span><span style="height:88%"></span></span></div></div>
+        <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">نرخ مرجوعی</span><span class="mini-delta down">هدف ۲٪</span></div><div class="mini-stat-bottom"><span class="mini-value">۲.۸٪</span><span class="mini-bars warn"><span style="height:70%"></span><span style="height:62%"></span><span style="height:58%"></span><span style="height:50%"></span><span style="height:42%"></span></span></div></div>
       </div>
-
-      <div class="grid two-col" style="margin-top:18px;">
-        <div class="card">
-          <div class="chart-header">روند فروش</div>
-          <div class="chart-box"><canvas id="salesChart"></canvas></div>
-        </div>
-        <div class="card">
-          <div class="chart-header">سهم کانال‌های فروش</div>
-          <div class="chart-box"><canvas id="channelChart"></canvas></div>
-        </div>
+      <div class="grid two-col" style="margin-top:18px">
+        <div class="card"><div class="chart-header">روند فروش</div><div class="chart-box"><canvas id="salesChart"></canvas></div></div>
+        <div class="card"><div class="chart-header">سهم کانال‌های فروش</div><div class="chart-box"><canvas id="channelChart"></canvas></div></div>
       </div>
-
       <h2 class="section-title">وضعیت سریع منطقه</h2>
       <div class="card table-wrap">
-        <table>
-          <thead><tr><th>شاخص</th><th>هدف</th><th>وضعیت فعلی</th><th>وضعیت</th></tr></thead>
-          <tbody>
-            <tr><td>مشتریان فعال</td><td>۲۲۰</td><td>۱۸۶</td><td><span class="badge b-yellow">نیاز به اقدام</span></td></tr>
-            <tr><td>پوشش ویزیت</td><td>۹۰٪</td><td>۸۴٪</td><td><span class="badge b-yellow">در مسیر</span></td></tr>
-            <tr><td>گردش موجودی</td><td>۶ بار در سال</td><td>۵.۲</td><td><span class="badge b-blue">قابل بهبود</span></td></tr>
-            <tr><td>مشتری جدید ماه</td><td>۱۵</td><td>۹</td><td><span class="badge b-red">عقب‌تر از هدف</span></td></tr>
-          </tbody>
-        </table>
+        <table><thead><tr><th>شاخص</th><th>هدف</th><th>وضعیت فعلی</th><th>وضعیت</th></tr></thead>
+        <tbody>
+          <tr><td>مشتریان فعال</td><td>۲۲۰</td><td>۱۸۶</td><td><span class="badge b-yellow">نیاز به اقدام</span></td></tr>
+          <tr><td>پوشش ویزیت</td><td>۹۰٪</td><td>۸۴٪</td><td><span class="badge b-yellow">در مسیر</span></td></tr>
+          <tr><td>گردش موجودی</td><td>۶ بار در سال</td><td>۵.۲</td><td><span class="badge b-blue">قابل بهبود</span></td></tr>
+          <tr><td>مشتری جدید ماه</td><td>۱۵</td><td>۹</td><td><span class="badge b-red">عقب‌تر از هدف</span></td></tr>
+          <tr><td>NPS رضایت مشتری</td><td>۵۰+</td><td>۴۲</td><td><span class="badge b-yellow">در مسیر</span></td></tr>
+        </tbody></table>
       </div>
     </section>
 
-    <!-- ============ SALES ============ -->
     <section id="sales" class="tab-panel">
       <div class="mini-stat-grid">
-        <div class="mini-stat">
-          <div class="mini-stat-top">
-            <span class="mini-label">هدف کل فروش</span>
-            <span class="mini-delta flat">ماه جاری</span>
-          </div>
-          <div class="mini-stat-bottom">
-            <span class="mini-value">۱۷۵<span class="unit">B</span></span>
-            <svg class="spark" viewBox="0 0 80 24" preserveAspectRatio="none">
-              <polyline points="0,12 80,12" fill="none" stroke="#3b82f6" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3 3"/>
-            </svg>
-          </div>
-        </div>
-        <div class="mini-stat">
-          <div class="mini-stat-top">
-            <span class="mini-label">فروش محقق شده</span>
-            <span class="mini-delta up">▲۴.۲٪</span>
-          </div>
-          <div class="mini-stat-bottom">
-            <span class="mini-value">۱۶۰.۶<span class="unit">B</span></span>
-            <svg class="spark" viewBox="0 0 80 24" preserveAspectRatio="none">
-              <polyline points="0,18 16,15 32,16 48,11 64,9 80,6 L80,24 L0,24 Z" fill="rgba(13,148,136,0.12)" stroke="none"/>
-              <polyline points="0,18 16,15 32,16 48,11 64,9 80,6" fill="none" stroke="#0d9488" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-        </div>
-        <div class="mini-stat">
-          <div class="mini-stat-top">
-            <span class="mini-label">وصول مطالبات</span>
-            <span class="mini-delta up">▲۳.۵٪</span>
-          </div>
-          <div class="mini-stat-bottom">
-            <span class="mini-value">۹۱٪</span>
-            <svg class="spark" viewBox="0 0 80 24" preserveAspectRatio="none">
-              <polyline points="0,16 16,14 32,13 48,11 64,9 80,7" fill="none" stroke="#10b981" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-        </div>
-        <div class="mini-stat">
-          <div class="mini-stat-top">
-            <span class="mini-label">نرخ مرجوعی</span>
-            <span class="mini-delta down">هدف ۲٪</span>
-          </div>
-          <div class="mini-stat-bottom">
-            <span class="mini-value">۲.۷٪</span>
-            <svg class="spark" viewBox="0 0 80 24" preserveAspectRatio="none">
-              <polyline points="0,9 16,11 32,10 48,13 64,14 80,17" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-        </div>
-        <div class="mini-stat">
-          <div class="mini-stat-top">
-            <span class="mini-label">ویزیت موفق</span>
-            <span class="mini-delta up">▲۸٪</span>
-          </div>
-          <div class="mini-stat-bottom">
-            <span class="mini-value">۱,۷۹۲</span>
-            <svg class="spark" viewBox="0 0 80 24" preserveAspectRatio="none">
-              <polyline points="0,17 16,14 32,12 48,10 64,8 80,5 L80,24 L0,24 Z" fill="rgba(13,148,136,0.12)" stroke="none"/>
-              <polyline points="0,17 16,14 32,12 48,10 64,8 80,5" fill="none" stroke="#0d9488" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-        </div>
-        <div class="mini-stat">
-          <div class="mini-stat-top">
-            <span class="mini-label">حاشیه سود ناخالص</span>
-            <span class="mini-delta flat">هدف ۱۸٪</span>
-          </div>
-          <div class="mini-stat-bottom">
-            <span class="mini-value">۱۶.۸٪</span>
-            <svg class="spark" viewBox="0 0 80 24" preserveAspectRatio="none">
-              <polyline points="0,13 16,11 32,12 48,10 64,11 80,9" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-        </div>
+        <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">هدف کل فروش</span><span class="mini-delta flat">ماه جاری</span></div><div class="mini-stat-bottom"><span class="mini-value">۱۷۵<span class="unit">B</span></span><span class="mini-bars flat"><span style="height:50%"></span><span style="height:50%"></span><span style="height:50%"></span><span style="height:50%"></span><span style="height:50%"></span></span></div></div>
+        <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">فروش محقق شده</span><span class="mini-delta up">▲۴.۲٪</span></div><div class="mini-stat-bottom"><span class="mini-value">۱۶۰.۶<span class="unit">B</span></span><span class="mini-bars up"><span style="height:40%"></span><span style="height:55%"></span><span style="height:50%"></span><span style="height:70%"></span><span style="height:85%"></span></span></div></div>
+        <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">وصول مطالبات</span><span class="mini-delta up">▲۳.۵٪</span></div><div class="mini-stat-bottom"><span class="mini-value">۹۱٪</span><span class="mini-bars up"><span style="height:55%"></span><span style="height:62%"></span><span style="height:70%"></span><span style="height:78%"></span><span style="height:88%"></span></span></div></div>
+        <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">نرخ مرجوعی</span><span class="mini-delta down">هدف ۲٪</span></div><div class="mini-stat-bottom"><span class="mini-value">۲.۷٪</span><span class="mini-bars warn"><span style="height:65%"></span><span style="height:58%"></span><span style="height:52%"></span><span style="height:45%"></span><span style="height:38%"></span></span></div></div>
+        <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">ویزیت موفق</span><span class="mini-delta up">▲۸٪</span></div><div class="mini-stat-bottom"><span class="mini-value">۱,۷۹۲</span><span class="mini-bars up"><span style="height:30%"></span><span style="height:45%"></span><span style="height:58%"></span><span style="height:72%"></span><span style="height:90%"></span></span></div></div>
+        <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">حاشیه سود ناخالص</span><span class="mini-delta flat">هدف ۱۸٪</span></div><div class="mini-stat-bottom"><span class="mini-value">۱۶.۸٪</span><span class="mini-bars warn"><span style="height:55%"></span><span style="height:62%"></span><span style="height:58%"></span><span style="height:68%"></span><span style="height:72%"></span></span></div></div>
       </div>
-
       <h2 class="section-title">عملکرد ویزیتورها</h2>
       <div class="card table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>رتبه</th>
-              <th>ویزیتور</th>
-              <th>هدف (B)</th>
-              <th>فروش (B)</th>
-              <th>تحقق</th>
-              <th>تغییر</th>
-              <th>وصول</th>
-              <th>مرجوعی</th>
-              <th>ویزیت</th>
-              <th>وضعیت</th>
-            </tr>
-          </thead>
-          <tbody id="salesBody"></tbody>
-        </table>
+        <table><thead><tr><th>رتبه</th><th>ویزیتور</th><th>هدف (B)</th><th>فروش (B)</th><th>تحقق</th><th>تغییر</th><th>وصول</th><th>مرجوعی</th><th>ویزیت</th><th>وضعیت</th></tr></thead><tbody id="salesBody"></tbody></table>
       </div>
-
-      <div class="grid two-col" style="margin-top:18px;">
-        <div class="card">
-          <div class="chart-header">هدف در مقابل فروش <span class="sub">میلیارد ریال</span></div>
-          <div class="chart-box"><canvas id="targetChart"></canvas></div>
-        </div>
-        <div class="card tier-overview">
-          <h3>دسته‌بندی A/B/C بازار</h3>
-          <div class="tier-item tier-a">
-            <div class="tier-badge">A</div>
-            <div class="tier-info">
-              <strong>مشتریان VIP (کلیدی)</strong>
-              <span>۴۲ مشتری · ۵۸٪ درآمد</span>
-              <div class="tier-bar"><span style="width:58%"></span></div>
-            </div>
-            <div class="tier-pct">۵۸٪</div>
-          </div>
-          <div class="tier-item tier-b">
-            <div class="tier-badge">B</div>
-            <div class="tier-info">
-              <strong>مشتریان توسعه‌پذیر</strong>
-              <span>۸۹ مشتری · ۳۱٪ درآمد</span>
-              <div class="tier-bar"><span style="width:31%"></span></div>
-            </div>
-            <div class="tier-pct">۳۱٪</div>
-          </div>
-          <div class="tier-item tier-c">
-            <div class="tier-badge">C</div>
-            <div class="tier-info">
-              <strong>مشتریان خرد / تنوع</strong>
-              <span>۱۵۶ مشتری · ۱۱٪ درآمد</span>
-              <div class="tier-bar"><span style="width:11%"></span></div>
-            </div>
-            <div class="tier-pct">۱۱٪</div>
-          </div>
+      <div class="grid two-col" style="margin-top:18px">
+        <div class="card"><div class="chart-header">هدف در مقابل فروش <span class="sub">میلیارد ریال</span></div><div class="chart-box"><canvas id="targetChart"></canvas></div></div>
+        <div class="card tier-overview"><h3>دسته‌بندی A/B/C بازار</h3>
+          <div class="tier-item tier-a"><div class="tier-badge">A</div><div class="tier-info"><strong>مشتریان VIP (کلیدی)</strong><span>۴۲ مشتری · ۵۸٪ درآمد</span><div class="tier-bar"><span style="width:58%"></span></div></div><div class="tier-pct">۵۸٪</div></div>
+          <div class="tier-item tier-b"><div class="tier-badge">B</div><div class="tier-info"><strong>مشتریان توسعه‌پذیر</strong><span>۸۹ مشتری · ۳۱٪ درآمد</span><div class="tier-bar"><span style="width:31%"></span></div></div><div class="tier-pct">۳۱٪</div></div>
+          <div class="tier-item tier-c"><div class="tier-badge">C</div><div class="tier-info"><strong>مشتریان خرد / تنوع</strong><span>۱۵۶ مشتری · ۱۱٪ درآمد</span><div class="tier-bar"><span style="width:11%"></span></div></div><div class="tier-pct">۱۱٪</div></div>
         </div>
       </div>
-
-      <div class="grid two-col" style="margin-top:14px;">
-        <div class="card">
-          <div class="chart-header">روند فروش کل منطقه <span class="sub">میلیارد ریال</span></div>
-          <div class="chart-box"><canvas id="trendSalesChart"></canvas></div>
-        </div>
-        <div class="card">
-          <div class="chart-header">ترکیب فروش محصولات</div>
-          <div class="chart-box"><canvas id="productChart"></canvas></div>
-        </div>
+      <div class="grid two-col" style="margin-top:14px">
+        <div class="card"><div class="chart-header">روند فروش کل منطقه <span class="sub">میلیارد ریال</span></div><div class="chart-box"><canvas id="trendSalesChart"></canvas></div></div>
+        <div class="card"><div class="chart-header">ترکیب فروش محصولات</div><div class="chart-box"><canvas id="productChart"></canvas></div></div>
       </div>
-
       <h2 class="section-title">مناطق و مسیرهای تحت پوشش</h2>
       <div class="routes-grid" id="routesList"></div>
     </section>
 
-    <!-- ============ CRM ============ -->
-    <section id="crm" class="tab-panel">
+    <section id="advanced" class="tab-panel">
       <div class="mini-stat-grid four">
-        <div class="mini-stat">
-          <div class="mini-stat-top">
-            <span class="mini-label">کل مشتریان</span>
-            <span class="mini-delta flat">در منطقه</span>
+        <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">Sell-out (به مصرف‌کننده)</span><span class="mini-delta up">▲۵٪</span></div><div class="mini-stat-bottom"><span class="mini-value">۱۵۱.۲<span class="unit">B</span></span><span class="mini-bars up"><span style="height:40%"></span><span style="height:52%"></span><span style="height:65%"></span><span style="height:75%"></span><span style="height:85%"></span></span></div></div>
+        <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">Perfect Store (میانگین)</span><span class="mini-delta flat">هدف ۸۵</span></div><div class="mini-stat-bottom"><span class="mini-value">۸۰.۶</span><span class="mini-bars warn"><span style="height:60%"></span><span style="height:68%"></span><span style="height:72%"></span><span style="height:75%"></span><span style="height:80%"></span></span></div></div>
+        <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">Cost-to-Serve</span><span class="mini-delta up">▲۰.۴-</span></div><div class="mini-stat-bottom"><span class="mini-value">۴.۷٪</span><span class="mini-bars up"><span style="height:70%"></span><span style="height:62%"></span><span style="height:55%"></span><span style="height:48%"></span><span style="height:40%"></span></span></div></div>
+        <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">مشتری در خطر ریزش</span><span class="mini-delta down">هشدار</span></div><div class="mini-stat-bottom"><span class="mini-value">۵</span><span class="mini-bars down"><span style="height:35%"></span><span style="height:45%"></span><span style="height:55%"></span><span style="height:65%"></span><span style="height:75%"></span></span></div></div>
+      </div>
+      <div class="grid two-col" style="margin-top:18px">
+        <div class="card health-card">
+          <div class="health-ring">
+            <svg width="130" height="130" viewBox="0 0 130 130">
+              <circle cx="65" cy="65" r="55" fill="none" stroke="#eef2f7" stroke-width="10"/>
+              <circle cx="65" cy="65" r="55" fill="none" stroke="url(#hg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="345.6" stroke-dashoffset="48.4"/>
+              <defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#14b8a6"/><stop offset="100%" stop-color="#0d9488"/></linearGradient></defs>
+            </svg>
+            <div class="health-ring-inner"><div><div class="health-score">۸۶</div><div class="health-label">از ۱۰۰</div></div></div>
           </div>
-          <div class="mini-stat-bottom">
-            <span class="mini-value" id="crmTotal">۰</span>
+          <div class="health-info">
+            <h3>شاخص سلامت منطقه</h3>
+            <p>ترکیب وزنی ۶ KPI اصلی. بالای ۸۵ یعنی در مسیر — زیر ۷۰ نیاز فوری به اقدام.</p>
+            <div class="health-breakdown">
+              <div class="health-bd-row"><span>فروش</span><strong>۸۷</strong></div>
+              <div class="health-bd-row"><span>حاشیه سود</span><strong>۹۲</strong></div>
+              <div class="health-bd-row"><span>وصول</span><strong>۹۱</strong></div>
+              <div class="health-bd-row"><span>مرجوعی</span><strong>۷۱</strong></div>
+              <div class="health-bd-row"><span>مشتری فعال</span><strong>۸۵</strong></div>
+              <div class="health-bd-row"><span>ویزیت</span><strong>۸۴</strong></div>
+            </div>
           </div>
         </div>
-        <div class="mini-stat">
-          <div class="mini-stat-top">
-            <span class="mini-label">مشتریان فعال</span>
-            <span class="mini-delta up">▲فعال</span>
-          </div>
-          <div class="mini-stat-bottom">
-            <span class="mini-value" id="crmActive">۰</span>
-          </div>
-        </div>
-        <div class="mini-stat">
-          <div class="mini-stat-top">
-            <span class="mini-label">پتانسیل بالا</span>
-            <span class="mini-delta flat">۷۰+</span>
-          </div>
-          <div class="mini-stat-bottom">
-            <span class="mini-value" id="crmHigh">۰</span>
-          </div>
-        </div>
-        <div class="mini-stat">
-          <div class="mini-stat-top">
-            <span class="mini-label">نیازمند وصول</span>
-            <span class="mini-delta down">بدهکار</span>
-          </div>
-          <div class="mini-stat-bottom">
-            <span class="mini-value" id="crmOverdue">۰</span>
+        <div class="card">
+          <div class="chart-header">بینش‌های خودکار</div>
+          <div class="insights">
+            <div class="insight danger">۲ ویزیتور (کریمی و نوری) با گپ Sell-in vs Sell-out بالای ۱۰٪ — کالا در انبار فروشگاه‌ها رسوب کرده، ریسک مرجوعی و بی‌اعتمادی.</div>
+            <div class="insight warn">۵ مشتری در معرض ریزش — سکوت خرید بالاتر از ۱.۵ برابر عادت. اقدام فوری ویزیتور لازم است.</div>
+            <div class="insight success">نرخ وصول مطالبات ۳.۵٪ بهبود یافته — بهترین عملکرد ۳ ماه اخیر.</div>
+            <div class="insight info">Perfect Store در منطقه ساری ۹۱.۵ — الگوی قابل تکرار برای سایر مناطق.</div>
+            <div class="insight warn">مرجوعی رامسر و تنکابن ۴.۱٪ — بالاتر از آستانه. بررسی شرایط نگهداری و زمان‌بندی ارسال.</div>
           </div>
         </div>
       </div>
-
-      <div class="card" style="margin-top:16px;">
-        <div class="crm-form-header">
-          <h3>افزودن مشتری جدید</h3>
-          <span>فیلدهای ستاره‌دار الزامی هستند</span>
-        </div>
-        <form id="customerForm" class="crm-form">
-          <input name="name" placeholder="نام مشتری *" required />
-          <select name="type">
-            <option>خشکبارفروشی</option>
-            <option>سوپرمارکت</option>
-            <option>هایپر</option>
-            <option>عمده‌فروش</option>
-            <option>رستوران/کافه</option>
-            <option>آنلاین</option>
-          </select>
-          <input name="city" placeholder="شهر / محله" />
-          <input name="phone" placeholder="تلفن" />
-          <select name="status">
-            <option>جدید</option>
-            <option>در مذاکره</option>
-            <option>فعال</option>
-            <option>بدهکار</option>
-            <option>غیرفعال</option>
-          </select>
-          <input name="potential" type="number" min="0" max="100" value="50" placeholder="پتانسیل ۰ تا ۱۰۰" />
-          <input name="next" placeholder="اقدام بعدی" />
-          <textarea name="notes" placeholder="یادداشت کوتاه"></textarea>
-          <button class="btn btn-primary" type="submit">
-            <svg viewBox="0 0 24 24" style="width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.5;"><path d="M12 5v14M5 12h14"/></svg>
-            افزودن مشتری
-          </button>
-        </form>
+      <h2 class="section-title">Sell-in vs Sell-out — تحلیل گردش کالا</h2>
+      <div class="card table-wrap">
+        <table><thead><tr><th>ویزیتور</th><th>منطقه</th><th>Sell-in (B)</th><th>Sell-out (B)</th><th>گپ (B)</th><th>گپ٪</th><th>وضعیت</th></tr></thead><tbody id="sellinBody"></tbody></table>
       </div>
+      <h2 class="section-title">Perfect Store — امتیاز اجرای استاندارد در قفسه</h2>
+      <div class="perfect-grid" id="perfectGrid"></div>
+      <h2 class="section-title">Cost-to-Serve — سود واقعی هر دسته مشتری</h2>
+      <div class="card table-wrap">
+        <table><thead><tr><th>دسته</th><th>تعداد مشتری</th><th>فروش (B)</th><th>هزینه سرویس (B)</th><th>هزینه/فروش</th><th>حاشیه خالص</th><th>بازده</th></tr></thead><tbody id="costBody"></tbody></table>
+      </div>
+      <h2 class="section-title">Churn Prediction — پیش‌بینی ریزش مشتری</h2>
+      <div class="card table-wrap">
+        <table><thead><tr><th>مشتری</th><th>شهر</th><th>آخرین خرید</th><th>عادت خرید</th><th>نسبت</th><th>سطح ریسک</th><th>اقدام پیشنهادی</th></tr></thead><tbody id="churnBody"></tbody></table>
+      </div>
+      <h2 class="section-title">قیمت‌گذاری پویا — کف، جاری، سقف</h2>
+      <div class="card"><div class="pricing-list" id="pricingList"></div></div>
+    </section>
 
-      <div class="card table-wrap" style="margin-top:16px;">
-        <table>
-          <thead>
-            <tr><th>مشتری</th><th>نوع</th><th>شهر</th><th>تلفن</th><th>وضعیت</th><th>پتانسیل</th><th>اقدام بعدی</th><th></th></tr>
-          </thead>
-          <tbody id="crmBody"></tbody>
-        </table>
+    <section id="forecast" class="tab-panel">
+      <div class="mini-stat-grid four">
+        <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">پیش‌بینی اسفند</span><span class="mini-delta up">▲۳۷٪</span></div><div class="mini-stat-bottom"><span class="mini-value">۲۲۰<span class="unit">B</span></span><span class="mini-bars up"><span style="height:30%"></span><span style="height:42%"></span><span style="height:58%"></span><span style="height:72%"></span><span style="height:92%"></span></span></div></div>
+        <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">اوج فصلی</span><span class="mini-delta flat">نوروز</span></div><div class="mini-stat-bottom"><span class="mini-value">۲.۲×</span><span class="mini-bars warn"><span style="height:45%"></span><span style="height:50%"></span><span style="height:60%"></span><span style="height:70%"></span><span style="height:95%"></span></span></div></div>
+        <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">رشد سالانه</span><span class="mini-delta up">▲۱۴٪</span></div><div class="mini-stat-bottom"><span class="mini-value">+۱۴٪</span><span class="mini-bars up"><span style="height:40%"></span><span style="height:50%"></span><span style="height:62%"></span><span style="height:75%"></span><span style="height:88%"></span></span></div></div>
+        <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">LTV / CAC</span><span class="mini-delta up">عالی</span></div><div class="mini-stat-bottom"><span class="mini-value">۴.۲×</span><span class="mini-bars up"><span style="height:55%"></span><span style="height:62%"></span><span style="height:70%"></span><span style="height:78%"></span><span style="height:90%"></span></span></div></div>
+      </div>
+      <div class="grid two-col" style="margin-top:18px">
+        <div class="card"><div class="chart-header">ضریب فصلی مازندران <span class="sub">۱۲ ماه</span></div><div class="chart-box"><canvas id="seasonChart"></canvas></div></div>
+        <div class="card"><div class="chart-header">پیش‌بینی فروش <span class="sub">واقعی + پیش‌بینی</span></div><div class="chart-box"><canvas id="forecastChart"></canvas></div></div>
+      </div>
+      <div class="grid two-col" style="margin-top:14px">
+        <div class="card"><div class="chart-header">قیف فروش — تبدیل سرنخ به مشتری</div><div class="funnel" id="funnelBody"></div></div>
+        <div class="card"><div class="chart-header">شاخص‌های کلیدی مشتری</div>
+          <div class="tier-item"><div class="tier-badge" style="background:#ccfbf1;color:#0f766e">LTV</div><div class="tier-info"><strong>ارزش طول عمر مشتری</strong><span>میانگین ۲۸.۵ میلیون تومان</span></div><div class="tier-pct">۲۸.۵M</div></div>
+          <div class="tier-item"><div class="tier-badge" style="background:#fef3c7;color:#92400e">CAC</div><div class="tier-info"><strong>هزینه جذب مشتری</strong><span>میانگین ۶.۸ میلیون تومان</span></div><div class="tier-pct">۶.۸M</div></div>
+          <div class="tier-item"><div class="tier-badge" style="background:#dcfce7;color:#166534">NPS</div><div class="tier-info"><strong>رضایت مشتری</strong><span>۴۲ — قابل بهبود تا ۵۰</span></div><div class="tier-pct">۴۲</div></div>
+          <div class="tier-item"><div class="tier-badge" style="background:#dbeafe;color:#1e40af">Churn</div><div class="tier-info"><strong>نرخ ریزش ماهانه</strong><span>هدف: زیر ۵٪</span></div><div class="tier-pct">۶.۲٪</div></div>
+        </div>
       </div>
     </section>
 
-    <!-- ============ KPI ============ -->
+    <section id="crm" class="tab-panel">
+      <div class="mini-stat-grid four">
+        <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">کل مشتریان</span><span class="mini-delta flat">در منطقه</span></div><div class="mini-stat-bottom"><span class="mini-value" id="crmTotal">۰</span></div></div>
+        <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">مشتریان فعال</span><span class="mini-delta up">▲فعال</span></div><div class="mini-stat-bottom"><span class="mini-value" id="crmActive">۰</span></div></div>
+        <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">پتانسیل بالا</span><span class="mini-delta flat">۷۰+</span></div><div class="mini-stat-bottom"><span class="mini-value" id="crmHigh">۰</span></div></div>
+        <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">نیازمند وصول</span><span class="mini-delta down">بدهکار</span></div><div class="mini-stat-bottom"><span class="mini-value" id="crmOverdue">۰</span></div></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <div class="crm-form-header"><h3>افزودن مشتری جدید</h3><span>فیلدهای ستاره‌دار الزامی هستند</span></div>
+        <form id="customerForm" class="crm-form">
+          <input name="name" placeholder="نام مشتری *" required>
+          <select name="type"><option>خشکبارفروشی</option><option>سوپرمارکت</option><option>هایپر</option><option>عمده‌فروش</option><option>رستوران/کافه</option><option>آنلاین</option></select>
+          <input name="city" placeholder="شهر / محله">
+          <input name="phone" placeholder="تلفن">
+          <select name="status"><option>جدید</option><option>در مذاکره</option><option>فعال</option><option>بدهکار</option><option>غیرفعال</option></select>
+          <input name="potential" type="number" min="0" max="100" value="50" placeholder="پتانسیل ۰ تا ۱۰۰">
+          <input name="next" placeholder="اقدام بعدی">
+          <textarea name="notes" placeholder="یادداشت کوتاه"></textarea>
+          <button class="btn btn-primary" type="submit">افزودن مشتری</button>
+        </form>
+      </div>
+      <div class="card table-wrap" style="margin-top:16px">
+        <table><thead><tr><th>مشتری</th><th>نوع</th><th>شهر</th><th>تلفن</th><th>وضعیت</th><th>پتانسیل</th><th>اقدام بعدی</th><th></th></tr></thead><tbody id="crmBody"></tbody></table>
+      </div>
+    </section>
+
     <section id="kpi" class="tab-panel">
       <h2 class="section-title">جدول KPI و وزن‌دهی</h2>
       <div class="card table-wrap">
-        <table>
-          <thead><tr><th>KPI</th><th>هدف</th><th>عملکرد فعلی</th><th>پیشرفت</th><th>وزن</th><th>وضعیت</th></tr></thead>
-          <tbody>
-            <tr><td>فروش ریالی</td><td>۱۰۰٪</td><td>۸۷٪</td><td><div class="progress danger"><span style="width:87%"></span></div></td><td>۲۵٪</td><td><span class="badge b-red">نیاز به اقدام</span></td></tr>
-            <tr><td>حاشیه سود ناخالص</td><td>۱۸٪</td><td>۱۶.۵٪</td><td><div class="progress warn"><span style="width:92%"></span></div></td><td>۲۰٪</td><td><span class="badge b-yellow">در مسیر</span></td></tr>
-            <tr><td>وصول مطالبات</td><td>۹۵٪</td><td>۹۱٪</td><td><div class="progress warn"><span style="width:91%"></span></div></td><td>۲۰٪</td><td><span class="badge b-yellow">در مسیر</span></td></tr>
-            <tr><td>نرخ مرجوعی</td><td>زیر ۲٪</td><td>۲.۸٪</td><td><div class="progress danger"><span style="width:71%"></span></div></td><td>۱۵٪</td><td><span class="badge b-red">نیاز به اقدام</span></td></tr>
-            <tr><td>مشتری فعال</td><td>۲۲۰</td><td>۱۸۶</td><td><div class="progress warn"><span style="width:85%"></span></div></td><td>۱۰٪</td><td><span class="badge b-yellow">در مسیر</span></td></tr>
-            <tr><td>پوشش ویزیت</td><td>۹۰٪</td><td>۸۴٪</td><td><div class="progress"><span style="width:93%"></span></div></td><td>۱۰٪</td><td><span class="badge b-green">خوب</span></td></tr>
-          </tbody>
-        </table>
+        <table><thead><tr><th>KPI</th><th>هدف</th><th>عملکرد فعلی</th><th>پیشرفت</th><th>وزن</th><th>وضعیت</th></tr></thead>
+        <tbody>
+          <tr><td>فروش ریالی</td><td>۱۰۰٪</td><td>۸۷٪</td><td><div class="progress danger"><span style="width:87%"></span></div></td><td>۲۵٪</td><td><span class="badge b-red">نیاز به اقدام</span></td></tr>
+          <tr><td>حاشیه سود ناخالص</td><td>۱۸٪</td><td>۱۶.۵٪</td><td><div class="progress warn"><span style="width:92%"></span></div></td><td>۲۰٪</td><td><span class="badge b-yellow">در مسیر</span></td></tr>
+          <tr><td>وصول مطالبات</td><td>۹۵٪</td><td>۹۱٪</td><td><div class="progress warn"><span style="width:91%"></span></div></td><td>۲۰٪</td><td><span class="badge b-yellow">در مسیر</span></td></tr>
+          <tr><td>نرخ مرجوعی</td><td>زیر ۲٪</td><td>۲.۸٪</td><td><div class="progress danger"><span style="width:71%"></span></div></td><td>۱۵٪</td><td><span class="badge b-red">نیاز به اقدام</span></td></tr>
+          <tr><td>مشتری فعال</td><td>۲۲۰</td><td>۱۸۶</td><td><div class="progress warn"><span style="width:85%"></span></div></td><td>۱۰٪</td><td><span class="badge b-yellow">در مسیر</span></td></tr>
+          <tr><td>پوشش ویزیت</td><td>۹۰٪</td><td>۸۴٪</td><td><div class="progress"><span style="width:93%"></span></div></td><td>۱۰٪</td><td><span class="badge b-green">خوب</span></td></tr>
+        </tbody></table>
       </div>
     </section>
   </main>
 </div>
-
-<script>
-  const tabButtons = document.querySelectorAll('.tab-btn');
-  const panels = document.querySelectorAll('.tab-panel');
-  let salesChartsInitialized = false;
-
-  tabButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      tabButtons.forEach((b) => b.classList.remove('active'));
-      panels.forEach((p) => p.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById(btn.dataset.tab).classList.add('active');
-      if (btn.dataset.tab === 'sales' && !salesChartsInitialized) {
-        setTimeout(initSalesCharts, 40);
-      }
-    });
-  });
-
-  Chart.defaults.font.family = 'Vazirmatn, Tahoma, sans-serif';
-  Chart.defaults.color = '#64748b';
-  Chart.defaults.font.size = 12;
-
-  // Dashboard charts
-  new Chart(document.getElementById('salesChart'), {
-    type: 'line',
-    data: {
-      labels: ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور'],
-      datasets: [{
-        label: 'فروش (میلیون تومان)',
-        data: [820, 910, 880, 1040, 980, 1120],
-        borderColor: '#0d9488',
-        backgroundColor: (ctx) => {
-          const g = ctx.chart.ctx.createLinearGradient(0,0,0,280);
-          g.addColorStop(0,'rgba(13,148,136,0.22)');
-          g.addColorStop(1,'rgba(13,148,136,0)');
-          return g;
-        },
-        fill: true, tension: 0.4, borderWidth: 2.5,
-        pointRadius: 4, pointHoverRadius: 7,
-        pointBackgroundColor: '#0d9488', pointBorderColor: '#fff', pointBorderWidth: 2
-      }]
-    },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      plugins: {
-        legend: { rtl: true, textDirection: 'rtl', labels: { boxWidth: 10, boxHeight: 10, usePointStyle: true } },
-        tooltip: { backgroundColor: '#0f172a', padding: 12, cornerRadius: 8 }
-      },
-      scales: {
-        y: { ticks: { callback: (v) => v.toLocaleString('fa-IR') }, grid: { color: '#f1f5f9' }, border: { display: false } },
-        x: { ticks: { maxRotation: 0 }, grid: { display: false }, border: { display: false } }
-      }
-    }
-  });
-
-  new Chart(document.getElementById('channelChart'), {
-    type: 'doughnut',
-    data: {
-      labels: ['خشکبارفروشی','سوپرمارکت','عمده‌فروش','آنلاین'],
-      datasets: [{
-        data: [42,28,20,10],
-        backgroundColor: ['#0d9488','#14b8a6','#f59e0b','#3b82f6'],
-        borderWidth: 4, borderColor: '#fff', hoverOffset: 6
-      }]
-    },
-    options: {
-      responsive: true, maintainAspectRatio: false, cutout: '65%',
-      plugins: { legend: { position: 'bottom', rtl: true, textDirection: 'rtl', labels: { padding: 12, boxWidth: 10, boxHeight: 10, usePointStyle: true } } }
-    }
-  });
-
-  // Sales data
-  const salespeople = [
-    { name: 'علی رضایی', region: 'شمال تهران', route: 'مسیر ۱', target: 35, achieved: 38.2, collection: 96, returns: 1.6, visits: 356, prev: 102 },
-    { name: 'حسین موسوی', region: 'شرق تهران', route: 'مسیر ۲', target: 32, achieved: 30.1, collection: 94, returns: 2.2, visits: 322, prev: 91 },
-    { name: 'محمد کریمی', region: 'جنوب تهران', route: 'مسیر ۳', target: 30, achieved: 25.8, collection: 89, returns: 3.4, visits: 289, prev: 88 },
-    { name: 'رضا احمدی', region: 'غرب تهران', route: 'مسیر ۴', target: 28, achieved: 24.9, collection: 87, returns: 3.1, visits: 298, prev: 92 },
-    { name: 'امیر حسینی', region: 'مرکز تهران', route: 'مسیر ۵', target: 26, achieved: 22.4, collection: 92, returns: 2.7, visits: 276, prev: 85 },
-    { name: 'سعید نوری', region: 'کرج', route: 'مسیر ۶', target: 24, achieved: 19.2, collection: 83, returns: 4.1, visits: 251, prev: 86 }
-  ];
-
-  const routes = [
-    { route: 'مسیر ۱', region: 'شمال تهران', owner: 'علی رضایی', customers: 68, coverage: 94 },
-    { route: 'مسیر ۲', region: 'شرق تهران', owner: 'حسین موسوی', customers: 62, coverage: 91 },
-    { route: 'مسیر ۳', region: 'جنوب تهران', owner: 'محمد کریمی', customers: 58, coverage: 86 },
-    { route: 'مسیر ۴', region: 'غرب تهران', owner: 'رضا احمدی', customers: 54, coverage: 88 },
-    { route: 'مسیر ۵', region: 'مرکز تهران', owner: 'امیر حسینی', customers: 49, coverage: 89 },
-    { route: 'مسیر ۶', region: 'کرج', owner: 'سعید نوری', customers: 45, coverage: 82 }
-  ];
-
-  function faNum(n, digits = 1) {
-    const v = Number(n);
-    return v.toLocaleString('fa-IR', { minimumFractionDigits: v % 1 === 0 ? 0 : digits, maximumFractionDigits: digits });
-  }
-
-  function statusInfo(pct) {
-    if (pct >= 100) return { badge: 'b-green', label: 'عالی' };
-    if (pct >= 90)  return { badge: 'b-blue',  label: 'خوب' };
-    if (pct >= 80)  return { badge: 'b-yellow', label: 'قابل قبول' };
-    return { badge: 'b-red', label: 'نیاز به توجه' };
-  }
-  function progressClass(pct) {
-    if (pct >= 100) return '';
-    if (pct >= 85)  return 'warn';
-    return 'danger';
-  }
-  function deltaClass(delta) {
-    if (delta > 0.5)  return 'delta-up';
-    if (delta < -0.5) return 'delta-down';
-    return 'delta-flat';
-  }
-  function deltaText(delta) {
-    const arrow = delta > 0.5 ? '▲' : delta < -0.5 ? '▼' : '●';
-    return arrow + ' ' + faNum(Math.abs(delta), 1) + '٪';
-  }
-
-  function renderSalespeople() {
-    const sorted = [...salespeople].sort((a, b) => (b.achieved / b.target) - (a.achieved / a.target));
-    const body = document.getElementById('salesBody');
-    body.innerHTML = sorted.map((p, i) => {
-      const pct = (p.achieved / p.target) * 100;
-      const delta = pct - p.prev;
-      const st = statusInfo(pct);
-      const rank = i + 1;
-      let rankCls = 'rank-other';
-      if (rank === 1) rankCls = 'rank-1';
-      else if (rank === 2) rankCls = 'rank-2';
-      else if (rank === 3) rankCls = 'rank-3';
-      const rowCls = rank === 1 ? 'top-row' : '';
-      const crown = rank === 1
-        ? `<svg class="crown-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l5 5 5-7 5 7 5-5-2 13H4L2 6z"/></svg>`
-        : '';
-      return `
-        <tr class="${rowCls}">
-          <td><span class="rank-badge ${rankCls}">${faNum(rank, 0)}</span></td>
-          <td>
-            <div class="salesperson-name">${crown}${p.name}</div>
-            <div class="salesperson-region">${p.region} · ${p.route}</div>
-          </td>
-          <td class="money">${faNum(p.target, 0)}</td>
-          <td class="money">${faNum(p.achieved, 1)}</td>
-          <td style="min-width:130px;">
-            <div style="display:flex;align-items:center;gap:8px;">
-              <span style="font-weight:700;font-size:12.5px;min-width:42px;">${faNum(pct, 1)}٪</span>
-              <div class="progress ${progressClass(pct)}"><span style="width:${Math.min(100, pct)}%"></span></div>
-            </div>
-          </td>
-          <td><span class="${deltaClass(delta)}">${deltaText(delta)}</span></td>
-          <td><span style="font-weight:700;">${faNum(p.collection, 0)}٪</span></td>
-          <td><span style="font-weight:700;color:${p.returns > 3 ? '#dc2626' : '#0f172a'};">${faNum(p.returns, 1)}٪</span></td>
-          <td>${(p.visits).toLocaleString('fa-IR')}</td>
-          <td><span class="badge ${st.badge}">${st.label}</span></td>
-        </tr>
-      `;
-    }).join('');
-  }
-
-  function renderRoutes() {
-    document.getElementById('routesList').innerHTML = routes.map(r => `
-      <div class="route-card">
-        <div class="route-icon">
-          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        </div>
-        <div class="route-info">
-          <strong>${r.route} · ${r.region}</strong>
-          <span>${r.owner} · ${r.customers} مشتری</span>
-        </div>
-        <span class="route-pct">${faNum(r.coverage, 0)}٪</span>
-      </div>
-    `).join('');
-  }
-
-  function initSalesCharts() {
-    if (salesChartsInitialized) return;
-    salesChartsInitialized = true;
-    renderSalespeople();
-    renderRoutes();
-
-    const sorted = [...salespeople].sort((a, b) => b.achieved - a.achieved);
-    new Chart(document.getElementById('targetChart'), {
-      type: 'bar',
-      data: {
-        labels: sorted.map(p => p.name),
-        datasets: [
-          { label: 'هدف', data: sorted.map(p => p.target), backgroundColor: 'rgba(148, 163, 184, 0.55)', borderRadius: 6, borderSkipped: false },
-          { label: 'فروش', data: sorted.map(p => p.achieved), backgroundColor: sorted.map(p => p.achieved >= p.target ? '#0d9488' : '#5eead4'), borderRadius: 6, borderSkipped: false }
-        ]
-      },
-      options: {
-        responsive: true, maintainAspectRatio: false,
-        plugins: {
-          legend: { rtl: true, textDirection: 'rtl', labels: { boxWidth: 10, boxHeight: 10, usePointStyle: true } },
-          tooltip: {
-            backgroundColor: '#0f172a', padding: 12, cornerRadius: 8, rtl: true, textDirection: 'rtl',
-            callbacks: { label: (ctx) => ` ${ctx.dataset.label}: ${faNum(ctx.parsed.y, 1)}B ریال` }
-          }
-        },
-        scales: {
-          y: { ticks: { callback: (v) => faNum(v, 0) + 'B' }, grid: { color: '#f1f5f9' }, border: { display: false } },
-          x: { grid: { display: false }, border: { display: false }, ticks: { maxRotation: 30 } }
-        }
-      }
-    });
-
-    new Chart(document.getElementById('trendSalesChart'), {
-      type: 'line',
-      data: {
-        labels: ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور'],
-        datasets: [{
-          label: 'فروش منطقه',
-          data: [118, 124, 135, 148, 152, 160.6],
-          borderColor: '#0d9488',
-          backgroundColor: (ctx) => {
-            const g = ctx.chart.ctx.createLinearGradient(0,0,0,280);
-            g.addColorStop(0,'rgba(13,148,136,0.25)');
-            g.addColorStop(1,'rgba(13,148,136,0)');
-            return g;
-          },
-          fill: true, tension: 0.4, borderWidth: 3,
-          pointRadius: 5, pointHoverRadius: 8,
-          pointBackgroundColor: '#0d9488', pointBorderColor: '#fff', pointBorderWidth: 2
-        }]
-      },
-      options: {
-        responsive: true, maintainAspectRatio: false,
-        plugins: {
-          legend: { rtl: true, textDirection: 'rtl', labels: { boxWidth: 10, boxHeight: 10, usePointStyle: true } },
-          tooltip: {
-            backgroundColor: '#0f172a', padding: 12, cornerRadius: 8, rtl: true, textDirection: 'rtl',
-            callbacks: { label: (ctx) => ` ${faNum(ctx.parsed.y, 1)} میلیارد ریال` }
-          }
-        },
-        scales: {
-          y: { ticks: { callback: (v) => faNum(v, 0) + 'B' }, grid: { color: '#f1f5f9' }, border: { display: false } },
-          x: { grid: { display: false }, border: { display: false } }
-        }
-      }
-    });
-
-    new Chart(document.getElementById('productChart'), {
-      type: 'doughnut',
-      data: {
-        labels: ['پسته','بادام','گردو','میوه خشک','تخمه و آجیل شور','سایر'],
-        datasets: [{
-          data: [28, 22, 18, 16, 10, 6],
-          backgroundColor: ['#0d9488','#14b8a6','#f59e0b','#f97316','#3b82f6','#94a3b8'],
-          borderWidth: 4, borderColor: '#fff', hoverOffset: 6
-        }]
-      },
-      options: {
-        responsive: true, maintainAspectRatio: false, cutout: '62%',
-        plugins: {
-          legend: { position: 'bottom', rtl: true, textDirection: 'rtl', labels: { padding: 12, boxWidth: 10, boxHeight: 10, usePointStyle: true } },
-          tooltip: {
-            backgroundColor: '#0f172a', padding: 12, cornerRadius: 8, rtl: true, textDirection: 'rtl',
-            callbacks: { label: (ctx) => ` ${ctx.label}: ${faNum(ctx.parsed, 0)}٪` }
-          }
-        }
-      }
-    });
-  }
-
-  // CRM
-  const STORAGE_KEY = 'ajil_crm_customers_v1';
-  const seed = [
-    { id: 1, name: 'فروشگاه آجیل یاس', type: 'خشکبارفروشی', city: 'تهران', phone: '0912...', status: 'فعال', potential: 80, next: 'پیگیری سفارش نوروز', notes: 'مشتری خوش‌حساب' },
-    { id: 2, name: 'سوپرمارکت البرز', type: 'سوپرمارکت', city: 'کرج', phone: '0935...', status: 'در مذاکره', potential: 60, next: 'ارسال پیش‌فاکتور', notes: 'علاقه به بسته‌های کوچک' },
-    { id: 3, name: 'عمده‌فروش بازار', type: 'عمده‌فروش', city: 'تهران', phone: '021...', status: 'بدهکار', potential: 90, next: 'وصول چک', notes: 'نیاز به کنترل سقف اعتبار' },
-    { id: 4, name: 'کافه رستوران سبز', type: 'رستوران/کافه', city: 'تهران', phone: '0919...', status: 'فعال', potential: 50, next: 'معرفی بسته جدید', notes: 'خرید ماهانه' },
-    { id: 5, name: 'هایپر شهر', type: 'هایپر', city: 'تهران', phone: '021...', status: 'جدید', potential: 70, next: 'جلسه معرفی', notes: 'پتانسیل بالا' }
-  ];
-
-  let customers;
-  try { customers = JSON.parse(localStorage.getItem(STORAGE_KEY)) || seed; }
-  catch (e) { customers = seed; }
-
-  function saveCustomers() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(customers)); }
-    catch (e) { console.warn('ذخیره‌سازی در دسترس نیست.', e); }
-  }
-  function esc(s) {
-    return String(s ?? '').replace(/[&<>"']/g, (m) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;' }[m]));
-  }
-  function statusClass(s) {
-    return { 'فعال':'b-green','در مذاکره':'b-yellow','بدهکار':'b-red','جدید':'b-blue','غیرفعال':'b-gray' }[s] || 'b-gray';
-  }
-  const crmBody = document.getElementById('crmBody');
-  function renderCustomers() {
-    crmBody.innerHTML = customers.map((c) => `
-      <tr>
-        <td><strong>${esc(c.name)}</strong><div class="muted" style="font-size:11.5px">${esc(c.notes || '')}</div></td>
-        <td>${esc(c.type)}</td>
-        <td>${esc(c.city)}</td>
-        <td>${esc(c.phone)}</td>
-        <td><span class="badge ${statusClass(c.status)}">${esc(c.status)}</span></td>
-        <td>${esc(c.potential)}٪</td>
-        <td>${esc(c.next)}</td>
-        <td><button class="btn-link" data-delete="${c.id}">حذف</button></td>
-      </tr>
-    `).join('');
-    updateSummary();
-  }
-  function updateSummary() {
-    document.getElementById('crmTotal').textContent = customers.length.toLocaleString('fa-IR');
-    document.getElementById('crmActive').textContent = customers.filter(c => c.status === 'فعال').length.toLocaleString('fa-IR');
-    document.getElementById('crmHigh').textContent = customers.filter(c => Number(c.potential) >= 70).length.toLocaleString('fa-IR');
-    document.getElementById('crmOverdue').textContent = customers.filter(c => c.status === 'بدهکار').length.toLocaleString('fa-IR');
-  }
-  document.getElementById('customerForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const f = new FormData(e.target);
-    const c = {
-      id: Date.now(),
-      name: String(f.get('name') || '').trim(),
-      type: f.get('type'),
-      city: String(f.get('city') || '').trim(),
-      phone: String(f.get('phone') || '').trim(),
-      status: f.get('status'),
-      potential: Number(f.get('potential') || 0),
-      next: String(f.get('next') || '').trim(),
-      notes: String(f.get('notes') || '').trim()
-    };
-    if (!c.name) return;
-    customers.unshift(c);
-    saveCustomers();
-    renderCustomers();
-    e.target.reset();
-  });
-  crmBody.addEventListener('click', (e) => {
-    const id = e.target.dataset.delete;
-    if (!id) return;
-    customers = customers.filter(c => String(c.id) !== String(id));
-    saveCustomers();
-    renderCustomers();
-  });
-  renderCustomers();
-</script>
+<script src="script.js"></script>
 </body>
-</html>
+  </html>
