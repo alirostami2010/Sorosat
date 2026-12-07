@@ -20,14 +20,12 @@
     --brand-dark: #0f766e;
     --brand-light: #ccfbf1;
     --amber: #f59e0b;
-    --amber-dark: #b45309;
     --danger: #ef4444;
     --success: #10b981;
     --line: #e2e8f0;
     --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
     --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.07);
-    --shadow-lg: 0 12px 40px rgba(15, 23, 42, 0.10);
-    --radius-lg: 20px;
+    --radius-lg: 18px;
   }
   * { box-sizing: border-box; }
   body {
@@ -40,13 +38,11 @@
   }
   body::before {
     content: '';
-    position: fixed;
-    inset: 0;
+    position: fixed; inset: 0;
     background:
       radial-gradient(circle at 100% 0%, rgba(13, 148, 136, 0.08), transparent 45%),
       radial-gradient(circle at 0% 100%, rgba(245, 158, 11, 0.05), transparent 40%);
-    pointer-events: none;
-    z-index: 0;
+    pointer-events: none; z-index: 0;
   }
   .app { max-width: 1320px; margin: 0 auto; padding: 0 24px 40px; position: relative; z-index: 1; }
   .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0 18px; margin-bottom: 8px; }
@@ -78,7 +74,7 @@
   .tabs {
     display: flex; gap: 6px; background: #fff; padding: 6px;
     border-radius: 14px; border: 1px solid var(--line);
-    box-shadow: var(--shadow-sm); margin-bottom: 24px;
+    box-shadow: var(--shadow-sm); margin-bottom: 22px;
     overflow-x: auto; scrollbar-width: none;
   }
   .tabs::-webkit-scrollbar { display: none; }
@@ -97,64 +93,159 @@
   .tab-panel { display: none; animation: fadeIn 0.35s ease; }
   .tab-panel.active { display: block; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-  .grid { display: grid; gap: 16px; }
-  .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .sales-kpis { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .two-col { grid-template-columns: 1.35fr 1fr; }
-  .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .sales-hero-grid { grid-template-columns: 1.15fr 1fr; }
+  .grid { display: grid; gap: 14px; }
+  .two-col { grid-template-columns: 1.3fr 1fr; }
   .card {
     background: var(--card); border: 1px solid var(--line);
-    border-radius: var(--radius-lg); padding: 22px;
+    border-radius: var(--radius-lg); padding: 20px;
     box-shadow: var(--shadow-sm); transition: box-shadow 0.2s ease;
   }
   .card:hover { box-shadow: var(--shadow-md); }
-  .kpi-card { position: relative; overflow: hidden; }
-  .kpi-card::before {
-    content: ''; position: absolute; top: 0; right: 0;
-    width: 100%; height: 3px;
+
+  /* ======== MINI KPI STATS ======== */
+  .mini-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .mini-stat-grid.four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .mini-stat {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 11px 13px;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.15s, transform 0.15s;
+    box-shadow: var(--shadow-sm);
+  }
+  .mini-stat:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+  }
+  .mini-stat::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 100%; height: 2px;
     background: linear-gradient(90deg, var(--brand), var(--amber));
+    opacity: 0.6;
   }
-  .kpi-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
-  .kpi-icon {
-    width: 36px; height: 36px; border-radius: 10px;
-    background: var(--brand-light); color: var(--brand-dark);
-    display: grid; place-items: center;
+  .mini-stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 5px;
   }
-  .kpi-icon svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
-  .kpi-label { font-size: 13px; color: var(--muted); font-weight: 500; }
-  .kpi-value { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin: 6px 0; }
-  .kpi-value.sm { font-size: 22px; }
-  .kpi-sub { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 4px; }
-  .trend-up { color: var(--success); }
-  .trend-down { color: var(--danger); }
-  .trend-up svg, .trend-down svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2.5; }
+  .mini-label {
+    font-size: 11.5px;
+    color: var(--muted);
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .mini-delta {
+    font-size: 10.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .mini-delta.up { color: var(--success); }
+  .mini-delta.down { color: var(--danger); }
+  .mini-delta.flat { color: var(--muted); }
+  .mini-stat-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 8px;
+  }
+  .mini-value {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+  .mini-value .unit {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-right: 2px;
+  }
+  .spark {
+    width: 56px;
+    height: 24px;
+    flex-shrink: 0;
+    opacity: 0.9;
+  }
+
   .section-title {
-    margin: 28px 0 16px; font-size: 16px; font-weight: 700;
+    margin: 22px 0 14px; font-size: 15px; font-weight: 700;
     display: flex; align-items: center; gap: 8px;
   }
   .section-title::before {
-    content: ''; width: 4px; height: 18px; border-radius: 2px;
+    content: ''; width: 4px; height: 16px; border-radius: 2px;
     background: linear-gradient(180deg, var(--brand), var(--amber));
   }
-  .chart-box { position: relative; height: 300px; }
+  .chart-box { position: relative; height: 280px; }
+  .chart-header { font-size: 13.5px; font-weight: 700; margin-bottom: 12px; color: var(--text); }
+  .chart-header .sub { font-size: 11.5px; font-weight: 500; color: var(--muted); margin-right: 6px; }
+
   .table-wrap { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; min-width: 900px; }
   th, td {
-    text-align: right; padding: 12px; border-bottom: 1px solid var(--line);
-    font-size: 13.5px; vertical-align: middle;
+    text-align: right; padding: 11px 10px; border-bottom: 1px solid var(--line);
+    font-size: 13px; vertical-align: middle;
   }
   th {
-    color: var(--muted); font-weight: 600; font-size: 12px;
+    color: var(--muted); font-weight: 600; font-size: 11.5px;
     background: #f8fafc; letter-spacing: 0.03em;
   }
   tr:last-child td { border-bottom: 0; }
   tbody tr { transition: background 0.15s ease; }
   tbody tr:hover { background: #f8fafc; }
+
+  /* ======== TOP ROW (rank #1) ======== */
+  tbody tr.top-row {
+    background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 50%, #fffbeb 100%);
+    position: relative;
+  }
+  tbody tr.top-row:hover {
+    background: linear-gradient(90deg, #fef3c7 0%, #fde68a 60%, #fef3c7 100%);
+  }
+  tbody tr.top-row td:first-child {
+    box-shadow: inset -3px 0 0 0 #f59e0b;
+  }
+  tbody tr.top-row .salesperson-name {
+    color: #78350f;
+    font-weight: 800;
+  }
+  tbody tr.top-row .salesperson-region {
+    color: #a16207;
+  }
+  .crown-icon {
+    display: inline-block;
+    width: 13px; height: 13px;
+    fill: #d97706;
+    vertical-align: -2px;
+    margin-right: 4px;
+  }
+  tbody tr.top-row .progress {
+    background: rgba(245, 158, 11, 0.25);
+  }
+  tbody tr.top-row .progress > span {
+    background: linear-gradient(90deg, #fbbf24, #d97706);
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
+  }
+
   .badge {
     display: inline-flex; align-items: center; gap: 5px;
-    padding: 4px 11px; border-radius: 999px;
-    font-size: 12px; font-weight: 600; white-space: nowrap;
+    padding: 3px 10px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 600; white-space: nowrap;
   }
   .badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
   .b-green { background: #dcfce7; color: #166534; }
@@ -162,7 +253,7 @@
   .b-red { background: #fee2e2; color: #991b1b; }
   .b-blue { background: #dbeafe; color: #1e40af; }
   .b-gray { background: #f1f5f9; color: #475569; }
-  .progress { height: 8px; background: #eef2f7; border-radius: 999px; overflow: hidden; min-width: 90px; }
+  .progress { height: 7px; background: #eef2f7; border-radius: 999px; overflow: hidden; min-width: 80px; }
   .progress > span {
     display: block; height: 100%; border-radius: 999px;
     background: linear-gradient(90deg, #14b8a6, var(--brand));
@@ -170,90 +261,11 @@
   }
   .progress.warn > span { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
   .progress.danger > span { background: linear-gradient(90deg, #f87171, #ef4444); }
-  .progress.gold > span { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
-
-  /* ============ Sales tab ============ */
-  .top-performer-card {
-    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 50%, #fde68a 100%);
-    border: 2px solid #fbbf24; padding: 26px; position: relative; overflow: hidden;
-  }
-  .top-performer-card::before {
-    content: ''; position: absolute; top: -50px; right: -50px;
-    width: 200px; height: 200px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(251, 191, 36, 0.4), transparent 70%);
-    pointer-events: none;
-  }
-  .hero-badge {
-    display: inline-flex; align-items: center; gap: 6px;
-    background: linear-gradient(135deg, #fbbf24, #f59e0b);
-    color: #fff; padding: 6px 14px; border-radius: 999px;
-    font-size: 12px; font-weight: 800; margin-bottom: 18px;
-    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
-    position: relative; z-index: 1;
-  }
-  .hero-badge svg { width: 14px; height: 14px; fill: currentColor; }
-  .hero-header { display: flex; align-items: center; gap: 16px; position: relative; z-index: 1; }
-  .hero-avatar {
-    width: 68px; height: 68px; border-radius: 50%;
-    background: linear-gradient(135deg, #0d9488, #14b8a6);
-    color: #fff; display: grid; place-items: center;
-    font-size: 28px; font-weight: 800;
-    border: 4px solid #fff;
-    box-shadow: 0 8px 20px rgba(13, 148, 136, 0.3);
-    flex-shrink: 0;
-  }
-  .hero-name { font-size: 19px; font-weight: 800; color: #78350f; margin: 0 0 3px; }
-  .hero-region { font-size: 12.5px; color: #a16207; margin: 0; font-weight: 500; }
-  .hero-stats {
-    display: grid; grid-template-columns: repeat(4, 1fr);
-    gap: 10px; margin-top: 22px; position: relative; z-index: 1;
-  }
-  .hero-stat {
-    text-align: center; padding: 12px 6px;
-    background: rgba(255, 255, 255, 0.75); border-radius: 12px;
-    border: 1px solid rgba(245, 158, 11, 0.2);
-    backdrop-filter: blur(8px);
-  }
-  .hero-stat strong { display: block; font-size: 17px; font-weight: 800; color: #78350f; }
-  .hero-stat span { font-size: 10.5px; color: #a16207; font-weight: 600; }
-  .hero-bar {
-    margin-top: 18px; height: 10px; background: rgba(245, 158, 11, 0.2);
-    border-radius: 999px; overflow: hidden; position: relative; z-index: 1;
-  }
-  .hero-bar span {
-    display: block; height: 100%; border-radius: 999px;
-    background: linear-gradient(90deg, #fbbf24, #d97706);
-    box-shadow: 0 0 12px rgba(245, 158, 11, 0.5);
-    transition: width 1s ease;
-  }
-
-  .tier-overview h3 { font-size: 15px; margin: 0 0 16px; font-weight: 700; }
-  .tier-item {
-    display: flex; align-items: center; gap: 12px;
-    padding: 12px 14px; border-radius: 12px;
-    background: #f8fafc; margin-bottom: 10px;
-    border: 1px solid #eef2f7;
-  }
-  .tier-item:last-child { margin-bottom: 0; }
-  .tier-badge {
-    width: 38px; height: 38px; border-radius: 10px;
-    display: grid; place-items: center; font-weight: 800; font-size: 15px;
-    flex-shrink: 0;
-  }
-  .tier-a .tier-badge { background: #fee2e2; color: #991b1b; }
-  .tier-b .tier-badge { background: #fef3c7; color: #92400e; }
-  .tier-c .tier-badge { background: #dbeafe; color: #1e40af; }
-  .tier-info { flex: 1; min-width: 0; }
-  .tier-info strong { display: block; font-size: 13px; font-weight: 700; margin-bottom: 2px; }
-  .tier-info span { font-size: 11.5px; color: var(--muted); }
-  .tier-bar { height: 5px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 6px; }
-  .tier-bar span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--brand), #14b8a6); }
-  .tier-pct { font-size: 15px; font-weight: 800; color: var(--text); }
 
   .rank-badge {
     display: inline-flex; align-items: center; justify-content: center;
-    width: 28px; height: 28px; border-radius: 50%;
-    font-weight: 800; font-size: 12.5px; color: #fff;
+    width: 26px; height: 26px; border-radius: 50%;
+    font-weight: 800; font-size: 12px; color: #fff;
   }
   .rank-1 { background: linear-gradient(135deg, #fbbf24, #d97706); box-shadow: 0 3px 8px rgba(245, 158, 11, 0.4); }
   .rank-2 { background: linear-gradient(135deg, #cbd5e1, #94a3b8); }
@@ -264,42 +276,74 @@
   .delta-down { color: #dc2626; font-weight: 700; font-size: 12px; }
   .delta-flat { color: #64748b; font-weight: 700; font-size: 12px; }
 
-  .routes-list { display: flex; flex-direction: column; gap: 8px; }
-  .route-item {
+  /* ======== TIER ======== */
+  .tier-overview h3 { font-size: 13.5px; margin: 0 0 12px; font-weight: 700; }
+  .tier-item {
     display: flex; align-items: center; gap: 10px;
     padding: 10px 12px; border-radius: 10px;
-    background: #f8fafc; border: 1px solid #eef2f7;
+    background: #f8fafc; margin-bottom: 8px;
+    border: 1px solid #eef2f7;
   }
-  .route-icon {
+  .tier-item:last-child { margin-bottom: 0; }
+  .tier-badge {
     width: 32px; height: 32px; border-radius: 8px;
+    display: grid; place-items: center; font-weight: 800; font-size: 13px;
+    flex-shrink: 0;
+  }
+  .tier-a .tier-badge { background: #fee2e2; color: #991b1b; }
+  .tier-b .tier-badge { background: #fef3c7; color: #92400e; }
+  .tier-c .tier-badge { background: #dbeafe; color: #1e40af; }
+  .tier-info { flex: 1; min-width: 0; }
+  .tier-info strong { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 1px; }
+  .tier-info span { font-size: 11px; color: var(--muted); }
+  .tier-bar { height: 4px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 5px; }
+  .tier-bar span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--brand), #14b8a6); }
+  .tier-pct { font-size: 14px; font-weight: 800; color: var(--text); }
+
+  /* ======== ROUTES GRID ======== */
+  .routes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .route-card {
+    display: flex; align-items: center; gap: 10px;
+    padding: 11px 13px; border-radius: 11px;
+    background: #fff; border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow 0.15s, transform 0.15s;
+  }
+  .route-card:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+  .route-icon {
+    width: 30px; height: 30px; border-radius: 8px;
     background: var(--brand-light); color: var(--brand-dark);
     display: grid; place-items: center; flex-shrink: 0;
   }
-  .route-icon svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
+  .route-icon svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; }
   .route-info { flex: 1; min-width: 0; }
-  .route-info strong { font-size: 12.5px; display: block; }
-  .route-info span { font-size: 11px; color: var(--muted); }
+  .route-info strong { font-size: 12px; display: block; line-height: 1.4; }
+  .route-info span { font-size: 10.5px; color: var(--muted); }
   .route-pct {
-    font-size: 12px; font-weight: 700;
-    padding: 3px 9px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 700;
+    padding: 3px 8px; border-radius: 999px;
     background: #e0f2fe; color: #0369a1;
+    flex-shrink: 0;
   }
 
-  .salesperson-name { font-weight: 700; font-size: 13.5px; }
-  .salesperson-region { font-size: 11px; color: var(--muted); margin-top: 2px; }
-  .money { font-weight: 600; font-variant-numeric: tabular-nums; }
-  .money.muted-b { color: #475569; font-weight: 500; }
+  .salesperson-name { font-weight: 700; font-size: 13px; }
+  .salesperson-region { font-size: 11px; color: var(--muted); margin-top: 1px; }
+  .money { font-weight: 600; font-variant-numeric: tabular-nums; font-size: 12.5px; }
 
   form.crm-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   .crm-form-header {
     display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line);
+    margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line);
   }
-  .crm-form-header h3 { margin: 0; font-size: 15px; font-weight: 700; }
-  .crm-form-header span { font-size: 12px; color: var(--muted); }
+  .crm-form-header h3 { margin: 0; font-size: 14px; font-weight: 700; }
+  .crm-form-header span { font-size: 11.5px; color: var(--muted); }
   input, select, textarea {
-    width: 100%; padding: 10px 14px; border: 1px solid var(--line);
-    border-radius: 10px; font-family: inherit; font-size: 14px;
+    width: 100%; padding: 9px 13px; border: 1px solid var(--line);
+    border-radius: 10px; font-family: inherit; font-size: 13.5px;
     background: #fff; color: var(--text);
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
   }
@@ -308,10 +352,10 @@
     box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
   }
   input::placeholder, textarea::placeholder { color: var(--muted-2); }
-  textarea { min-height: 42px; resize: vertical; font-family: inherit; }
+  textarea { min-height: 40px; resize: vertical; font-family: inherit; }
   .btn {
-    border: 0; padding: 10px 18px; border-radius: 10px;
-    font-family: inherit; font-size: 14px; font-weight: 600;
+    border: 0; padding: 9px 16px; border-radius: 10px;
+    font-family: inherit; font-size: 13.5px; font-weight: 600;
     cursor: pointer; transition: all 0.15s ease;
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   }
@@ -325,35 +369,30 @@
   }
   .btn-link {
     background: transparent; border: 0; color: var(--danger);
-    cursor: pointer; font-family: inherit; font-size: 13px;
-    font-weight: 500; padding: 6px 10px; border-radius: 6px;
+    cursor: pointer; font-family: inherit; font-size: 12.5px;
+    font-weight: 500; padding: 5px 9px; border-radius: 6px;
     transition: background 0.15s ease;
   }
   .btn-link:hover { background: #fee2e2; }
   .muted { color: var(--muted); }
 
   @media (max-width: 1200px) {
-    .sales-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .sales-hero-grid { grid-template-columns: 1fr; }
-    .grid-3 { grid-template-columns: 1fr 1fr; }
+    .mini-stat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .mini-stat-grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .routes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  @media (max-width: 1000px) {
-    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 900px) {
     .two-col { grid-template-columns: 1fr; }
     form.crm-form { grid-template-columns: 1fr 1fr; }
-  }
-  @media (max-width: 768px) {
-    .sales-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .grid-3 { grid-template-columns: 1fr; }
-    .hero-stats { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 640px) {
     .app { padding: 0 14px 30px; }
     .brand-text h1 { font-size: 16px; }
-    .kpi-grid, .sales-kpis { grid-template-columns: 1fr; }
+    .mini-stat-grid, .mini-stat-grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .routes-grid { grid-template-columns: 1fr; }
     form.crm-form { grid-template-columns: 1fr; }
-    .card { padding: 18px; border-radius: 16px; }
-    .top-performer-card { padding: 20px; }
+    .card { padding: 16px; border-radius: 14px; }
+    .spark { width: 46px; }
   }
 </style>
 </head>
@@ -390,34 +429,72 @@
   </nav>
 
   <main>
+    <!-- ============ DASHBOARD ============ -->
     <section id="dashboard" class="tab-panel active">
-      <div class="grid kpi-grid">
-        <div class="card kpi-card">
-          <div class="kpi-header"><span class="kpi-label">تحقق هدف فروش</span><div class="kpi-icon"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div></div>
-          <div class="kpi-value">۸۷٪</div>
-          <div class="kpi-sub trend-down"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7v10H7"/></svg>۱۲٪ کمتر از هدف</div>
+      <div class="mini-stat-grid four">
+        <div class="mini-stat">
+          <div class="mini-stat-top">
+            <span class="mini-label">تحقق هدف فروش</span>
+            <span class="mini-delta down">▼۱۲٪</span>
+          </div>
+          <div class="mini-stat-bottom">
+            <span class="mini-value">۸۷٪</span>
+            <svg class="spark" viewBox="0 0 80 24" preserveAspectRatio="none">
+              <polyline points="0,6 16,10 32,9 48,14 64,12 80,19 L80,24 L0,24 Z" fill="rgba(239,68,68,0.12)" stroke="none"/>
+              <polyline points="0,6 16,10 32,9 48,14 64,12 80,19" fill="none" stroke="#ef4444" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
         </div>
-        <div class="card kpi-card">
-          <div class="kpi-header"><span class="kpi-label">حاشیه سود ناخالص</span><div class="kpi-icon"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div></div>
-          <div class="kpi-value">۱۶.۵٪</div>
-          <div class="kpi-sub">هدف: ۱۸٪</div>
+        <div class="mini-stat">
+          <div class="mini-stat-top">
+            <span class="mini-label">حاشیه سود ناخالص</span>
+            <span class="mini-delta flat">هدف ۱۸٪</span>
+          </div>
+          <div class="mini-stat-bottom">
+            <span class="mini-value">۱۶.۵٪</span>
+            <svg class="spark" viewBox="0 0 80 24" preserveAspectRatio="none">
+              <polyline points="0,14 16,12 32,13 48,10 64,11 80,9" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
         </div>
-        <div class="card kpi-card">
-          <div class="kpi-header"><span class="kpi-label">وصول مطالبات</span><div class="kpi-icon"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div></div>
-          <div class="kpi-value">۹۱٪</div>
-          <div class="kpi-sub trend-up"><svg viewBox="0 0 24 24"><path d="M17 17L7 7M7 17V7h10"/></svg>۶٪ بهتر از ماه قبل</div>
+        <div class="mini-stat">
+          <div class="mini-stat-top">
+            <span class="mini-label">وصول مطالبات</span>
+            <span class="mini-delta up">▲۶٪</span>
+          </div>
+          <div class="mini-stat-bottom">
+            <span class="mini-value">۹۱٪</span>
+            <svg class="spark" viewBox="0 0 80 24" preserveAspectRatio="none">
+              <polyline points="0,18 16,15 32,13 48,12 64,9 80,6 L80,24 L0,24 Z" fill="rgba(16,185,129,0.12)" stroke="none"/>
+              <polyline points="0,18 16,15 32,13 48,12 64,9 80,6" fill="none" stroke="#10b981" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
         </div>
-        <div class="card kpi-card">
-          <div class="kpi-header"><span class="kpi-label">نرخ مرجوعی</span><div class="kpi-icon"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></div></div>
-          <div class="kpi-value">۲.۸٪</div>
-          <div class="kpi-sub trend-down"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7v10H7"/></svg>هدف: زیر ۲٪</div>
+        <div class="mini-stat">
+          <div class="mini-stat-top">
+            <span class="mini-label">نرخ مرجوعی</span>
+            <span class="mini-delta down">هدف ۲٪</span>
+          </div>
+          <div class="mini-stat-bottom">
+            <span class="mini-value">۲.۸٪</span>
+            <svg class="spark" viewBox="0 0 80 24" preserveAspectRatio="none">
+              <polyline points="0,8 16,11 32,10 48,13 64,14 80,16" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
         </div>
       </div>
-      <h2 class="section-title">روند فروش و سهم کانال‌ها</h2>
-      <div class="grid two-col">
-        <div class="card"><div class="chart-box"><canvas id="salesChart"></canvas></div></div>
-        <div class="card"><div class="chart-box"><canvas id="channelChart"></canvas></div></div>
+
+      <div class="grid two-col" style="margin-top:18px;">
+        <div class="card">
+          <div class="chart-header">روند فروش</div>
+          <div class="chart-box"><canvas id="salesChart"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="chart-header">سهم کانال‌های فروش</div>
+          <div class="chart-box"><canvas id="channelChart"></canvas></div>
+        </div>
       </div>
+
       <h2 class="section-title">وضعیت سریع منطقه</h2>
       <div class="card table-wrap">
         <table>
@@ -432,90 +509,81 @@
       </div>
     </section>
 
+    <!-- ============ SALES ============ -->
     <section id="sales" class="tab-panel">
-      <div class="grid sales-kpis">
-        <div class="card kpi-card">
-          <div class="kpi-label">هدف کل فروش</div>
-          <div class="kpi-value sm">۱۷۵<span style="font-size:13px;font-weight:500;color:#64748b"> B ریال</span></div>
-          <div class="kpi-sub">میلیارد ریال · این ماه</div>
-        </div>
-        <div class="card kpi-card">
-          <div class="kpi-label">فروش محقق شده</div>
-          <div class="kpi-value sm">۱۶۰.۶<span style="font-size:13px;font-weight:500;color:#64748b"> B</span></div>
-          <div class="kpi-sub"><span class="badge b-yellow" style="font-size:11px;padding:2px 8px;">۹۱.۸٪</span>تحقق هدف</div>
-        </div>
-        <div class="card kpi-card">
-          <div class="kpi-label">وصول مطالبات</div>
-          <div class="kpi-value sm">۹۱٪</div>
-          <div class="kpi-sub trend-up"><svg viewBox="0 0 24 24"><path d="M17 17L7 7M7 17V7h10"/></svg>۳.۵٪ بهبود</div>
-        </div>
-        <div class="card kpi-card">
-          <div class="kpi-label">نرخ مرجوعی</div>
-          <div class="kpi-value sm">۲.۷٪</div>
-          <div class="kpi-sub">هدف: زیر ۲٪</div>
-        </div>
-        <div class="card kpi-card">
-          <div class="kpi-label">ویزیت موفق</div>
-          <div class="kpi-value sm">۱,۷۹۲</div>
-          <div class="kpi-sub">توسط ۶ ویزیتور</div>
-        </div>
-        <div class="card kpi-card">
-          <div class="kpi-label">حاشیه سود ناخالص</div>
-          <div class="kpi-value sm">۱۶.۸٪</div>
-          <div class="kpi-sub">هدف: ۱۸٪</div>
-        </div>
-      </div>
-
-      <div class="grid sales-hero-grid" style="margin-top:16px;">
-        <div class="card top-performer-card">
-          <div class="hero-badge">
-            <svg viewBox="0 0 24 24"><path d="M6 3v6a6 6 0 0 0 12 0V3"/><path d="M6 3h12v3H6zM9 3V1h6v2M8 22h8M12 15v7"/></svg>
-            ویزیتور برتر ماه
+      <div class="mini-stat-grid">
+        <div class="mini-stat">
+          <div class="mini-stat-top">
+            <span class="mini-label">هدف کل فروش</span>
+            <span class="mini-delta flat">ماه جاری</span>
           </div>
-          <div class="hero-header">
-            <div class="hero-avatar">ع</div>
-            <div>
-              <h3 class="hero-name">علی رضایی</h3>
-              <p class="hero-region">شمال تهران · مسیر ۱</p>
-            </div>
+          <div class="mini-stat-bottom">
+            <span class="mini-value">۱۷۵<span class="unit">B</span></span>
+            <svg class="spark" viewBox="0 0 80 24" preserveAspectRatio="none">
+              <polyline points="0,12 80,12" fill="none" stroke="#3b82f6" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3 3"/>
+            </svg>
           </div>
-          <div class="hero-stats">
-            <div class="hero-stat"><strong>۱۰۹.۱٪</strong><span>تحقق هدف</span></div>
-            <div class="hero-stat"><strong>۳۸.۲B</strong><span>فروش (ریال)</span></div>
-            <div class="hero-stat"><strong>۹۶٪</strong><span>وصول</span></div>
-            <div class="hero-stat"><strong>۱.۶٪</strong><span>مرجوعی</span></div>
-          </div>
-          <div class="hero-bar"><span style="width:100%"></span></div>
         </div>
-
-        <div class="card tier-overview">
-          <h3>دسته‌بندی A/B/C بازار</h3>
-          <div class="tier-item tier-a">
-            <div class="tier-badge">A</div>
-            <div class="tier-info">
-              <strong>مشتریان VIP (کلیدی)</strong>
-              <span>۴۲ مشتری · سهم ۵۸٪ از درآمد</span>
-              <div class="tier-bar"><span style="width:58%"></span></div>
-            </div>
-            <div class="tier-pct">۵۸٪</div>
+        <div class="mini-stat">
+          <div class="mini-stat-top">
+            <span class="mini-label">فروش محقق شده</span>
+            <span class="mini-delta up">▲۴.۲٪</span>
           </div>
-          <div class="tier-item tier-b">
-            <div class="tier-badge">B</div>
-            <div class="tier-info">
-              <strong>مشتریان توسعه‌پذیر</strong>
-              <span>۸۹ مشتری · سهم ۳۱٪ از درآمد</span>
-              <div class="tier-bar"><span style="width:31%"></span></div>
-            </div>
-            <div class="tier-pct">۳۱٪</div>
+          <div class="mini-stat-bottom">
+            <span class="mini-value">۱۶۰.۶<span class="unit">B</span></span>
+            <svg class="spark" viewBox="0 0 80 24" preserveAspectRatio="none">
+              <polyline points="0,18 16,15 32,16 48,11 64,9 80,6 L80,24 L0,24 Z" fill="rgba(13,148,136,0.12)" stroke="none"/>
+              <polyline points="0,18 16,15 32,16 48,11 64,9 80,6" fill="none" stroke="#0d9488" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
           </div>
-          <div class="tier-item tier-c">
-            <div class="tier-badge">C</div>
-            <div class="tier-info">
-              <strong>مشتریان خرد / تنوع</strong>
-              <span>۱۵۶ مشتری · سهم ۱۱٪ از درآمد</span>
-              <div class="tier-bar"><span style="width:11%"></span></div>
-            </div>
-            <div class="tier-pct">۱۱٪</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-top">
+            <span class="mini-label">وصول مطالبات</span>
+            <span class="mini-delta up">▲۳.۵٪</span>
+          </div>
+          <div class="mini-stat-bottom">
+            <span class="mini-value">۹۱٪</span>
+            <svg class="spark" viewBox="0 0 80 24" preserveAspectRatio="none">
+              <polyline points="0,16 16,14 32,13 48,11 64,9 80,7" fill="none" stroke="#10b981" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-top">
+            <span class="mini-label">نرخ مرجوعی</span>
+            <span class="mini-delta down">هدف ۲٪</span>
+          </div>
+          <div class="mini-stat-bottom">
+            <span class="mini-value">۲.۷٪</span>
+            <svg class="spark" viewBox="0 0 80 24" preserveAspectRatio="none">
+              <polyline points="0,9 16,11 32,10 48,13 64,14 80,17" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-top">
+            <span class="mini-label">ویزیت موفق</span>
+            <span class="mini-delta up">▲۸٪</span>
+          </div>
+          <div class="mini-stat-bottom">
+            <span class="mini-value">۱,۷۹۲</span>
+            <svg class="spark" viewBox="0 0 80 24" preserveAspectRatio="none">
+              <polyline points="0,17 16,14 32,12 48,10 64,8 80,5 L80,24 L0,24 Z" fill="rgba(13,148,136,0.12)" stroke="none"/>
+              <polyline points="0,17 16,14 32,12 48,10 64,8 80,5" fill="none" stroke="#0d9488" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-top">
+            <span class="mini-label">حاشیه سود ناخالص</span>
+            <span class="mini-delta flat">هدف ۱۸٪</span>
+          </div>
+          <div class="mini-stat-bottom">
+            <span class="mini-value">۱۶.۸٪</span>
+            <svg class="spark" viewBox="0 0 80 24" preserveAspectRatio="none">
+              <polyline points="0,13 16,11 32,12 48,10 64,11 80,9" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
           </div>
         </div>
       </div>
@@ -527,12 +595,12 @@
             <tr>
               <th>رتبه</th>
               <th>ویزیتور</th>
-              <th>هدف (B ریال)</th>
-              <th>فروش (B ریال)</th>
+              <th>هدف (B)</th>
+              <th>فروش (B)</th>
               <th>تحقق</th>
-              <th>تغییر ماه قبل</th>
-              <th>وصول %</th>
-              <th>مرجوعی %</th>
+              <th>تغییر</th>
+              <th>وصول</th>
+              <th>مرجوعی</th>
               <th>ویزیت</th>
               <th>وضعیت</th>
             </tr>
@@ -541,38 +609,99 @@
         </table>
       </div>
 
-      <h2 class="section-title">تحلیل عملکرد فروش</h2>
-      <div class="grid two-col">
+      <div class="grid two-col" style="margin-top:18px;">
         <div class="card">
-          <div style="font-size:14px;font-weight:700;margin-bottom:14px;">هدف در مقابل فروش هر ویزیتور</div>
+          <div class="chart-header">هدف در مقابل فروش <span class="sub">میلیارد ریال</span></div>
           <div class="chart-box"><canvas id="targetChart"></canvas></div>
         </div>
+        <div class="card tier-overview">
+          <h3>دسته‌بندی A/B/C بازار</h3>
+          <div class="tier-item tier-a">
+            <div class="tier-badge">A</div>
+            <div class="tier-info">
+              <strong>مشتریان VIP (کلیدی)</strong>
+              <span>۴۲ مشتری · ۵۸٪ درآمد</span>
+              <div class="tier-bar"><span style="width:58%"></span></div>
+            </div>
+            <div class="tier-pct">۵۸٪</div>
+          </div>
+          <div class="tier-item tier-b">
+            <div class="tier-badge">B</div>
+            <div class="tier-info">
+              <strong>مشتریان توسعه‌پذیر</strong>
+              <span>۸۹ مشتری · ۳۱٪ درآمد</span>
+              <div class="tier-bar"><span style="width:31%"></span></div>
+            </div>
+            <div class="tier-pct">۳۱٪</div>
+          </div>
+          <div class="tier-item tier-c">
+            <div class="tier-badge">C</div>
+            <div class="tier-info">
+              <strong>مشتریان خرد / تنوع</strong>
+              <span>۱۵۶ مشتری · ۱۱٪ درآمد</span>
+              <div class="tier-bar"><span style="width:11%"></span></div>
+            </div>
+            <div class="tier-pct">۱۱٪</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid two-col" style="margin-top:14px;">
         <div class="card">
-          <div style="font-size:14px;font-weight:700;margin-bottom:14px;">روند فروش کل منطقه (میلیارد ریال)</div>
+          <div class="chart-header">روند فروش کل منطقه <span class="sub">میلیارد ریال</span></div>
           <div class="chart-box"><canvas id="trendSalesChart"></canvas></div>
         </div>
-      </div>
-
-      <div class="grid two-col" style="margin-top:16px;">
         <div class="card">
-          <div style="font-size:14px;font-weight:700;margin-bottom:14px;">ترکیب فروش محصولات</div>
+          <div class="chart-header">ترکیب فروش محصولات</div>
           <div class="chart-box"><canvas id="productChart"></canvas></div>
         </div>
-        <div class="card">
-          <div style="font-size:14px;font-weight:700;margin-bottom:14px;">مناطق و مسیرهای تحت پوشش</div>
-          <div class="routes-list" id="routesList"></div>
-        </div>
       </div>
+
+      <h2 class="section-title">مناطق و مسیرهای تحت پوشش</h2>
+      <div class="routes-grid" id="routesList"></div>
     </section>
 
+    <!-- ============ CRM ============ -->
     <section id="crm" class="tab-panel">
-      <h2 class="section-title">CRM مشتریان منطقه</h2>
-      <div class="grid kpi-grid">
-        <div class="card kpi-card"><div class="kpi-label">کل مشتریان</div><div class="kpi-value" id="crmTotal">۰</div></div>
-        <div class="card kpi-card"><div class="kpi-label">مشتریان فعال</div><div class="kpi-value" id="crmActive">۰</div></div>
-        <div class="card kpi-card"><div class="kpi-label">پتانسیل بالا</div><div class="kpi-value" id="crmHigh">۰</div></div>
-        <div class="card kpi-card"><div class="kpi-label">نیازمند وصول</div><div class="kpi-value" id="crmOverdue">۰</div></div>
+      <div class="mini-stat-grid four">
+        <div class="mini-stat">
+          <div class="mini-stat-top">
+            <span class="mini-label">کل مشتریان</span>
+            <span class="mini-delta flat">در منطقه</span>
+          </div>
+          <div class="mini-stat-bottom">
+            <span class="mini-value" id="crmTotal">۰</span>
+          </div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-top">
+            <span class="mini-label">مشتریان فعال</span>
+            <span class="mini-delta up">▲فعال</span>
+          </div>
+          <div class="mini-stat-bottom">
+            <span class="mini-value" id="crmActive">۰</span>
+          </div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-top">
+            <span class="mini-label">پتانسیل بالا</span>
+            <span class="mini-delta flat">۷۰+</span>
+          </div>
+          <div class="mini-stat-bottom">
+            <span class="mini-value" id="crmHigh">۰</span>
+          </div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-top">
+            <span class="mini-label">نیازمند وصول</span>
+            <span class="mini-delta down">بدهکار</span>
+          </div>
+          <div class="mini-stat-bottom">
+            <span class="mini-value" id="crmOverdue">۰</span>
+          </div>
+        </div>
       </div>
+
       <div class="card" style="margin-top:16px;">
         <div class="crm-form-header">
           <h3>افزودن مشتری جدید</h3>
@@ -601,11 +730,12 @@
           <input name="next" placeholder="اقدام بعدی" />
           <textarea name="notes" placeholder="یادداشت کوتاه"></textarea>
           <button class="btn btn-primary" type="submit">
-            <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.5;"><path d="M12 5v14M5 12h14"/></svg>
+            <svg viewBox="0 0 24 24" style="width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.5;"><path d="M12 5v14M5 12h14"/></svg>
             افزودن مشتری
           </button>
         </form>
       </div>
+
       <div class="card table-wrap" style="margin-top:16px;">
         <table>
           <thead>
@@ -616,6 +746,7 @@
       </div>
     </section>
 
+    <!-- ============ KPI ============ -->
     <section id="kpi" class="tab-panel">
       <h2 class="section-title">جدول KPI و وزن‌دهی</h2>
       <div class="card table-wrap">
@@ -666,7 +797,7 @@
         data: [820, 910, 880, 1040, 980, 1120],
         borderColor: '#0d9488',
         backgroundColor: (ctx) => {
-          const g = ctx.chart.ctx.createLinearGradient(0,0,0,300);
+          const g = ctx.chart.ctx.createLinearGradient(0,0,0,280);
           g.addColorStop(0,'rgba(13,148,136,0.22)');
           g.addColorStop(1,'rgba(13,148,136,0)');
           return g;
@@ -700,8 +831,8 @@
       }]
     },
     options: {
-      responsive: true, maintainAspectRatio: false, cutout: '68%',
-      plugins: { legend: { position: 'bottom', rtl: true, textDirection: 'rtl', labels: { padding: 14, boxWidth: 10, boxHeight: 10, usePointStyle: true } } }
+      responsive: true, maintainAspectRatio: false, cutout: '65%',
+      plugins: { legend: { position: 'bottom', rtl: true, textDirection: 'rtl', labels: { padding: 12, boxWidth: 10, boxHeight: 10, usePointStyle: true } } }
     }
   });
 
@@ -735,19 +866,16 @@
     if (pct >= 80)  return { badge: 'b-yellow', label: 'قابل قبول' };
     return { badge: 'b-red', label: 'نیاز به توجه' };
   }
-
   function progressClass(pct) {
     if (pct >= 100) return '';
     if (pct >= 85)  return 'warn';
     return 'danger';
   }
-
   function deltaClass(delta) {
     if (delta > 0.5)  return 'delta-up';
     if (delta < -0.5) return 'delta-down';
     return 'delta-flat';
   }
-
   function deltaText(delta) {
     const arrow = delta > 0.5 ? '▲' : delta < -0.5 ? '▼' : '●';
     return arrow + ' ' + faNum(Math.abs(delta), 1) + '٪';
@@ -765,18 +893,22 @@
       if (rank === 1) rankCls = 'rank-1';
       else if (rank === 2) rankCls = 'rank-2';
       else if (rank === 3) rankCls = 'rank-3';
+      const rowCls = rank === 1 ? 'top-row' : '';
+      const crown = rank === 1
+        ? `<svg class="crown-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l5 5 5-7 5 7 5-5-2 13H4L2 6z"/></svg>`
+        : '';
       return `
-        <tr>
+        <tr class="${rowCls}">
           <td><span class="rank-badge ${rankCls}">${faNum(rank, 0)}</span></td>
           <td>
-            <div class="salesperson-name">${p.name}</div>
+            <div class="salesperson-name">${crown}${p.name}</div>
             <div class="salesperson-region">${p.region} · ${p.route}</div>
           </td>
           <td class="money">${faNum(p.target, 0)}</td>
           <td class="money">${faNum(p.achieved, 1)}</td>
           <td style="min-width:130px;">
             <div style="display:flex;align-items:center;gap:8px;">
-              <span style="font-weight:700;font-size:13px;min-width:44px;">${faNum(pct, 1)}٪</span>
+              <span style="font-weight:700;font-size:12.5px;min-width:42px;">${faNum(pct, 1)}٪</span>
               <div class="progress ${progressClass(pct)}"><span style="width:${Math.min(100, pct)}%"></span></div>
             </div>
           </td>
@@ -792,13 +924,13 @@
 
   function renderRoutes() {
     document.getElementById('routesList').innerHTML = routes.map(r => `
-      <div class="route-item">
+      <div class="route-card">
         <div class="route-icon">
           <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
         </div>
         <div class="route-info">
           <strong>${r.route} · ${r.region}</strong>
-          <span>${r.owner} · ${r.customers} مشتری فعال</span>
+          <span>${r.owner} · ${r.customers} مشتری</span>
         </div>
         <span class="route-pct">${faNum(r.coverage, 0)}٪</span>
       </div>
@@ -811,27 +943,14 @@
     renderSalespeople();
     renderRoutes();
 
-    // Target vs achieved
     const sorted = [...salespeople].sort((a, b) => b.achieved - a.achieved);
     new Chart(document.getElementById('targetChart'), {
       type: 'bar',
       data: {
         labels: sorted.map(p => p.name),
         datasets: [
-          {
-            label: 'هدف',
-            data: sorted.map(p => p.target),
-            backgroundColor: 'rgba(148, 163, 184, 0.6)',
-            borderRadius: 6,
-            borderSkipped: false
-          },
-          {
-            label: 'فروش',
-            data: sorted.map(p => p.achieved),
-            backgroundColor: sorted.map(p => p.achieved >= p.target ? '#0d9488' : '#14b8a6'),
-            borderRadius: 6,
-            borderSkipped: false
-          }
+          { label: 'هدف', data: sorted.map(p => p.target), backgroundColor: 'rgba(148, 163, 184, 0.55)', borderRadius: 6, borderSkipped: false },
+          { label: 'فروش', data: sorted.map(p => p.achieved), backgroundColor: sorted.map(p => p.achieved >= p.target ? '#0d9488' : '#5eead4'), borderRadius: 6, borderSkipped: false }
         ]
       },
       options: {
@@ -840,22 +959,16 @@
           legend: { rtl: true, textDirection: 'rtl', labels: { boxWidth: 10, boxHeight: 10, usePointStyle: true } },
           tooltip: {
             backgroundColor: '#0f172a', padding: 12, cornerRadius: 8, rtl: true, textDirection: 'rtl',
-            callbacks: {
-              label: (ctx) => ` ${ctx.dataset.label}: ${faNum(ctx.parsed.y, 1)}B ریال`
-            }
+            callbacks: { label: (ctx) => ` ${ctx.dataset.label}: ${faNum(ctx.parsed.y, 1)}B ریال` }
           }
         },
         scales: {
-          y: {
-            ticks: { callback: (v) => faNum(v, 0) + 'B' },
-            grid: { color: '#f1f5f9' }, border: { display: false }
-          },
+          y: { ticks: { callback: (v) => faNum(v, 0) + 'B' }, grid: { color: '#f1f5f9' }, border: { display: false } },
           x: { grid: { display: false }, border: { display: false }, ticks: { maxRotation: 30 } }
         }
       }
     });
 
-    // Monthly trend
     new Chart(document.getElementById('trendSalesChart'), {
       type: 'line',
       data: {
@@ -865,7 +978,7 @@
           data: [118, 124, 135, 148, 152, 160.6],
           borderColor: '#0d9488',
           backgroundColor: (ctx) => {
-            const g = ctx.chart.ctx.createLinearGradient(0,0,0,300);
+            const g = ctx.chart.ctx.createLinearGradient(0,0,0,280);
             g.addColorStop(0,'rgba(13,148,136,0.25)');
             g.addColorStop(1,'rgba(13,148,136,0)');
             return g;
@@ -891,7 +1004,6 @@
       }
     });
 
-    // Product mix
     new Chart(document.getElementById('productChart'), {
       type: 'doughnut',
       data: {
@@ -903,7 +1015,7 @@
         }]
       },
       options: {
-        responsive: true, maintainAspectRatio: false, cutout: '65%',
+        responsive: true, maintainAspectRatio: false, cutout: '62%',
         plugins: {
           legend: { position: 'bottom', rtl: true, textDirection: 'rtl', labels: { padding: 12, boxWidth: 10, boxHeight: 10, usePointStyle: true } },
           tooltip: {
@@ -943,7 +1055,7 @@
   function renderCustomers() {
     crmBody.innerHTML = customers.map((c) => `
       <tr>
-        <td><strong>${esc(c.name)}</strong><div class="muted" style="font-size:12px">${esc(c.notes || '')}</div></td>
+        <td><strong>${esc(c.name)}</strong><div class="muted" style="font-size:11.5px">${esc(c.notes || '')}</div></td>
         <td>${esc(c.type)}</td>
         <td>${esc(c.city)}</td>
         <td>${esc(c.phone)}</td>
