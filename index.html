@@ -42,7 +42,7 @@
 </section>
 
 <section id="sales" class="tab-panel">
-<div class="mini-stat-grid" style="grid-template-columns:repeat(5,minmax(0,1fr))">
+<div class="mini-stat-grid five">
 <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">هدف کل فروش</span><span class="mini-delta flat">ماه جاری</span></div><div class="mini-stat-bottom"><span class="mini-value">۱۷۵<span class="unit">میلیارد</span></span><span class="mini-bars flat"><span style="height:50%"></span><span style="height:50%"></span><span style="height:50%"></span><span style="height:50%"></span><span style="height:50%"></span></span></div></div>
 <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">فروش محقق</span><span class="mini-delta up">▲۴.۲٪</span></div><div class="mini-stat-bottom"><span class="mini-value">۱۶۰.۶<span class="unit">میلیارد</span></span><span class="mini-bars up"><span style="height:40%"></span><span style="height:55%"></span><span style="height:50%"></span><span style="height:70%"></span><span style="height:85%"></span></span></div></div>
 <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">وصول مطالبات</span><span class="mini-delta up">▲۳.۵٪</span></div><div class="mini-stat-bottom"><span class="mini-value">۹۱٪</span><span class="mini-bars up"><span style="height:55%"></span><span style="height:62%"></span><span style="height:70%"></span><span style="height:78%"></span><span style="height:88%"></span></span></div></div>
@@ -67,10 +67,9 @@
 </section>
 
 <section id="advanced" class="tab-panel">
-<div class="mini-stat-grid four">
+<div class="mini-stat-grid three">
 <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">فروش به مصرف‌کننده</span><span class="mini-delta up">▲۵٪</span></div><div class="mini-stat-bottom"><span class="mini-value">۱۵۱.۲<span class="unit">میلیارد</span></span><span class="mini-bars up"><span style="height:40%"></span><span style="height:52%"></span><span style="height:65%"></span><span style="height:75%"></span><span style="height:85%"></span></span></div></div>
 <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">استاندارد قفسه</span><span class="mini-delta flat">هدف ۸۵</span></div><div class="mini-stat-bottom"><span class="mini-value">۸۰.۶</span><span class="mini-bars warn"><span style="height:60%"></span><span style="height:68%"></span><span style="height:72%"></span><span style="height:75%"></span><span style="height:80%"></span></span></div></div>
-<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">هزینه خدمات</span><span class="mini-delta up">▲ بهبود</span></div><div class="mini-stat-bottom"><span class="mini-value">۴.۷٪</span><span class="mini-bars up"><span style="height:70%"></span><span style="height:62%"></span><span style="height:55%"></span><span style="height:48%"></span><span style="height:40%"></span></span></div></div>
 <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">در خطر ریزش</span><span class="mini-delta down">هشدار</span></div><div class="mini-stat-bottom"><span class="mini-value">۵</span><span class="mini-bars down"><span style="height:35%"></span><span style="height:45%"></span><span style="height:55%"></span><span style="height:65%"></span><span style="height:75%"></span></span></div></div>
 </div>
 
@@ -80,7 +79,6 @@
 <div class="health-info"><h3>شاخص سلامت منطقه</h3><p>ترکیب وزنی شاخص‌های کلیدی</p><div class="health-breakdown"><div class="health-bd-row"><span>فروش</span><strong>۸۷</strong></div><div class="health-bd-row"><span>وصول</span><strong>۹۱</strong></div><div class="health-bd-row"><span>مرجوعی</span><strong>۷۱</strong></div><div class="health-bd-row"><span>مشتری فعال</span><strong>۸۵</strong></div><div class="health-bd-row"><span>ویزیت</span><strong>۸۴</strong></div></div></div>
 </div>
 <div class="card"><div class="chart-header">بینش‌های خودکار</div><div class="insights">
-<div class="insight danger">۲ ویزیتور با گپ فروش به فروشگاه و مصرف‌کننده بالای ۱۰٪ — کالا در انبار فروشگاه‌ها رسوب کرده</div>
 <div class="insight warn">۵ مشتری در معرض ریزش — سکوت خرید بالاتر از ۱.۵ برابر عادت</div>
 <div class="insight success">نرخ وصول مطالبات ۳.۵٪ بهبود یافته — بهترین عملکرد ۳ ماه اخیر</div>
 <div class="insight info">استاندارد قفسه در ساری ۹۱.۵ — الگوی قابل تکرار در سایر مناطق</div>
@@ -93,9 +91,6 @@
 
 <h2 class="section-title">اجرای استاندارد قفسه</h2>
 <div class="perfect-grid" id="perfectGrid"></div>
-
-<h2 class="section-title">هزینه خدمات هر دسته مشتری</h2>
-<div class="card table-wrap"><table><thead><tr><th>دسته</th><th>تعداد</th><th>فروش</th><th>هزینه</th><th>هزینه/فروش</th><th>بازده</th></tr></thead><tbody id="costBody"></tbody></table></div>
 
 <h2 class="section-title">پیش‌بینی ریزش مشتری</h2>
 <div class="card table-wrap"><table><thead><tr><th>مشتری</th><th>شهر</th><th>آخرین خرید</th><th>عادت خرید</th><th>نسبت</th><th>سطح ریسک</th><th>اقدام</th></tr></thead><tbody id="churnBody"></tbody></table></div>
