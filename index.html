@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>داشبورد مدیریت منطقه | آجیل و خشکبار</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --brand: #0f766e;
+    --brand2: #14b8a6;
+    --danger: #ef4444;
+    --line: #e5e7eb;
+    --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+  }
+  .app { max-width: 1280px; margin: 0 auto; padding: 24px; }
+  header.hero {
+    background: linear-gradient(135deg, #0f766e, #115e59);
+    color: #fff;
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .hero h1 { margin: 0 0 8px; font-size: 28px; }
+  .hero p { margin: 0; color: #ccfbf1; line-height: 1.9; }
+  .hero-badge {
+    background: rgba(255,255,255,.16);
+    border: 1px solid rgba(255,255,255,.3);
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+  }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0; }
+  .tab-btn {
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--text);
+    padding: 10px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+  }
+  .tab-btn.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .grid { display: grid; gap: 16px; }
+  .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .two-col { grid-template-columns: 1.3fr .7fr; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+  }
+  .kpi-card .label { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
+  .kpi-card .value { font-size: 26px; font-weight: 800; }
+  .kpi-card .sub { margin-top: 8px; font-size: 12px; color: var(--muted); }
+  .trend-up { color: #059669; }
+  .trend-down { color: var(--danger); }
+  .section-title { margin: 24px 0 12px; font-size: 18px; }
+  .chart-box { position: relative; height: 280px; }
+  .table-wrap { overflow: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 720px; }
+  th, td {
+    text-align: right;
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+    vertical-align: top;
+  }
+  th { color: var(--muted); font-weight: 700; background: #fafafa; }
+  tr:last-child td { border-bottom: 0; }
+  .badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .b-green { background: #dcfce7; color: #166534; }
+  .b-yellow { background: #fef3c7; color: #92400e; }
+  .b-red { background: #fee2e2; color: #991b1b; }
+  .b-blue { background: #dbeafe; color: #1e40af; }
+  .b-gray { background: #f3f4f6; color: #374151; }
+  form.crm-form {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  input, select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    background: #fff;
+  }
+  textarea { min-height: 42px; resize: vertical; }
+  button.primary {
+    background: var(--brand);
+    color: #fff;
+    border: 0;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-family: inherit;
+    cursor: pointer;
+    font-weight: 700;
+  }
+  button.danger-link {
+    background: none;
+    border: 0;
+    color: var(--danger);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .muted { color: var(--muted); }
+  .progress {
+    height: 10px;
+    background: #eef2f7;
+    border-radius: 999px;
+    overflow: hidden;
+    min-width: 120px;
+  }
+  .progress > span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #14b8a6, #0f766e);
+  }
+  .note {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #92400e;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+  ul.clean { margin: 0; padding-right: 18px; line-height: 2; }
+  footer { margin: 28px 0 10px; color: var(--muted); font-size: 12px; text-align: center; }
+  @media (max-width: 900px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .two-col { grid-template-columns: 1fr; }
+    form.crm-form { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .app { padding: 14px; }
+    .kpi-grid { grid-template-columns: 1fr; }
+    form.crm-form { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 23px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <div>
+      <h1>داشبورد مدیریت منطقه — آجیل و خشکبار</h1>
+      <p>نمونه اولیه برای برنامه‌ریزی کاری، KPI، CRM و برنامه ۹۰ روزه | قابل استفاده در جلسه استخدام</p>
+    </div>
+    <div class="hero-badge">پروتوتایپ مصاحبه — داده‌ها نمونه هستند</div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="dashboard">داشبورد</button>
+    <button class="tab-btn" data-tab="plan">برنامه ۹۰ روزه</button>
+    <button class="tab-btn" data-tab="crm">CRM مشتریان</button>
+    <button class="tab-btn" data-tab="kpi">جدول KPI</button>
+    <button class="tab-btn" data-tab="talk">نکات مصاحبه</button>
+  </nav>
+
+  <main>
+    <section id="dashboard" class="tab-panel active">
+      <div class="grid kpi-grid">
+        <div class="card kpi-card">
+          <div class="label">تحقق هدف فروش</div>
+          <div class="value">۸۷٪</div>
+          <div class="sub trend-down">۱۲٪ کمتر از هدف</div>
+        </div>
+        <div class="card kpi-card">
+          <div class="label">حاشیه سود ناخالص</div>
+          <div class="value">۱۶.۵٪</div>
+          <div class="sub">هدف: ۱۸٪</div>
+        </div>
+        <div class="card kpi-card">
+          <div class="label">وصول مطالبات</div>
+          <div class="value">۹۱٪</div>
+          <div class="sub trend-up">۶٪ بهتر از ماه قبل</div>
+        </div>
+        <div class="card kpi-card">
+          <div class="label">نرخ مرجوعی</div>
+          <div class="value">۲.۸٪</div>
+          <div class="sub trend-down">هدف: زیر ۲٪</div>
+        </div>
+      </div>
+
+      <h2 class="section-title">روند فروش و سهم کانال‌ها</h2>
+      <div class="grid two-col">
+        <div class="card"><div class="chart-box"><canvas id="salesChart"></canvas></div></div>
+        <div class="card"><div class="chart-box"><canvas id="channelChart"></canvas></div></div>
+      </div>
+
+      <h2 class="section-title">وضعیت سریع منطقه</h2>
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr><th>شاخص</th><th>هدف</th><th>وضعیت فعلی</th><th>وضعیت</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>مشتریان فعال</td><td>۲۲۰</td><td>۱۸۶</td><td><span class="badge b-yellow">نیاز به اقدام</span></td></tr>
+            <tr><td>پوشش ویزیت</td><td>۹۰٪</td><td>۸۴٪</td><td><span class="badge b-yellow">در مسیر</span></td></tr>
+            <tr><td>گردش موجودی</td><td>۶ بار در سال</td><td>۵.۲</td><td><span class="badge b-blue">قابل بهبود</span></td></tr>
+            <tr><td>مشتری جدید ماه</td><td>۱۵</td><td>۹</td><td><span class="badge b-red">عقب‌تر از هدف</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        این داده‌ها نمونه‌اند. در جلسه بگویید: «این داشبورد را ساختم تا نشان دهم چطور منطقه را داده‌محور مدیریت می‌کنم؛ اعداد واقعی را بعد از شناخت بازار جایگزین می‌کنیم.»
+      </p>
+    </section>
+
+    <section id="plan" class="tab-panel">
+      <h2 class="section-title">برنامه پیشنهادی ۹۰ روزه</h2>
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr><th>بازه</th><th>تمرکز اصلی</th><th>اقدامات کلیدی</th><th>خروجی قابل اندازه‌گیری</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>روز ۱ تا ۳۰</strong></td>
+              <td>شناخت بازار، تیم و وضعیت موجود</td>
+              <td>بازدید از مشتریان کلیدی، تحلیل فروش و بدهی‌ها، دسته‌بندی A/B/C مشتریان، بررسی انبار و مرجوعی‌ها</td>
+              <td>نقشه وضعیت منطقه + لیست ۱۰ اولویت</td>
+            </tr>
+            <tr>
+              <td><strong>روز ۳۱ تا ۶۰</strong></td>
+              <td>ایجاد نظم و کنترل</td>
+              <td>تعیین KPI هر فروشنده، اصلاح مسیر ویزیت، کنترل اعتبار و وصول، جلسه هفتگی فروش، کاهش مرجوعی</td>
+              <td>افزایش وصول، کاهش مرجوعی، پوشش منظم بازار</td>
+            </tr>
+            <tr>
+              <td><strong>روز ۶۱ تا ۹۰</strong></td>
+              <td>رشد و تثبیت</td>
+              <td>توسعه مشتری جدید، کمپین فصلی، بهبود گردش موجودی، گزارش مدیریتی، تثبیت فرایندها</td>
+              <td>رشد فروش سودآور + گزارش عملکرد شفاف</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        پیام کلیدی در مصاحبه: «من در ۹۰ روز اول دنبال تغییرات نمایشی نیستم؛ اول وضعیت را می‌فهمم، بعد نظم و کنترل ایجاد می‌کنم و سپس رشد سودآور را هدف می‌گیرم.»
+      </p>
+    </section>
+
+    <section id="crm" class="tab-panel">
+      <h2 class="section-title">CRM مشتریان منطقه</h2>
+      <div class="grid kpi-grid">
+        <div class="card kpi-card"><div class="label">کل مشتریان</div><div class="value" id="crmTotal">۰</div></div>
+        <div class="card kpi-card"><div class="label">مشتریان فعال</div><div class="value" id="crmActive">۰</div></div>
+        <div class="card kpi-card"><div class="label">پتانسیل بالا</div><div class="value" id="crmHigh">۰</div></div>
+        <div class="card kpi-card"><div class="label">بدهکار / نیازمند وصول</div><div class="value" id="crmOverdue">۰</div></div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <form id="customerForm" class="crm-form">
+          <input name="name" placeholder="نام مشتری *" required />
+          <select name="type">
+            <option>خشکبارفروشی</option>
+            <option>سوپرمارکت</option>
+            <option>هایپر</option>
+            <option>عمده‌فروش</option>
+            <option>رستوران/کافه</option>
+            <option>آنلاین</option>
+          </select>
+          <input name="city" placeholder="شهر / محله" />
+          <input name="phone" placeholder="تلفن" />
+          <select name="status">
+            <option>جدید</option>
+            <option>در مذاکره</option>
+            <option>فعال</option>
+            <option>بدهکار</option>
+            <option>غیرفعال</option>
+          </select>
+          <input name="potential" type="number" min="0" max="100" value="50" placeholder="پتانسیل ۰ تا ۱۰۰" />
+          <input name="next" placeholder="اقدام بعدی" />
+          <textarea name="notes" placeholder="یادداشت کوتاه"></textarea>
+          <button class="primary" type="submit">افزودن مشتری</button>
+        </form>
+      </div>
+
+      <div class="card table-wrap" style="margin-top:16px;">
+        <table>
+          <thead>
+            <tr>
+              <th>مشتری</th><th>نوع</th><th>شهر</th><th>تلفن</th>
+              <th>وضعیت</th><th>پتانسیل</th><th>اقدام بعدی</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="crmBody"></tbody>
+        </table>
+      </div>
+      <p class="note">این CRM ساده اطلاعات را در مرورگر خودت ذخیره می‌کند. برای نمایش در مصاحبه کافی است؛ برای CRM واقعی و مشترک، بعداً به بک‌اند نیاز داریم.</p>
+    </section>
+
+    <section id="kpi" class="tab-panel">
+      <h2 class="section-title">جدول KPI و وزن‌دهی</h2>
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr><th>KPI</th><th>هدف</th><th>عملکرد فعلی</th><th>پیشرفت</th><th>وزن</th><th>وضعیت</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>فروش ریالی</td><td>۱۰۰٪</td><td>۸۷٪</td><td><div class="progress"><span style="width:87%"></span></div></td><td>۲۵٪</td><td><span class="badge b-red">نیاز به اقدام</span></td></tr>
+            <tr><td>حاشیه سود ناخالص</td><td>۱۸٪</td><td>۱۶.۵٪</td><td><div class="progress"><span style="width:92%"></span></div></td><td>۲۰٪</td><td><span class="badge b-yellow">در مسیر</span></td></tr>
+            <tr><td>وصول مطالبات</td><td>۹۵٪</td><td>۹۱٪</td><td><div class="progress"><span style="width:91%"></span></div></td><td>۲۰٪</td><td><span class="badge b-yellow">در مسیر</span></td></tr>
+            <tr><td>نرخ مرجوعی</td><td>زیر ۲٪</td><td>۲.۸٪</td><td><div class="progress"><span style="width:71%"></span></div></td><td>۱۵٪</td><td><span class="badge b-red">نیاز به اقدام</span></td></tr>
+            <tr><td>مشتری فعال</td><td>۲۲۰</td><td>۱۸۶</td><td><div class="progress"><span style="width:85%"></span></div></td><td>۱۰٪</td><td><span class="badge b-yellow">در مسیر</span></td></tr>
+            <tr><td>پوشش ویزیت</td><td>۹۰٪</td><td>۸۴٪</td><td><div class="progress"><span style="width:93%"></span></div></td><td>۱۰٪</td><td><span class="badge b-green">خوب</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        در مصاحبه توضیح بده که فروش به‌تنهایی کافی نیست؛ KPI باید ترکیبی از فروش، حاشیه سود، وصول مطالبات، مرجوعی و پوشش بازار باشد.
+      </p>
+    </section>
+
+    <section id="talk" class="tab-panel">
+      <h2 class="section-title">نکات کلیدی برای جلسه استخدام</h2>
+      <div class="grid two-col">
+        <div class="card">
+          <h3>۳ پیام اصلی که باید بدهی</h3>
+          <ul class="clean">
+            <li>من منطقه را داده‌محور مدیریت می‌کنم؛ نه فقط بر اساس حس.</li>
+            <li>فروش را همراه با حاشیه سود، وصول مطالبات و رضایت مشتری می‌بینم.</li>
+            <li>در ۹۰ روز اول نظم، پوشش بازار و کاهش ضایعات را تثبیت می‌کنم.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>سوالاتی که می‌توانی از مصاحبه‌کننده بپرسی</h3>
+          <ul class="clean">
+            <li>مهم‌ترین چالش منطقه در ۶ ماه آینده چیست؟</li>
+            <li>هدف فروش، حاشیه سود و وصول مطالبات به چه صورت ارزیابی می‌شود؟</li>
+            <li>تیم منطقه چند نفر است و کانال‌های اصلی فروش کدام‌اند؟</li>
+            <li>وضعیت انبار، مرجوعی و کالای کم‌گردش در منطقه چگونه است؟</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">
+        هیچ‌وقت ادعا نکن این اعداد واقعی شرکت هدف هستند. بگو: «این یک نمونه از مدل مدیریتی من است؛ بعد از شناخت منطقه، داده‌های واقعی را جایگزین می‌کنم.»
+      </p>
+    </section>
+  </main>
+
+  <footer>ساخته‌شده برای ارائه در جلسه استخدام — نسخه پروتوتایپ</footer>
+</div>
+
+<script>
+  // تب‌ها
+  const tabButtons = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.tab-panel');
+  tabButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      tabButtons.forEach((b) => b.classList.remove('active'));
+      panels.forEach((p) => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // تنظیمات Chart.js
+  Chart.defaults.font.family = 'Vazirmatn, Tahoma, sans-serif';
+  Chart.defaults.color = '#374151';
+
+  new Chart(document.getElementById('salesChart'), {
+    type: 'line',
+    data: {
+      labels: ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور'],
+      datasets: [{
+        label: 'فروش (میلیون تومان)',
+        data: [820, 910, 880, 1040, 980, 1120],
+        borderColor: '#0f766e',
+        backgroundColor: 'rgba(15, 118, 110, 0.12)',
+        fill: true,
+        tension: 0.35,
+        pointRadius: 4
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { rtl: true, textDirection: 'rtl' }
+      },
+      scales: {
+        y: { ticks: { callback: (v) => v.toLocaleString('fa-IR') } },
+        x: { ticks: { maxRotation: 0 } }
+      }
+    }
+  });
+
+  new Chart(document.getElementById('channelChart'), {
+    type: 'doughnut',
+    data: {
+      labels: ['خشکبارفروشی', 'سوپرمارکت', 'عمده‌فروش', 'آنلاین'],
+      datasets: [{
+        data: [42, 28, 20, 10],
+        backgroundColor: ['#0f766e', '#14b8a6', '#f59e0b', '#3b82f6']
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom', rtl: true, textDirection: 'rtl' }
+      }
+    }
+  });
+
+  // CRM ساده
+  const STORAGE_KEY = 'ajil_crm_customers_v1';
+  const seed = [
+    { id: 1, name: 'فروشگاه آجیل یاس', type: 'خشکبارفروشی', city: 'تهران', phone: '0912...', status: 'فعال', potential: 80, next: 'پیگیری سفارش نوروز', notes: 'مشتری خوش‌حساب' },
+    { id: 2, name: 'سوپرمارکت البرز', type: 'سوپرمارکت', city: 'کرج', phone: '0935...', status: 'در مذاکره', potential: 60, next: 'ارسال پیش‌فاکتور', notes: 'علاقه به بسته‌های کوچک' },
+    { id: 3, name: 'عمده‌فروش بازار', type: 'عمده‌فروش', city: 'تهران', phone: '021...', status: 'بدهکار', potential: 90, next: 'وصول چک', notes: 'نیاز به کنترل سقف اعتبار' },
+    { id: 4, name: 'کافه رستوران سبز', type: 'رستوران/کافه', city: 'تهران', phone: '0919...', status: 'فعال', potential: 50, next: 'معرفی بسته جدید', notes: 'خرید ماهانه' },
+    { id: 5, name: 'هایپر شهر', type: 'هایپر', city: 'تهران', phone: '021...', status: 'جدید', potential: 70, next: 'جلسه معرفی', notes: 'پتانسیل بالا' }
+  ];
+
+  let customers;
+  try {
+    customers = JSON.parse(localStorage.getItem(STORAGE_KEY)) || seed;
+  } catch (e) {
+    customers = seed;
+  }
+
+  function saveCustomers() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(customers));
+    } catch (e) {
+      console.warn('ذخیره‌سازی مرورگر در دسترس نیست.', e);
+    }
+  }
+
+  function esc(s) {
+    return String(s ?? '').replace(/[&<>"']/g, (m) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+    }[m]));
+  }
+
+  function statusClass(status) {
+    const map = {
+      'فعال': 'b-green',
+      'در مذاکره': 'b-yellow',
+      'بدهکار': 'b-red',
+      'جدید': 'b-blue',
+      'غیرفعال': 'b-gray'
+    };
+    return map[status] || 'b-gray';
+  }
+
+  const crmBody = document.getElementById('crmBody');
+
+  function renderCustomers() {
+    crmBody.innerHTML = customers.map((c) => `
+      <tr>
+        <td>
+          <strong>${esc(c.name)}</strong>
+          <div class="muted" style="font-size:12px">${esc(c.notes || '')}</div>
+        </td>
+        <td>${esc(c.type)}</td>
+        <td>${esc(c.city)}</td>
+        <td>${esc(c.phone)}</td>
+        <td><span class="badge ${statusClass(c.status)}">${esc(c.status)}</span></td>
+        <td>${esc(c.potential)}٪</td>
+        <td>${esc(c.next)}</td>
+        <td><button class="danger-link" data-delete="${c.id}">حذف</button></td>
+      </tr>
+    `).join('');
+    updateCrmSummary();
+  }
+
+  function updateCrmSummary() {
+    const total = customers.length;
+    const active = customers.filter((c) => c.status === 'فعال').length;
+    const high = customers.filter((c) => Number(c.potential) >= 70).length;
+    const overdue = customers.filter((c) => c.status === 'بدهکار').length;
+
+    document.getElementById('crmTotal').textContent = total.toLocaleString('fa-IR');
+    document.getElementById('crmActive').textContent = active.toLocaleString('fa-IR');
+    document.getElementById('crmHigh').textContent = high.toLocaleString('fa-IR');
+    document.getElementById('crmOverdue').textContent = overdue.toLocaleString('fa-IR');
+  }
+
+  document.getElementById('customerForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const c = {
+      id: Date.now(),
+      name: String(f.get('name') || '').trim(),
+      type: f.get('type'),
+      city: String(f.get('city') || '').trim(),
+      phone: String(f.get('phone') || '').trim(),
+      status: f.get('status'),
+      potential: Number(f.get('potential') || 0),
+      next: String(f.get('next') || '').trim(),
+      notes: String(f.get('notes') || '').trim()
+    };
+    if (!c.name) return;
+    customers.unshift(c);
+    saveCustomers();
+    renderCustomers();
+    e.target.reset();
+  });
+
+  crmBody.addEventListener('click', (e) => {
+    const id = e.target.dataset.delete;
+    if (!id) return;
+    customers = customers.filter((c) => String(c.id) !== String(id));
+    saveCustomers();
+    renderCustomers();
+  });
+
+  renderCustomers();
+</script>
+</body>
+</html>
