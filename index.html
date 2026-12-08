@@ -17,6 +17,7 @@
 <button class="tab-btn" data-tab="sales">فروش</button>
 <button class="tab-btn" data-tab="advanced">تحلیل پیشرفته</button>
 <button class="tab-btn" data-tab="forecast">پیش‌بینی</button>
+<button class="tab-btn" data-tab="warehouse">انبار و پخش</button>
 <button class="tab-btn" data-tab="crm">مشتریان</button>
 <button class="tab-btn" data-tab="kpi">شاخص‌ها</button>
 </nav>
@@ -103,6 +104,56 @@
 <div class="card"><div class="chart-header">ضریب فصلی مازندران</div><div class="chart-box"><canvas id="seasonChart"></canvas></div></div>
 <div class="card"><div class="chart-header">پیش‌بینی فروش <span class="sub">میلیارد ریال</span></div><div class="chart-box"><canvas id="forecastChart"></canvas></div></div>
 </div>
+</section>
+
+<section id="warehouse" class="tab-panel">
+<div class="mini-stat-grid five">
+<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">ارزش موجودی</span><span class="mini-delta flat">انبار مرکزی</span></div><div class="mini-stat-bottom"><span class="mini-value">۲۸۵<span class="unit">میلیارد</span></span><span class="mini-bars flat"><span style="height:55%"></span><span style="height:60%"></span><span style="height:65%"></span><span style="height:70%"></span><span style="height:75%"></span></span></div></div>
+<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">گردش سالانه</span><span class="mini-delta flat">هدف ۶</span></div><div class="mini-stat-bottom"><span class="mini-value">۵.۲<span class="unit">بار</span></span><span class="mini-bars warn"><span style="height:50%"></span><span style="height:55%"></span><span style="height:60%"></span><span style="height:65%"></span><span style="height:70%"></span></span></div></div>
+<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">تکمیل سفارش</span><span class="mini-delta up">▲۲.۱٪</span></div><div class="mini-stat-bottom"><span class="mini-value">۹۴.۳٪</span><span class="mini-bars up"><span style="height:60%"></span><span style="height:68%"></span><span style="height:75%"></span><span style="height:82%"></span><span style="height:90%"></span></span></div></div>
+<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">کالای راکد</span><span class="mini-delta down">هدف زیر ۵٪</span></div><div class="mini-stat-bottom"><span class="mini-value">۸.۵٪</span><span class="mini-bars down"><span style="height:80%"></span><span style="height:75%"></span><span style="height:68%"></span><span style="height:60%"></span><span style="height:55%"></span></span></div></div>
+<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">تحویل به‌موقع</span><span class="mini-delta up">▲۱.۸٪</span></div><div class="mini-stat-bottom"><span class="mini-value">۹۱.۲٪</span><span class="mini-bars up"><span style="height:55%"></span><span style="height:62%"></span><span style="height:70%"></span><span style="height:78%"></span><span style="height:85%"></span></span></div></div>
+</div>
+<div class="grid two-col" style="margin-top:18px">
+<div class="card">
+<div class="chart-header">تحلیل الف/ب/ج موجودی</div>
+<div style="margin-top:10px">
+<div class="tier-item tier-a"><div class="tier-badge">الف</div><div class="tier-info"><strong>۱۸٪ اقلام — ۷۲٪ ارزش</strong><span>کنترل روزانه · شمارش دقیق</span><div class="tier-bar"><span style="width:72%"></span></div></div><div class="tier-pct">۷۲٪</div></div>
+<div class="tier-item tier-b"><div class="tier-badge">ب</div><div class="tier-info"><strong>۳۲٪ اقلام — ۲۰٪ ارزش</strong><span>کنترل هفتگی</span><div class="tier-bar"><span style="width:20%"></span></div></div><div class="tier-pct">۲۰٪</div></div>
+<div class="tier-item tier-c"><div class="tier-badge">ج</div><div class="tier-info"><strong>۵۰٪ اقلام — ۸٪ ارزش</strong><span>کنترل ماهانه</span><div class="tier-bar"><span style="width:8%"></span></div></div><div class="tier-pct">۸٪</div></div>
+</div>
+</div>
+<div class="card">
+<div class="chart-header">ظرفیت انبار مرکزی</div>
+<div style="margin-top:14px">
+<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px"><span>مصرف فعلی</span><strong style="color:var(--text)">۷۸٪</strong></div>
+<div class="wh-capacity-bar"><span style="width:78%"></span></div>
+<div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:4px"><span>۰٪</span><span>۷۸٪</span><span>۱۰۰٪</span></div>
+<div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;font-size:12px">
+<div><div style="color:var(--muted);font-size:10.5px;margin-bottom:2px">متراژ کل</div><strong>۴,۲۰۰ مترمربع</strong></div>
+<div><div style="color:var(--muted);font-size:10.5px;margin-bottom:2px">پالت فعال</div><strong>۱,۳۴۰ / ۱,۷۲۰</strong></div>
+<div><div style="color:var(--muted);font-size:10.5px;margin-bottom:2px">دمای انبار</div><strong style="color:#059669">۱۸ درجه ✓</strong></div>
+<div><div style="color:var(--muted);font-size:10.5px;margin-bottom:2px">رطوبت</div><strong style="color:#059669">۴۵٪ ✓</strong></div>
+<div><div style="color:var(--muted);font-size:10.5px;margin-bottom:2px">دقت موجودی</div><strong style="color:#059669">۹۸.۲٪ ✓</strong></div>
+<div><div style="color:var(--muted);font-size:10.5px;margin-bottom:2px">پیروی FEFO</div><strong style="color:#059669">۹۶٪ ✓</strong></div>
+</div>
+</div>
+</div>
+</div>
+<h2 class="section-title">هشدارهای انبار</h2>
+<div class="card"><div class="insights" id="whAlerts"></div></div>
+<h2 class="section-title">نقطه سفارش مجدد</h2>
+<div class="card table-wrap"><table><thead><tr><th>کالا</th><th>موجودی فعلی</th><th>نقطه سفارش</th><th>روز تا اتمام</th><th>وضعیت</th></tr></thead><tbody id="whReorderBody"></tbody></table></div>
+<h2 class="section-title">روند و عملکرد پخش</h2>
+<div class="grid two-col">
+<div class="card"><div class="chart-header">روند گردش موجودی <span class="sub">۶ ماه</span></div><div class="chart-box"><canvas id="whTurnoverChart"></canvas></div></div>
+<div class="card"><div class="chart-header">تحویل به‌موقع مسیرها</div><div class="chart-box"><canvas id="whDeliveryChart"></canvas></div></div>
+</div>
+<h2 class="section-title">مسیرهای پخش و بهره‌وری ناوگان</h2>
+<div class="card table-wrap"><table><thead><tr><th>مسیر</th><th>مشتریان</th><th>تحویل به‌موقع</th><th>هزینه هر تحویل</th><th>بهره‌وری</th></tr></thead><tbody id="whRouteBody"></tbody></table></div>
+<h2 class="section-title">پایش ماندگاری — روش FEFO</h2>
+<div class="card"><div style="font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.7">FEFO یعنی «اولین انقضا، اولین خروج» — برای آجیل و خشکبار حیاتی است. هر بچ با تاریخ انقضا ردیابی می‌شود تا از ضایعات جلوگیری شود.</div>
+<div class="table-wrap"><table style="min-width:700px"><thead><tr><th>کالا</th><th>کد بچ</th><th>تاریخ تولید</th><th>روز تا انقضا</th><th>مقدار (کیلو)</th><th>وضعیت</th></tr></thead><tbody id="whFefoBody"></tbody></table></div></div>
 </section>
 
 <section id="crm" class="tab-panel">
@@ -206,4 +257,4 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="script.js"></script>
 </body>
-</html>
+  </html>
