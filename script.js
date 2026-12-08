@@ -15,6 +15,19 @@ if(b.dataset.tab==='forecast'&&!FI){FI=1;setTimeout(iF,50)}
 if(b.dataset.tab==='warehouse'&&!WI){WI=1;setTimeout(iW,50)}
 })});
 
+var printBtn=document.getElementById('execPrintBtn');
+if(printBtn){printBtn.addEventListener('click',function(){
+var tabs=document.querySelectorAll('.tab-btn');
+var panels=document.querySelectorAll('.tab-panel');
+tabs.forEach(function(t){t.classList.remove('active')});
+panels.forEach(function(p){p.classList.remove('active')});
+var execTab=document.querySelector('[data-tab="executive"]');
+var execPanel=document.getElementById('executive');
+if(execTab)execTab.classList.add('active');
+if(execPanel)execPanel.classList.add('active');
+setTimeout(function(){window.print()},150);
+})}
+
 Chart.defaults.font.family='Vazirmatn,Tahoma,sans-serif';
 Chart.defaults.color='#64748b';
 Chart.defaults.font.size=12;
