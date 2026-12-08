@@ -3,7 +3,7 @@ window.addEventListener('error',function(e){try{var d=document.getElementById('_
 'use strict';
 if(typeof Chart==='undefined'){throw new Error('کتابخانه نمودار لود نشد')}
 var Q=document.querySelectorAll('.tab-btn'),P=document.querySelectorAll('.tab-panel');
-var SI=0,AI=0,FI=0;
+var SI=0,AI=0,FI=0,WI=0;
 Q.forEach(function(b){b.addEventListener('click',function(){
 Q.forEach(function(x){x.classList.remove('active')});
 P.forEach(function(p){p.classList.remove('active')});
@@ -12,6 +12,7 @@ document.getElementById(b.dataset.tab).classList.add('active');
 if(b.dataset.tab==='sales'&&!SI){SI=1;setTimeout(iS,50)}
 if(b.dataset.tab==='advanced'&&!AI){AI=1;setTimeout(iA,50)}
 if(b.dataset.tab==='forecast'&&!FI){FI=1;setTimeout(iF,50)}
+if(b.dataset.tab==='warehouse'&&!WI){WI=1;setTimeout(iW,50)}
 })});
 
 Chart.defaults.font.family='Vazirmatn,Tahoma,sans-serif';
@@ -74,6 +75,7 @@ return '<tr class="'+cls+'"><td><span class="rank-badge '+rc+'">'+fN(rk,0)+'</sp
 }).join('');
 }
 function rRT(){document.getElementById('routesList').innerHTML=RT.map(function(r){return '<div class="route-card"><div class="route-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div class="route-info"><strong>'+r.r+' · '+r.rg+'</strong><span>'+r.o+' · '+r.c+' مشتری</span></div><span class="route-pct">'+fN(r.cv,0)+'٪</span></div>'}).join('')}
+
 function iS(){
 try{rSP();rRT()}catch(e){console.warn('render',e)}
 var s=SP.slice().sort(function(a,b){return b.a-a.a});
@@ -112,6 +114,65 @@ try{new Chart(document.getElementById('seasonChart'),{type:'bar',data:{labels:SE
 try{new Chart(document.getElementById('forecastChart'),{type:'line',data:{labels:['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'],datasets:[{label:'واقعی',data:[118,124,135,148,152,160.6,null,null,null,null,null,null],borderColor:'#0d9488',backgroundColor:function(c){var g=c.chart.ctx.createLinearGradient(0,0,0,280);g.addColorStop(0,'rgba(13,148,136,.25)');g.addColorStop(1,'rgba(13,148,136,0)');return g},fill:!0,tension:.4,borderWidth:3,pointRadius:5,pointBackgroundColor:'#0d9488',pointBorderColor:'#fff',pointBorderWidth:2},{label:'پیش‌بینی',data:[null,null,null,null,null,160.6,112,108,155,102,105,220],borderColor:'#f59e0b',backgroundColor:'rgba(245,158,11,.08)',fill:!0,tension:.4,borderWidth:3,borderDash:[6,4],pointRadius:5,pointBackgroundColor:'#f59e0b',pointBorderColor:'#fff',pointBorderWidth:2}]},options:{responsive:!0,maintainAspectRatio:!1,plugins:{legend:{rtl:!0,textDirection:'rtl',labels:{boxWidth:10,boxHeight:10,usePointStyle:!0}}},scales:{y:{ticks:{callback:function(v){return fN(v,0)+' میلیارد'}},grid:{color:'#f1f5f9'},border:{display:!1}},x:{grid:{display:!1},border:{display:!1},ticks:{maxRotation:45,font:{size:10}}}}}})}catch(e){console.warn(e)}
 }
 
+/* ================= WAREHOUSE ================= */
+function iW(){
+try{
+var al=[
+{t:'danger',x:'۳ قلم کالای راکد بالای ۶۰ روز — ارزش ۱۲.۵ میلیارد ریال. پیشنهاد: تخفیف یا تخلیه عمده'},
+{t:'warn',x:'۲ بچ در آستانه انقضا (زیر ۳۰ روز) — پسته و گردو. باید سریع به فروش برسد'},
+{t:'warn',x:'۲ قلم زیر نقطه سفارش مجدد — گردو و میوه خشک. سفارش فوری به تأمین‌کننده'},
+{t:'info',x:'ظرفیت انبار ۷۸٪ — فضای کافی برای اوج نوروز'},
+{t:'success',x:'دقت موجودی ۹۸.۲٪ و پیروی FEFO ۹۶٪ — بالاتر از استاندارد صنعت'}
+];
+document.getElementById('whAlerts').innerHTML=al.map(function(a){return '<div class="insight '+a.t+'">'+a.x+'</div>'}).join('');
+
+var ro=[
+{p:'پسته احمدآقایی',c:850,r:600,d:4,s:'warn'},
+{p:'بادام درختی',c:1200,r:500,d:8,s:'ok'},
+{p:'گردو',c:280,r:400,d:2,s:'danger'},
+{p:'تخمه آفتابگردان',c:950,r:600,d:5,s:'ok'},
+{p:'میوه خشک مخلوط',c:150,r:300,d:1,s:'danger'}
+];
+document.getElementById('whReorderBody').innerHTML=ro.map(function(x){
+var bc=x.s==='ok'?'b-green':x.s==='warn'?'b-yellow':'b-red';
+var lb=x.s==='ok'?'سالم':x.s==='warn'?'نزدیک نقطه سفارش':'فوری — زیر نقطه';
+return '<tr><td><strong>'+x.p+'</strong></td><td class="money">'+fN(x.c,0)+' کیلو</td><td class="money">'+fN(x.r,0)+' کیلو</td><td><span style="font-weight:700">'+fN(x.d,0)+'</span> روز</td><td><span class="badge '+bc+'">'+lb+'</span></td></tr>';
+}).join('');
+
+var fe=[
+{p:'پسته',b:'B-1402-08',pr:'۱۴۰۲/۰۸/۱۵',ex:22,q:280},
+{p:'بادام',b:'B-1402-09',pr:'۱۴۰۲/۰۹/۰۵',ex:45,q:520},
+{p:'گردو',b:'B-1402-07',pr:'۱۴۰۲/۰۷/۲۰',ex:18,q:180},
+{p:'میوه خشک',b:'B-1402-06',pr:'۱۴۰۲/۰۶/۱۰',ex:75,q:95},
+{p:'تخمه',b:'B-1402-10',pr:'۱۴۰۲/۱۰/۰۱',ex:210,q:640}
+];
+document.getElementById('whFefoBody').innerHTML=fe.map(function(x){
+var bc=x.ex<=30?'b-red':x.ex<=60?'b-yellow':'b-green';
+var lb=x.ex<=30?'انقضای نزدیک':x.ex<=60?'هشدار':'سالم';
+var col=x.ex<=30?'#dc2626':x.ex<=60?'#92400e':'#0f172a';
+return '<tr><td><strong>'+x.p+'</strong></td><td style="font-family:monospace;font-size:11.5px">'+x.b+'</td><td>'+x.pr+'</td><td><span style="font-weight:700;color:'+col+'">'+fN(x.ex,0)+'</span> روز</td><td class="money">'+fN(x.q,0)+'</td><td><span class="badge '+bc+'">'+lb+'</span></td></tr>';
+}).join('');
+
+var rt=[
+{r:'مسیر ۱ — ساری',c:68,o:96,co:180},
+{r:'مسیر ۲ — بابل',c:62,o:93,co:210},
+{r:'مسیر ۳ — آمل و لاریجان',c:58,o:88,co:250},
+{r:'مسیر ۴ — قائم‌شهر و جویبار',c:54,o:91,co:220},
+{r:'مسیر ۵ — چالوس و نوشهر',c:49,o:94,co:280},
+{r:'مسیر ۶ — رامسر و تنکابن',c:45,o:85,co:310}
+];
+document.getElementById('whRouteBody').innerHTML=rt.map(function(x){
+var bc=x.o>=93?'b-green':x.o>=88?'b-yellow':'b-red';
+var costCls=x.co<=200?'#166534':x.co<=260?'#92400e':'#dc2626';
+var ef=Math.min(100,Math.round((x.o/100)*(220/x.co)*100));
+return '<tr><td><strong>'+x.r+'</strong></td><td>'+x.c+'</td><td><span class="badge '+bc+'">'+fN(x.o,0)+'٪</span></td><td><span style="color:'+costCls+';font-weight:700;font-size:12.5px">'+fN(x.co,0)+' هزار تومان</span></td><td><div class="progress"><span style="width:'+ef+'%"></span></div></td></tr>';
+}).join('');
+
+new Chart(document.getElementById('whTurnoverChart'),{type:'line',data:{labels:['مهر','آبان','آذر','دی','بهمن','اسفند'],datasets:[{label:'گردش موجودی',data:[4.8,5.0,5.1,5.4,5.2,5.2],borderColor:'#0d9488',backgroundColor:function(c){var g=c.chart.ctx.createLinearGradient(0,0,0,280);g.addColorStop(0,'rgba(13,148,136,.22)');g.addColorStop(1,'rgba(13,148,136,0)');return g},fill:!0,tension:.4,borderWidth:2.5,pointRadius:5,pointBackgroundColor:'#0d9488',pointBorderColor:'#fff',pointBorderWidth:2}]},options:{responsive:!0,maintainAspectRatio:!1,plugins:{legend:{display:!1}},scales:{y:{beginAtZero:!0,ticks:{callback:function(v){return fN(v,1)}},grid:{color:'#f1f5f9'},border:{display:!1}},x:{grid:{display:!1},border:{display:!1}}}}});
+new Chart(document.getElementById('whDeliveryChart'),{type:'bar',data:{labels:['مسیر ۱','مسیر ۲','مسیر ۳','مسیر ۴','مسیر ۵','مسیر ۶'],datasets:[{label:'تحویل به‌موقع',data:[96,93,88,91,94,85],backgroundColor:[96,93,88,91,94,85].map(function(v){return v>=93?'#0d9488':v>=88?'#f59e0b':'#ef4444'}),borderRadius:6,borderSkipped:!1}]},options:{responsive:!0,maintainAspectRatio:!1,plugins:{legend:{display:!1}},scales:{y:{beginAtZero:!0,max:100,ticks:{callback:function(v){return fN(v,0)+'٪'}},grid:{color:'#f1f5f9'},border:{display:!1}},x:{grid:{display:!1},border:{display:!1}}}}});
+}catch(e){console.warn('warehouse',e)}
+}
+
 /* ================= CRM ================= */
 var CKEY='ajil_crm_v2';
 var LKEY='ajil_loss_v1';
@@ -133,7 +194,6 @@ var CU;
 try{CU=JSON.parse(localStorage.getItem(CKEY))||CSEED}catch(e){CU=CSEED}
 function cSave(){try{localStorage.setItem(CKEY,JSON.stringify(CU))}catch(e){}}
 
-/* Loss reasons seed */
 var LOSS_SEED=[
 {id:1001,customerId:2,reason:'قیمت بالا',notes:'مشتری معتقد بود قیمت پسته از رقیب ۱۵٪ بالاتر است',by:'حسین موسوی',date:'۱۴۰۳/۱۲/۱۵',lostValue:1500000000},
 {id:1002,customerId:3,reason:'مشکل پرداخت',notes:'به دلیل چک برگشتی قبلی، سفارش جدید را رد کرد',by:'محمد کریمی',date:'۱۴۰۳/۱۲/۱۸',lostValue:5000000000},
@@ -214,7 +274,6 @@ document.getElementById('crmPipelineView').innerHTML=cols;
 
 function cRenderAll(){cKPIs();cRenderTable();cRenderPipeline()}
 
-/* Drawer */
 var EDIT_ID=null;
 var DRAWER=document.getElementById('crmDrawer');
 function openDrawer(id){
@@ -314,7 +373,7 @@ var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a
 var citySel=document.getElementById('crmCityFilter');
 CITIES.forEach(function(ct){var o=document.createElement('option');o.value=ct;o.textContent=ct;citySel.appendChild(o)});
 
-/* ================= LOSS REASONS ================= */
+/* ================= LOSS ================= */
 var lossReasonChart=null,lossByChart=null;
 
 function refreshLossForms(){
@@ -369,7 +428,6 @@ var labels=Object.keys(counts);var data=labels.map(function(k){return counts[k]}
 var palette=['#ef4444','#f59e0b','#3b82f6','#8b5cf6','#0d9488','#f97316','#14b8a6','#ec4899','#64748b'];
 if(lossReasonChart)lossReasonChart.destroy();
 lossReasonChart=new Chart(document.getElementById('lossReasonChart'),{type:'doughnut',data:{labels:labels,datasets:[{data:data,backgroundColor:palette.slice(0,labels.length),borderWidth:4,borderColor:'#fff',hoverOffset:6}]},options:{responsive:!0,maintainAspectRatio:!1,cutout:'55%',plugins:{legend:{position:'bottom',rtl:!0,textDirection:'rtl',labels:{padding:10,boxWidth:10,boxHeight:10,usePointStyle:!0}},tooltip:{rtl:!0,textDirection:'rtl',callbacks:{label:function(c){return ' '+c.label+': '+fN(c.parsed,0)+' مورد'}}}}}});
-
 var byCounts={};LR.forEach(function(r){byCounts[r.by||'نامشخص']=(byCounts[r.by||'نامشخص']||0)+1});
 var byLabels=Object.keys(byCounts);var byData=byLabels.map(function(k){return byCounts[k]});
 var byPalette=['#0d9488','#14b8a6','#f59e0b','#3b82f6','#8b5cf6','#f97316'];
