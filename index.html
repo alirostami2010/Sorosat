@@ -25,22 +25,106 @@
 <main>
 
 <section id="dashboard" class="tab-panel active">
-<div class="mini-stat-grid four">
-<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">تحقق هدف فروش</span><span class="mini-delta down">▼۱۲٪</span></div><div class="mini-stat-bottom"><span class="mini-value">۸۷٪</span><span class="mini-bars down"><span style="height:85%"></span><span style="height:75%"></span><span style="height:78%"></span><span style="height:55%"></span><span style="height:45%"></span></span></div></div>
-<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">مشتریان فعال</span><span class="mini-delta flat">هدف ۲۲۰</span></div><div class="mini-stat-bottom"><span class="mini-value">۱۸۶</span><span class="mini-bars warn"><span style="height:50%"></span><span style="height:55%"></span><span style="height:60%"></span><span style="height:65%"></span><span style="height:70%"></span></span></div></div>
-<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">وصول مطالبات</span><span class="mini-delta up">▲۶٪</span></div><div class="mini-stat-bottom"><span class="mini-value">۹۱٪</span><span class="mini-bars up"><span style="height:40%"></span><span style="height:55%"></span><span style="height:65%"></span><span style="height:75%"></span><span style="height:88%"></span></span></div></div>
-<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">نرخ مرجوعی</span><span class="mini-delta down">هدف ۲٪</span></div><div class="mini-stat-bottom"><span class="mini-value">۲.۸٪</span><span class="mini-bars warn"><span style="height:70%"></span><span style="height:62%"></span><span style="height:58%"></span><span style="height:50%"></span><span style="height:42%"></span></span></div></div>
+<div class="dash-alert">
+<div class="dash-alert-icon">⚠</div>
+<div class="dash-alert-content">
+<strong>۲ هشدار بحرانی این هفته</strong>
+<span>عمده‌فروش آمل بالاتر از سقف اعتبار · ۵ مشتری کلیدی در خطر ریزش</span>
 </div>
-<div class="grid two-col" style="margin-top:18px">
-<div class="card"><div class="chart-header">روند فروش</div><div class="chart-box"><canvas id="salesChart"></canvas></div></div>
-<div class="card"><div class="chart-header">سهم کانال‌های فروش</div><div class="chart-box"><canvas id="channelChart"></canvas></div></div>
+<button class="dash-alert-btn" data-nav="executive">مشاهده در گزارش ←</button>
 </div>
-<h2 class="section-title">وضعیت سریع منطقه</h2>
-<div class="card table-wrap"><table><thead><tr><th>شاخص</th><th>هدف</th><th>وضعیت فعلی</th><th>وضعیت</th></tr></thead><tbody>
-<tr><td>مشتریان فعال</td><td>۲۲۰</td><td>۱۸۶</td><td><span class="badge b-yellow">نیاز به اقدام</span></td></tr>
-<tr><td>پوشش ویزیت</td><td>۹۰٪</td><td>۸۴٪</td><td><span class="badge b-yellow">در مسیر</span></td></tr>
-<tr><td>مشتری جدید ماه</td><td>۱۵</td><td>۹</td><td><span class="badge b-red">عقب‌تر از هدف</span></td></tr>
-</tbody></table></div>
+<div class="dash-kpi-grid">
+<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">فروش ماه</span><span class="mini-delta up">▲۴.۲٪</span></div><div class="mini-stat-bottom"><span class="mini-value">۱۶۰.۶<span class="unit">میلیارد</span></span><span class="mini-bars up"><span style="height:45%"></span><span style="height:52%"></span><span style="height:60%"></span><span style="height:72%"></span><span style="height:85%"></span></span></div></div>
+<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">وصول</span><span class="mini-delta up">▲۳.۵٪</span></div><div class="mini-stat-bottom"><span class="mini-value">۹۱٪</span><span class="mini-bars up"><span style="height:55%"></span><span style="height:62%"></span><span style="height:70%"></span><span style="height:78%"></span><span style="height:88%"></span></span></div></div>
+<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">مشتری فعال</span><span class="mini-delta flat">هدف ۲۲۰</span></div><div class="mini-stat-bottom"><span class="mini-value">۱۸۶</span><span class="mini-bars warn"><span style="height:55%"></span><span style="height:60%"></span><span style="height:65%"></span><span style="height:70%"></span><span style="height:75%"></span></span></div></div>
+<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">مرجوعی</span><span class="mini-delta down">هدف ۲٪</span></div><div class="mini-stat-bottom"><span class="mini-value">۲.۸٪</span><span class="mini-bars warn"><span style="height:70%"></span><span style="height:62%"></span><span style="height:55%"></span><span style="height:48%"></span><span style="height:42%"></span></span></div></div>
+<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">تحقق هدف</span><span class="mini-delta down">۸.۲-</span></div><div class="mini-stat-bottom"><span class="mini-value">۹۱.۸٪</span><span class="mini-bars warn"><span style="height:50%"></span><span style="height:58%"></span><span style="height:65%"></span><span style="height:72%"></span><span style="height:80%"></span></span></div></div>
+<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">سلامت منطقه</span><span class="mini-delta up">▲۴</span></div><div class="mini-stat-bottom"><span class="mini-value">۸۶<span class="unit">/۱۰۰</span></span><span class="mini-bars up"><span style="height:55%"></span><span style="height:62%"></span><span style="height:70%"></span><span style="height:78%"></span><span style="height:86%"></span></span></div></div>
+</div>
+<div class="dash-charts">
+<div class="card">
+<div class="chart-header">روند فروش ۶ ماه گذشته <span class="sub">میلیارد ریال</span></div>
+<div class="chart-box"><canvas id="salesChart"></canvas></div>
+</div>
+<div class="card dashboard-target-card">
+<div class="chart-header">پیشرفت هدف ماهانه</div>
+<div class="dash-target-ring-wrap">
+<canvas id="dashTargetChart"></canvas>
+<div class="dash-target-center">
+<div class="dash-target-pct">۹۱.۸٪</div>
+<div class="dash-target-label">تحقق هدف</div>
+</div>
+</div>
+<div class="dash-target-legend">
+<div class="dash-target-row"><span class="dot-green"></span><span>محقق شده</span><strong>۱۶۰.۶ میلیارد</strong></div>
+<div class="dash-target-row"><span class="dot-gray"></span><span>باقی‌مانده</span><strong>۱۴.۴ میلیارد</strong></div>
+</div>
+</div>
+</div>
+<h2 class="section-title">نگاه سریع</h2>
+<div class="dash-row-3">
+<div class="card dash-insight-card">
+<div class="dash-insight-avatar success">ع</div>
+<div class="dash-insight-info">
+<div class="dash-insight-tag" style="color:#059669">🏆 ویزیتور برتر</div>
+<div class="dash-insight-name">علی رضایی</div>
+<div class="dash-insight-sub">۱۰۹٪ تحقق · ۳۸.۲ میلیارد</div>
+</div>
+</div>
+<div class="card dash-insight-card">
+<div class="dash-insight-avatar danger">⚠</div>
+<div class="dash-insight-info">
+<div class="dash-insight-tag" style="color:#dc2626">ریسک بحرانی</div>
+<div class="dash-insight-name">عمده‌فروش بازار آمل</div>
+<div class="dash-insight-sub">۷۵۰ م بدهی · بالاتر از سقف</div>
+</div>
+</div>
+<div class="card dash-insight-card">
+<div class="dash-insight-avatar warn">↗</div>
+<div class="dash-insight-info">
+<div class="dash-insight-tag" style="color:#d97706">فرصت رشد</div>
+<div class="dash-insight-name">اوج نوروز ۲.۲×</div>
+<div class="dash-insight-sub">پتانسیل +۳۷٪ فروش اسفند</div>
+</div>
+</div>
+</div>
+<h2 class="section-title">دسترسی سریع</h2>
+<div class="dash-nav-grid">
+<div class="dash-nav-card" data-nav="executive"><div class="dash-nav-icon" style="background:#fef3c7;color:#92400e">📊</div><div class="dash-nav-title">گزارش مدیرعامل</div><div class="dash-nav-sub">خلاصه یک‌صفحه‌ای</div></div>
+<div class="dash-nav-card" data-nav="sales"><div class="dash-nav-icon" style="background:#ccfbf1;color:#0f766e">📈</div><div class="dash-nav-title">فروش</div><div class="dash-nav-sub">عملکرد ویزیتورها</div></div>
+<div class="dash-nav-card" data-nav="advanced"><div class="dash-nav-icon" style="background:#dbeafe;color:#1e40af">🔍</div><div class="dash-nav-title">تحلیل پیشرفته</div><div class="dash-nav-sub">ریزش و Perfect Store</div></div>
+<div class="dash-nav-card" data-nav="forecast"><div class="dash-nav-icon" style="background:#ede9fe;color:#5b21b6">🔮</div><div class="dash-nav-title">پیش‌بینی</div><div class="dash-nav-sub">فصلی و ۱۲ ماهه</div></div>
+<div class="dash-nav-card" data-nav="warehouse"><div class="dash-nav-icon" style="background:#fef2f2;color:#991b1b">📦</div><div class="dash-nav-title">انبار و پخش</div><div class="dash-nav-sub">FEFO و ناوگان</div></div>
+<div class="dash-nav-card" data-nav="crm"><div class="dash-nav-icon" style="background:#f0fdfa;color:#0d9488">👥</div><div class="dash-nav-title">مشتریان</div><div class="dash-nav-sub">CRM و دلایل</div></div>
+</div>
+<div class="dash-row-2">
+<div class="card">
+<div class="chart-header">۵ مشتری برتر ماه</div>
+<table class="dash-mini-table">
+<thead><tr><th>مشتری</th><th>شهر</th><th>فروش</th></tr></thead>
+<tbody>
+<tr><td>فروشگاه آجیل یاس</td><td>ساری</td><td class="money">۱۲ میلیارد</td></tr>
+<tr><td>عمده‌فروش بازار آمل</td><td>آمل</td><td class="money">۱۵ میلیارد</td></tr>
+<tr><td>خشکبار و سوغات رامسر</td><td>رامسر</td><td class="money">۸ میلیارد</td></tr>
+<tr><td>میوه خشک ساری</td><td>ساری</td><td class="money">۶ میلیارد</td></tr>
+<tr><td>سوپرمارکت کاسپین</td><td>بابلسر</td><td class="money">۴.۵ میلیارد</td></tr>
+</tbody>
+</table>
+</div>
+<div class="card">
+<div class="chart-header">۵ بدهکار بزرگ</div>
+<table class="dash-mini-table">
+<thead><tr><th>مشتری</th><th>مسئول</th><th>بدهی</th></tr></thead>
+<tbody>
+<tr><td>عمده‌فروش بازار آمل</td><td>محمد کریمی</td><td class="money" style="color:#dc2626">۷۵۰ میلیون</td></tr>
+<tr><td>فروشگاه آجیل یاس</td><td>علی رضایی</td><td class="money" style="color:#dc2626">۱۲۰ میلیون</td></tr>
+<tr><td>سوپرمارکت کاسپین</td><td>حسین موسوی</td><td class="money">۵۰ میلیون</td></tr>
+<tr><td>میوه خشک ساری</td><td>علی رضایی</td><td class="money">بدون بدهی</td></tr>
+<tr><td>هایپر شهر</td><td>رضا احمدی</td><td class="money">بدون بدهی</td></tr>
+</tbody>
+</table>
+</div>
+</div>
 </section>
 
 <section id="executive" class="tab-panel">
@@ -53,7 +137,6 @@
 <button class="btn exec-print-btn" id="execPrintBtn">چاپ / خروجی PDF</button>
 </div>
 </div>
-
 <div class="exec-hero">
 <div class="exec-score">
 <div class="exec-score-ring">
@@ -75,7 +158,6 @@
 <p>فروش ۹۱.۸٪ هدف، وصول مطالبات ۹۱٪ و مرجوعی ۲.۸٪ محقق شد. بزرگ‌ترین ریسک: <strong>۵ مشتری کلیدی در خطر ریزش</strong> با ارزش ۲۸.۵ میلیارد ریال. بزرگ‌ترین فرصت: <strong>اوج نوروز با ضریب ۲.۲×</strong> و پتانسیل رشد ۳۷٪ فروش منطقه.</p>
 </div>
 </div>
-
 <div class="exec-kpi-grid">
 <div class="exec-kpi good"><div class="exec-kpi-lbl">فروش محقق</div><div class="exec-kpi-val">۱۶۰.۶</div><div class="exec-kpi-target">هدف ۱۷۵ میلیارد · ۹۱.۸٪</div></div>
 <div class="exec-kpi warn"><div class="exec-kpi-lbl">وصول مطالبات</div><div class="exec-kpi-val">۹۱٪</div><div class="exec-kpi-target">هدف ۹۵٪ · فاصله ۴٪</div></div>
@@ -84,7 +166,6 @@
 <div class="exec-kpi warn"><div class="exec-kpi-lbl">گردش انبار</div><div class="exec-kpi-val">۵.۲</div><div class="exec-kpi-target">هدف ۶ بار در سال</div></div>
 <div class="exec-kpi good"><div class="exec-kpi-lbl">تحویل به‌موقع</div><div class="exec-kpi-val">۹۱.۲٪</div><div class="exec-kpi-target">هدف ۹۵٪ · در مسیر</div></div>
 </div>
-
 <div class="exec-section-title">۳ اولویت فوری این هفته</div>
 <div class="exec-priorities">
 <div class="exec-priority urgent">
@@ -106,7 +187,6 @@
 <div class="exec-priority-meta"><span>مسئول: <strong>مدیر منطقه + انبار</strong></span><span>مهلت: <strong>۲ هفته</strong></span></div>
 </div>
 </div>
-
 <div class="exec-row">
 <div class="exec-card">
 <h4><span class="dot" style="background:#ef4444"></span>ریسک‌های کلیدی</h4>
@@ -127,7 +207,6 @@
 </ul>
 </div>
 </div>
-
 <div class="exec-row">
 <div class="exec-card">
 <h4><span class="dot" style="background:#0d9488"></span>عملکرد فروش</h4>
@@ -152,7 +231,6 @@
 </table>
 </div>
 </div>
-
 <div class="exec-row">
 <div class="exec-card">
 <h4><span class="dot" style="background:#0d9488"></span>وضعیت انبار و پخش</h4>
@@ -177,7 +255,6 @@
 </table>
 </div>
 </div>
-
 <div class="exec-footer">
 گزارش تهیه‌شده توسط مدیر منطقه · محرمانه · برای جلسه هیئت‌مدیره
 </div>
@@ -327,7 +404,6 @@
 <div id="crmEmpty" class="crm-empty" style="display:none">مشتری با این فیلترها یافت نشد</div>
 </div>
 <div id="crmPipelineView" class="crm-pipeline" style="display:none"></div>
-
 <h2 class="section-title">دلایل از دست رفتن فروش</h2>
 <div class="mini-stat-grid four">
 <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">کل موارد</span><span class="mini-delta down">ثبت‌شده</span></div><div class="mini-stat-bottom"><span class="mini-value" id="lrTotal">۰</span></div></div>
@@ -367,14 +443,33 @@
 </section>
 
 <section id="kpi" class="tab-panel">
-<h2 class="section-title">جدول شاخص‌های کلیدی و وزن‌دهی</h2>
-<div class="card table-wrap"><table><thead><tr><th>شاخص</th><th>هدف</th><th>عملکرد فعلی</th><th>پیشرفت</th><th>وزن</th><th>وضعیت</th></tr></thead><tbody>
-<tr><td>فروش ریالی</td><td>۱۰۰٪</td><td>۸۷٪</td><td><div class="progress danger"><span style="width:87%"></span></div></td><td>۳۰٪</td><td><span class="badge b-red">نیاز به اقدام</span></td></tr>
-<tr><td>وصول مطالبات</td><td>۹۵٪</td><td>۹۱٪</td><td><div class="progress warn"><span style="width:91%"></span></div></td><td>۲۵٪</td><td><span class="badge b-yellow">در مسیر</span></td></tr>
-<tr><td>نرخ مرجوعی</td><td>زیر ۲٪</td><td>۲.۸٪</td><td><div class="progress danger"><span style="width:71%"></span></div></td><td>۲۰٪</td><td><span class="badge b-red">نیاز به اقدام</span></td></tr>
-<tr><td>مشتری فعال</td><td>۲۲۰</td><td>۱۸۶</td><td><div class="progress warn"><span style="width:85%"></span></div></td><td>۱۵٪</td><td><span class="badge b-yellow">در مسیر</span></td></tr>
-<tr><td>پوشش ویزیت</td><td>۹۰٪</td><td>۸۴٪</td><td><div class="progress"><span style="width:93%"></span></div></td><td>۱۰٪</td><td><span class="badge b-green">خوب</span></td></tr>
-</tbody></table></div>
+<div class="kpi-overview">
+<div class="kpi-score-card">
+<div class="kpi-score-ring">
+<svg width="130" height="130" viewBox="0 0 130 130">
+<circle cx="65" cy="65" r="55" fill="none" stroke="#eef2f7" stroke-width="12"/>
+<circle cx="65" cy="65" r="55" fill="none" stroke="url(#kpiGrad)" stroke-width="12" stroke-linecap="round" stroke-dasharray="345.6" stroke-dashoffset="55.3"/>
+<defs><linearGradient id="kpiGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#14b8a6"/><stop offset="100%" stop-color="#0d9488"/></linearGradient></defs>
+</svg>
+<div class="kpi-score-inner">
+<div><div class="kpi-score-num">۸۴</div><div class="kpi-score-lbl">از ۱۰۰</div></div>
+</div>
+</div>
+<div class="kpi-score-info">
+<div class="kpi-score-title">امتیاز کلی شاخص‌ها</div>
+<div class="kpi-score-sub">میانگین وزنی ۱۵ شاخص کلیدی</div>
+<div class="kpi-score-trend up">▲ +۲.۵ نسبت به ماه قبل</div>
+</div>
+</div>
+<div class="kpi-summary-grid">
+<div class="kpi-summary-item good"><div class="val">۰</div><div class="lbl">سبز (عالی)</div></div>
+<div class="kpi-summary-item warn"><div class="val">۰</div><div class="lbl">زرد (در مسیر)</div></div>
+<div class="kpi-summary-item bad"><div class="val">۰</div><div class="lbl">قرمز (نیاز به اقدام)</div></div>
+</div>
+</div>
+<div id="kpiCategories"></div>
+<h2 class="section-title">روند شاخص‌های کلیدی در ۶ ماه</h2>
+<div class="card"><div class="chart-box" style="height:340px"><canvas id="kpiTrendChart"></canvas></div></div>
 </section>
 
 </main>
@@ -398,4 +493,4 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="script.js"></script>
 </body>
-                                                                                                                                                                                                                                                                                                                                                                        </html>
+  </html>
