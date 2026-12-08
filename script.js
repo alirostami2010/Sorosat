@@ -19,10 +19,12 @@ Chart.defaults.color='#64748b';
 Chart.defaults.font.size=12;
 
 function fN(n,d){d=d||1;var v=Number(n);return v.toLocaleString('fa-IR',{minimumFractionDigits:v%1===0?0:d,maximumFractionDigits:d})}
+function fMoney(n){n=Number(n)||0;if(n>=1000000000)return fN(n/1000000000,1)+' میلیارد';if(n>=1000000)return fN(n/1000000,0)+' میلیون';return fN(n,0)+' ریال'}
 function stat(p){if(p>=100)return['b-green','عالی'];if(p>=90)return['b-blue','خوب'];if(p>=80)return['b-yellow','قابل قبول'];return['b-red','نیاز به توجه']}
 function progC(p){return p>=100?'':p>=85?'warn':'danger'}
 function dlC(d){return d>0.5?'delta-up':d<-0.5?'delta-down':'delta-flat'}
 function dlT(d){return (d>0.5?'▲':d<-0.5?'▼':'●')+' '+fN(Math.abs(d),1)+'٪'}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]})}
 
 var SP=[
 {n:'علی رضایی',r:'ساری',ro:'مسیر ۱',t:35,a:38.2,c:96,re:1.6,v:356,pv:102,so:36.2,pf:{s:96,l:92,p:88}},
@@ -72,7 +74,6 @@ return '<tr class="'+cls+'"><td><span class="rank-badge '+rc+'">'+fN(rk,0)+'</sp
 }).join('');
 }
 function rRT(){document.getElementById('routesList').innerHTML=RT.map(function(r){return '<div class="route-card"><div class="route-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div class="route-info"><strong>'+r.r+' · '+r.rg+'</strong><span>'+r.o+' · '+r.c+' مشتری</span></div><span class="route-pct">'+fN(r.cv,0)+'٪</span></div>'}).join('')}
-
 function iS(){
 try{rSP();rRT()}catch(e){console.warn('render',e)}
 var s=SP.slice().sort(function(a,b){return b.a-a.a});
@@ -89,14 +90,12 @@ var b=gpct>10?'b-red':gpct>5?'b-yellow':'b-green';
 var l=gpct>10?'رسوب بالا':gpct>5?'نیاز به بهبود':'سالم';
 return '<tr><td><div class="salesperson-name">'+p.n+'</div><div class="salesperson-region">'+p.r+'</div></td><td>'+p.r+'</td><td class="money">'+fN(p.a,1)+'</td><td class="money">'+fN(p.so,1)+'</td><td class="money" style="color:'+(gpct>8?'#dc2626':'#0f172a')+'">'+fN(gp,1)+'</td><td><span style="font-weight:700;color:'+(gpct>8?'#dc2626':'#0f172a')+'">'+fN(gpct,1)+'٪</span></td><td><span class="badge '+b+'">'+l+'</span></td></tr>';
 }).join('');
-
 document.getElementById('perfectGrid').innerHTML=SP.map(function(p){
 var av=(p.pf.s+p.pf.l+p.pf.p)/3;
 var cls=av>=85?'excellent':av>=75?'warning':'critical';
 var sc=av>=85?'#10b981':av>=75?'#f59e0b':'#ef4444';
 return '<div class="perfect-card '+cls+'"><div class="perfect-head"><div><div class="perfect-name">'+p.n+'</div><div class="perfect-city">'+p.r+'</div></div><div class="perfect-score" style="color:'+sc+'">'+fN(av,1)+'</div></div><div class="perfect-rows"><div class="perfect-row"><span class="label">عکس قفسه</span><div class="bar"><span style="width:'+p.pf.s+'%"></span></div><span class="val">'+p.pf.s+'</span></div><div class="perfect-row"><span class="label">چیدمان</span><div class="bar"><span style="width:'+p.pf.l+'%"></span></div><span class="val">'+p.pf.l+'</span></div><div class="perfect-row"><span class="label">ابزار فروش</span><div class="bar"><span style="width:'+p.pf.p+'%"></span></div><span class="val">'+p.pf.p+'</span></div></div></div>';
 }).join('');
-
 document.getElementById('churnBody').innerHTML=CH.map(function(c){
 var rt=c.lo/c.av,b,l,a;
 if(rt>=1.7){b='b-red';l='خطر بالا';a='تماس فوری + پیشنهاد ویژه'}
@@ -110,54 +109,302 @@ function iA(){rAdv()}
 
 function iF(){
 try{new Chart(document.getElementById('seasonChart'),{type:'bar',data:{labels:SE.map(function(s){return s.m}),datasets:[{label:'ضریب فصلی',data:SE.map(function(s){return s.mt}),backgroundColor:SE.map(function(s){return s.mt>=2?'#f59e0b':s.mt>=1.5?'#14b8a6':'#94a3b8'}),borderRadius:6}]},options:{responsive:!0,maintainAspectRatio:!1,plugins:{legend:{display:!1}},scales:{y:{beginAtZero:!0,ticks:{callback:function(v){return fN(v,1)+'×'}},grid:{color:'#f1f5f9'},border:{display:!1}},x:{grid:{display:!1},border:{display:!1},ticks:{maxRotation:45,font:{size:10}}}}}})}catch(e){console.warn(e)}
-
 try{new Chart(document.getElementById('forecastChart'),{type:'line',data:{labels:['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'],datasets:[{label:'واقعی',data:[118,124,135,148,152,160.6,null,null,null,null,null,null],borderColor:'#0d9488',backgroundColor:function(c){var g=c.chart.ctx.createLinearGradient(0,0,0,280);g.addColorStop(0,'rgba(13,148,136,.25)');g.addColorStop(1,'rgba(13,148,136,0)');return g},fill:!0,tension:.4,borderWidth:3,pointRadius:5,pointBackgroundColor:'#0d9488',pointBorderColor:'#fff',pointBorderWidth:2},{label:'پیش‌بینی',data:[null,null,null,null,null,160.6,112,108,155,102,105,220],borderColor:'#f59e0b',backgroundColor:'rgba(245,158,11,.08)',fill:!0,tension:.4,borderWidth:3,borderDash:[6,4],pointRadius:5,pointBackgroundColor:'#f59e0b',pointBorderColor:'#fff',pointBorderWidth:2}]},options:{responsive:!0,maintainAspectRatio:!1,plugins:{legend:{rtl:!0,textDirection:'rtl',labels:{boxWidth:10,boxHeight:10,usePointStyle:!0}}},scales:{y:{ticks:{callback:function(v){return fN(v,0)+' میلیارد'}},grid:{color:'#f1f5f9'},border:{display:!1}},x:{grid:{display:!1},border:{display:!1},ticks:{maxRotation:45,font:{size:10}}}}}})}catch(e){console.warn(e)}
 }
 
-var KEY='ajil_crm_v1';
-var SEED=[
-{id:1,name:'فروشگاه آجیل یاس',type:'خشکبارفروشی',city:'ساری',phone:'0912...',status:'فعال',potential:80,next:'پیگیری سفارش نوروز',notes:'خوش‌حساب'},
-{id:2,name:'سوپرمارکت البرز',type:'سوپرمارکت',city:'بابل',phone:'0935...',status:'در مذاکره',potential:60,next:'ارسال پیش‌فاکتور',notes:'بسته کوچک'},
-{id:3,name:'عمده‌فروش بازار آمل',type:'عمده‌فروش',city:'آمل',phone:'0121...',status:'بدهکار',potential:90,next:'وصول چک',notes:'کنترل اعتبار'},
-{id:4,name:'کافه رستوران ساحل',type:'رستوران/کافه',city:'چالوس',phone:'0919...',status:'فعال',potential:55,next:'بسته تابستانه',notes:'تیر-شهریور'},
-{id:5,name:'هایپر شهر',type:'هایپر',city:'قائم‌شهر',phone:'0123...',status:'جدید',potential:70,next:'جلسه معرفی',notes:'پتانسیل بالا'},
-{id:6,name:'سوپرمارکت کاسپین',type:'سوپرمارکت',city:'بابلسر',phone:'0936...',status:'فعال',potential:65,next:'کمپین نوروز',notes:'خرید منظم'},
-{id:7,name:'خشکبار سوغات رامسر',type:'خشکبارفروشی',city:'رامسر',phone:'0911...',status:'فعال',potential:85,next:'بسته سوغات',notes:'فصلی قوی'},
-{id:8,name:'بازار روز تنکابن',type:'عمده‌فروش',city:'تنکابن',phone:'0914...',status:'در مذاکره',potential:55,next:'ارسال نمونه',notes:'بازار عمده'}
+/* ================= CRM ================= */
+var CKEY='ajil_crm_v2';
+var LKEY='ajil_loss_v1';
+var CITIES=['ساری','بابل','آمل','قائم‌شهر','چالوس','نوشهر','رامسر','تنکابن','بابلسر','جویبار','بهشهر','نکا','لاریجان','کلاردشت'];
+var CSEED=[
+{id:1,name:'فروشگاه آجیل یاس',type:'خشکبارفروشی',city:'ساری',phone:'09121111111',owner:'علی رضایی',status:'فعال',potential:80,creditLimit:500000000,debt:120000000,monthlyAvg:12000000000,lastOrderDays:5,avgInterval:10,nextAction:'پیگیری سفارش نوروز',nextDate:'۱۴۰۳/۱۲/۲۵',notes:'خوش‌حساب',history:[{date:'۱۴۰۳/۱۲/۲۰',type:'سفارش',note:'سفارش ۵ میلیارد ریال'},{date:'۱۴۰۳/۱۲/۱۸',type:'تماس',note:'پیگیری سفارش عید'}]},
+{id:2,name:'سوپرمارکت البرز',type:'سوپرمارکت',city:'بابل',phone:'09352222222',owner:'حسین موسوی',status:'در مذاکره',potential:60,creditLimit:200000000,debt:0,monthlyAvg:3000000000,lastOrderDays:22,avgInterval:12,nextAction:'ارسال پیش‌فاکتور',nextDate:'۱۴۰۳/۱۲/۲۸',notes:'بسته کوچک',history:[{date:'۱۴۰۳/۱۲/۱۵',type:'تماس',note:'علاقه به بسته نوروزی'}]},
+{id:3,name:'عمده‌فروش بازار آمل',type:'عمده‌فروش',city:'آمل',phone:'01213333333',owner:'محمد کریمی',status:'بدهکار',potential:90,creditLimit:800000000,debt:750000000,monthlyAvg:15000000000,lastOrderDays:18,avgInterval:10,nextAction:'وصول چک',nextDate:'۱۴۰۳/۱۲/۲۲',notes:'کنترل اعتبار',history:[{date:'۱۴۰۳/۱۲/۲۰',type:'یادداشت',note:'چک ۵۰۰ میلیون با تاریخ ۲۲'}]},
+{id:4,name:'کافه رستوران ساحل',type:'رستوران/کافه',city:'چالوس',phone:'09194444444',owner:'امیر حسینی',status:'فعال',potential:55,creditLimit:150000000,debt:0,monthlyAvg:2000000000,lastOrderDays:5,avgInterval:7,nextAction:'بسته تابستانه',nextDate:'۱۴۰۳/۱۲/۳۰',notes:'تیر-شهریور',history:[]},
+{id:5,name:'هایپر شهر',type:'هایپر',city:'قائم‌شهر',phone:'01235555555',owner:'رضا احمدی',status:'جدید',potential:70,creditLimit:100000000,debt:0,monthlyAvg:0,lastOrderDays:0,avgInterval:0,nextAction:'جلسه معرفی',nextDate:'۱۴۰۳/۱۲/۲۵',notes:'پتانسیل بالا',history:[]},
+{id:6,name:'سوپرمارکت کاسپین',type:'سوپرمارکت',city:'بابلسر',phone:'09366666666',owner:'حسین موسوی',status:'فعال',potential:65,creditLimit:200000000,debt:50000000,monthlyAvg:4500000000,lastOrderDays:6,avgInterval:9,nextAction:'کمپین نوروز',nextDate:'۱۴۰۴/۰۱/۰۵',notes:'خرید منظم',history:[]},
+{id:7,name:'خشکبار و سوغات رامسر',type:'خشکبارفروشی',city:'رامسر',phone:'09117777777',owner:'سعید نوری',status:'فعال',potential:85,creditLimit:400000000,debt:0,monthlyAvg:8000000000,lastOrderDays:8,avgInterval:10,nextAction:'بسته سوغات',nextDate:'۱۴۰۴/۰۱/۰۳',notes:'فصلی قوی',history:[]},
+{id:8,name:'بازار روز تنکابن',type:'عمده‌فروش',city:'تنکابن',phone:'09148888888',owner:'سعید نوری',status:'در مذاکره',potential:55,creditLimit:100000000,debt:0,monthlyAvg:1000000000,lastOrderDays:25,avgInterval:14,nextAction:'ارسال نمونه',nextDate:'۱۴۰۳/۱۲/۲۶',notes:'بازار عمده',history:[]},
+{id:9,name:'میوه خشک ساری',type:'خشکبارفروشی',city:'ساری',phone:'09129999999',owner:'علی رضایی',status:'فعال',potential:70,creditLimit:300000000,debt:0,monthlyAvg:6000000000,lastOrderDays:3,avgInterval:10,nextAction:'پیگیری',nextDate:'۱۴۰۴/۰۱/۰۲',notes:'',history:[]},
+{id:10,name:'رستوران دریا',type:'رستوران/کافه',city:'نوشهر',phone:'09191234567',owner:'امیر حسینی',status:'جدید',potential:45,creditLimit:0,debt:0,monthlyAvg:0,lastOrderDays:0,avgInterval:0,nextAction:'تماس اول',nextDate:'۱۴۰۳/۱۲/۲۷',notes:'',history:[]},
+{id:11,name:'هایپر خزر',type:'هایپر',city:'بابلسر',phone:'01142345678',owner:'حسین موسوی',status:'غیرفعال',potential:30,creditLimit:100000000,debt:0,monthlyAvg:0,lastOrderDays:90,avgInterval:15,nextAction:'بررسی مجدد',nextDate:'',notes:'از دست رفته',history:[]}
 ];
-
 var CU;
-try{CU=JSON.parse(localStorage.getItem(KEY))||SEED}catch(e){CU=SEED}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(CU))}catch(e){}}
-function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]})}
-function sc(s){return{'فعال':'b-green','در مذاکره':'b-yellow','بدهکار':'b-red','جدید':'b-blue','غیرفعال':'b-gray'}[s]||'b-gray'}
+try{CU=JSON.parse(localStorage.getItem(CKEY))||CSEED}catch(e){CU=CSEED}
+function cSave(){try{localStorage.setItem(CKEY,JSON.stringify(CU))}catch(e){}}
 
-function rC(){
-try{
-document.getElementById('crmBody').innerHTML=CU.map(function(c){
-return '<tr><td><strong>'+esc(c.name)+'</strong><div class="muted" style="font-size:11.5px">'+esc(c.notes||'')+'</div></td><td>'+esc(c.type)+'</td><td>'+esc(c.city)+'</td><td>'+esc(c.phone)+'</td><td><span class="badge '+sc(c.status)+'">'+esc(c.status)+'</span></td><td>'+esc(c.potential)+'٪</td><td>'+esc(c.next)+'</td><td><button class="btn-link" data-d="'+c.id+'">حذف</button></td></tr>';
-}).join('');
-document.getElementById('crmTotal').textContent=CU.length.toLocaleString('fa-IR');
-document.getElementById('crmActive').textContent=CU.filter(function(c){return c.status==='فعال'}).length.toLocaleString('fa-IR');
-document.getElementById('crmHigh').textContent=CU.filter(function(c){return Number(c.potential)>=70}).length.toLocaleString('fa-IR');
-document.getElementById('crmOverdue').textContent=CU.filter(function(c){return c.status==='بدهکار'}).length.toLocaleString('fa-IR');
-}catch(e){console.warn('crm',e)}
+/* Loss reasons seed */
+var LOSS_SEED=[
+{id:1001,customerId:2,reason:'قیمت بالا',notes:'مشتری معتقد بود قیمت پسته از رقیب ۱۵٪ بالاتر است',by:'حسین موسوی',date:'۱۴۰۳/۱۲/۱۵',lostValue:1500000000},
+{id:1002,customerId:3,reason:'مشکل پرداخت',notes:'به دلیل چک برگشتی قبلی، سفارش جدید را رد کرد',by:'محمد کریمی',date:'۱۴۰۳/۱۲/۱۸',lostValue:5000000000},
+{id:1003,customerId:5,reason:'رقیب قوی‌تر',notes:'رقیب با تخفیف ویژه و اعتبار ۳۰ روزه وارد شده',by:'رضا احمدی',date:'۱۴۰۳/۱۲/۲۰',lostValue:800000000},
+{id:1004,customerId:8,reason:'تحویل دیر',notes:'دو بار سفارش با تأخیر ۳ روزه رسید',by:'سعید نوری',date:'۱۴۰۳/۱۲/۲۲',lostValue:1200000000},
+{id:1005,customerId:10,reason:'عدم پیگیری',notes:'هیچ‌کس بعد از تماس اول پیگیری نکرد',by:'امیر حسینی',date:'۱۴۰۳/۱۲/۲۳',lostValue:600000000},
+{id:1006,customerId:11,reason:'کیفیت پایین',notes:'شکایت از رطوبت و بوی نامطبوع گردو',by:'حسین موسوی',date:'۱۴۰۳/۱۲/۱۰',lostValue:2000000000},
+{id:1007,customerId:2,reason:'تنوع کم',notes:'بسته‌بندی‌های کوچک و تک‌نفره نداشتیم',by:'حسین موسوی',date:'۱۴۰۳/۱۲/۲۴',lostValue:900000000}
+];
+var LR;
+try{LR=JSON.parse(localStorage.getItem(LKEY))||LOSS_SEED}catch(e){LR=LOSS_SEED}
+function lSave(){try{localStorage.setItem(LKEY,JSON.stringify(LR))}catch(e){}}
+
+function gradeTier(v){if(v>=10000000000)return 'الف';if(v>=4000000000)return 'ب';return 'ج'}
+function churnOf(c){if(!c.avgInterval||c.avgInterval<=0)return{r:0,label:'جدید',cls:'b-blue',ratio:'—'};var r=c.lastOrderDays/c.avgInterval;var cls=r>=1.7?'b-red':r>=1.2?'b-yellow':'b-green';var lab=r>=1.7?'خطر بالا':r>=1.2?'خطر متوسط':'سالم';return{r:r,label:lab,cls:cls,ratio:fN(r,2)+'×'}}
+function tierCls(t){return{'الف':'crm-tier-الف','ب':'crm-tier-ب','ج':'crm-tier-ج'}[t]||'crm-tier-ج'}
+
+function cFilter(){
+var q=(document.getElementById('crmSearch').value||'').trim().toLowerCase();
+var tf=document.getElementById('crmTierFilter').value;
+var cf=document.getElementById('crmCityFilter').value;
+var sf=document.getElementById('crmStatusFilter').value;
+var sort=document.getElementById('crmSortBy').value;
+var arr=CU.filter(function(c){
+if(q&&!(c.name.toLowerCase().indexOf(q)>-1||(c.phone||'').indexOf(q)>-1))return false;
+if(tf&&gradeTier(c.monthlyAvg)!==tf)return false;
+if(cf&&c.city!==cf)return false;
+if(sf&&c.status!==sf)return false;
+return true;
+});
+arr.sort(function(a,b){
+if(sort==='value')return b.monthlyAvg-a.monthlyAvg;
+if(sort==='risk')return churnOf(b).r-churnOf(a).r;
+if(sort==='debt')return b.debt-a.debt;
+if(sort==='recent')return a.lastOrderDays-b.lastOrderDays;
+if(sort==='name')return a.name.localeCompare(b.name,'fa');
+return 0;
+});
+return arr;
 }
 
-document.getElementById('customerForm').addEventListener('submit',function(e){
-e.preventDefault();
-var f=new FormData(e.target);
-var c={id:Date.now(),name:String(f.get('name')||'').trim(),type:f.get('type'),city:String(f.get('city')||'').trim(),phone:String(f.get('phone')||'').trim(),status:f.get('status'),potential:Number(f.get('potential')||0),next:String(f.get('next')||'').trim(),notes:String(f.get('notes')||'').trim()};
-if(!c.name)return;
-CU.unshift(c);save();rC();e.target.reset();
+function cKPIs(){
+document.getElementById('crmTotal').textContent=CU.length.toLocaleString('fa-IR');
+document.getElementById('crmActive').textContent=CU.filter(function(c){return c.status==='فعال'}).length.toLocaleString('fa-IR');
+document.getElementById('crmAtRisk').textContent=CU.filter(function(c){return churnOf(c).r>=1.2}).length.toLocaleString('fa-IR');
+document.getElementById('crmDebtor').textContent=CU.filter(function(c){return c.debt>0}).length.toLocaleString('fa-IR');
+var sum=CU.reduce(function(s,c){return s+c.monthlyAvg},0);
+document.getElementById('crmPortfolio').textContent=sum>=1000000000?fN(sum/1000000000,1)+' میلیارد':fN(sum/1000000,0)+' میلیون';
+}
+
+function cRenderTable(){
+var arr=cFilter();
+var body=document.getElementById('crmBody');
+var empty=document.getElementById('crmEmpty');
+if(arr.length===0){body.innerHTML='';empty.style.display='block';return}
+empty.style.display='none';
+body.innerHTML=arr.map(function(c){
+var tier=gradeTier(c.monthlyAvg);var ch=churnOf(c);
+var debtCls=c.debt>c.creditLimit?'crm-debt-warn':'';
+var debtPct=c.creditLimit>0?Math.min(100,(c.debt/c.creditLimit)*100):0;
+return '<tr data-id="'+c.id+'"><td><strong>'+esc(c.name)+'</strong><div class="muted" style="font-size:11px">'+esc(c.type)+' · '+esc(c.city)+'</div></td><td><div style="font-size:12px">'+esc(c.owner||'—')+'</div></td><td><span class="crm-tier-badge '+tierCls(tier)+'">'+tier+'</span></td><td><div class="money">'+fMoney(c.monthlyAvg)+'</div></td><td><div style="font-size:12px">'+fN(c.lastOrderDays,0)+' روز پیش</div><div class="muted" style="font-size:11px">عادت: هر '+fN(c.avgInterval,0)+' روز</div></td><td><span class="badge '+ch.cls+'">'+ch.label+'</span><div class="muted" style="font-size:11px;margin-top:2px">'+ch.ratio+'</div></td><td><div class="'+debtCls+'" style="font-size:12px;font-weight:700">'+fMoney(c.debt)+'</div><div class="progress '+(debtPct>85?'danger':debtPct>60?'warn':'')+'" style="margin-top:4px;height:4px"><span style="width:'+debtPct+'%"></span></div><div class="muted" style="font-size:10.5px;margin-top:1px">سقف: '+fMoney(c.creditLimit)+'</div></td><td><div style="font-size:12px">'+esc(c.nextAction||'—')+'</div><div class="muted" style="font-size:11px">'+esc(c.nextDate||'')+'</div></td><td><button class="btn-link" data-del="'+c.id+'">حذف</button></td></tr>';
+}).join('');
+}
+
+function cRenderPipeline(){
+var statuses=['جدید','در مذاکره','فعال','بدهکار','غیرفعال'];
+var arr=cFilter();
+var cols=statuses.map(function(st){
+var list=arr.filter(function(c){return c.status===st});
+var cards=list.length?list.map(function(c){
+var tier=gradeTier(c.monthlyAvg);
+return '<div class="crm-card" data-id="'+c.id+'"><div class="crm-card-name">'+esc(c.name)+'</div><div class="crm-card-meta"><span>'+esc(c.city)+'</span><span class="crm-tier-badge '+tierCls(tier)+'" style="width:22px;height:22px;font-size:10px">'+tier+'</span></div><div class="crm-card-value">'+fMoney(c.monthlyAvg)+'</div></div>';
+}).join(''):'<div class="crm-empty" style="padding:14px;font-size:11px">خالی</div>';
+return '<div class="crm-pipeline-col"><h4>'+st+'<span class="count">'+list.length+'</span></h4><div class="crm-pipeline-cards">'+cards+'</div></div>';
+}).join('');
+document.getElementById('crmPipelineView').innerHTML=cols;
+}
+
+function cRenderAll(){cKPIs();cRenderTable();cRenderPipeline()}
+
+/* Drawer */
+var EDIT_ID=null;
+var DRAWER=document.getElementById('crmDrawer');
+function openDrawer(id){
+EDIT_ID=id==='new'?null:id;
+var d=id==='new'?null:CU.find(function(x){return x.id===id});
+var title=d?d.name:'مشتری جدید';
+var sub=d?(d.type+' · '+d.city):'فرم افزودن مشتری';
+document.getElementById('crmDrawerTitle').textContent=title;
+document.getElementById('crmDrawerSubtitle').textContent=sub;
+var h=d?(d.history||[]):[];
+var timeline=h.length?h.map(function(x){return '<div class="crm-timeline-item"><div class="crm-timeline-head"><span class="crm-timeline-type">'+esc(x.type)+'</span><span class="crm-timeline-date">'+esc(x.date)+'</span></div><div class="crm-timeline-note">'+esc(x.note)+'</div></div>'}).join(''):'<div class="crm-empty" style="padding:12px;font-size:11.5px">هنوز تعاملی ثبت نشده</div>';
+document.getElementById('crmDrawerBody').innerHTML=
+'<div class="crm-section"><div class="crm-section-title">اطلاعات اصلی</div><div class="crm-form-grid">'+
+'<div><label>نام</label><input id="f_name" value="'+esc(d?d.name:'')+'"></div>'+
+'<div><label>نوع</label><select id="f_type"><option>خشکبارفروشی</option><option>سوپرمارکت</option><option>هایپر</option><option>عمده‌فروش</option><option>رستوران/کافه</option><option>آنلاین</option></select></div>'+
+'<div><label>شهر</label><select id="f_city">'+CITIES.map(function(ct){return '<option'+(d&&d.city===ct?' selected':'')+'>'+ct+'</option>'}).join('')+'</select></div>'+
+'<div><label>تلفن</label><input id="f_phone" value="'+esc(d?d.phone:'')+'"></div>'+
+'<div><label>ویزیتور مالک</label><input id="f_owner" value="'+esc(d?d.owner:'')+'" placeholder="مثلاً علی رضایی"></div>'+
+'<div><label>وضعیت</label><select id="f_status">'+['جدید','در مذاکره','فعال','بدهکار','غیرفعال'].map(function(st){return '<option'+(d&&d.status===st?' selected':'')+'>'+st+'</option>'}).join('')+'</select></div>'+
+'</div></div>'+
+'<div class="crm-section"><div class="crm-section-title">اعتبار و خرید</div><div class="crm-form-grid">'+
+'<div><label>سقف اعتبار (ریال)</label><input id="f_creditLimit" type="number" value="'+(d?d.creditLimit:0)+'"></div>'+
+'<div><label>بدهی فعلی (ریال)</label><input id="f_debt" type="number" value="'+(d?d.debt:0)+'"></div>'+
+'<div><label>فروش ماهانه (ریال)</label><input id="f_monthlyAvg" type="number" value="'+(d?d.monthlyAvg:0)+'"></div>'+
+'<div><label>آخرین خرید (روز پیش)</label><input id="f_lastOrderDays" type="number" value="'+(d?d.lastOrderDays:0)+'"></div>'+
+'<div><label>چرخه خرید (روز)</label><input id="f_avgInterval" type="number" value="'+(d?d.avgInterval:0)+'"></div>'+
+'<div><label>پتانسیل (۰-۱۰۰)</label><input id="f_potential" type="number" min="0" max="100" value="'+(d?d.potential:50)+'"></div>'+
+'</div></div>'+
+'<div class="crm-section"><div class="crm-section-title">تسک بعدی</div><div class="crm-form-grid">'+
+'<div class="full"><label>اقدام بعدی</label><input id="f_nextAction" value="'+esc(d?d.nextAction:'')+'"></div>'+
+'<div><label>تاریخ</label><input id="f_nextDate" value="'+esc(d?d.nextDate:'')+'" placeholder="۱۴۰۳/۱۲/۲۵"></div>'+
+'<div></div>'+
+'<div class="full"><label>یادداشت</label><textarea id="f_notes">'+esc(d?d.notes:'')+'</textarea></div>'+
+'</div></div>'+
+(d?'<div class="crm-section"><div class="crm-section-title">اقدامات سریع</div><div class="crm-quick-actions"><button data-act="تماس">ثبت تماس</button><button data-act="سفارش">ثبت سفارش</button><button data-act="پرداخت">ثبت پرداخت</button><button data-act="ویزیت">ثبت ویزیت</button></div></div>':'')+
+'<div class="crm-section"><div class="crm-section-title">تاریخچه تعاملات</div><div class="crm-timeline">'+timeline+'</div></div>';
+if(d){var sel=document.getElementById('f_type');for(var i=0;i<sel.options.length;i++)if(sel.options[i].value===d.type)sel.selectedIndex=i}
+document.getElementById('crmDeleteBtn').style.display=d?'inline-flex':'none';
+DRAWER.classList.add('open');
+}
+function closeDrawer(){DRAWER.classList.remove('open');EDIT_ID=null}
+document.getElementById('crmDrawerOverlay').addEventListener('click',closeDrawer);
+document.getElementById('crmDrawerClose').addEventListener('click',closeDrawer);
+
+document.getElementById('crmSaveBtn').addEventListener('click',function(){
+var data={name:document.getElementById('f_name').value.trim(),type:document.getElementById('f_type').value,city:document.getElementById('f_city').value,phone:document.getElementById('f_phone').value.trim(),owner:document.getElementById('f_owner').value.trim(),status:document.getElementById('f_status').value,creditLimit:Number(document.getElementById('f_creditLimit').value)||0,debt:Number(document.getElementById('f_debt').value)||0,monthlyAvg:Number(document.getElementById('f_monthlyAvg').value)||0,lastOrderDays:Number(document.getElementById('f_lastOrderDays').value)||0,avgInterval:Number(document.getElementById('f_avgInterval').value)||0,potential:Number(document.getElementById('f_potential').value)||0,nextAction:document.getElementById('f_nextAction').value.trim(),nextDate:document.getElementById('f_nextDate').value.trim(),notes:document.getElementById('f_notes').value.trim()};
+if(!data.name){alert('نام مشتری الزامی است');return}
+if(EDIT_ID){var c=CU.find(function(x){return x.id===EDIT_ID});if(c){Object.keys(data).forEach(function(k){c[k]=data[k]})}}
+else{data.id=Date.now();data.history=[];CU.unshift(data)}
+cSave();cRenderAll();closeDrawer();
+refreshLossForms();
+});
+document.getElementById('crmDeleteBtn').addEventListener('click',function(){
+if(!EDIT_ID)return;if(!confirm('این مشتری حذف شود؟'))return;
+CU=CU.filter(function(c){return c.id!==EDIT_ID});cSave();cRenderAll();closeDrawer();
+refreshLossForms();
+});
+document.getElementById('crmDrawerBody').addEventListener('click',function(e){
+var act=e.target.dataset.act;if(!act)return;
+var note=prompt('توضیح ('+act+'):');if(!note)return;
+var c=CU.find(function(x){return x.id===EDIT_ID});if(!c)return;
+if(!c.history)c.history=[];
+var today=new Date();var jd=today.toLocaleDateString('fa-IR');
+c.history.unshift({date:jd,type:act,note:note});
+cSave();openDrawer(EDIT_ID);
 });
 
 document.getElementById('crmBody').addEventListener('click',function(e){
-var id=e.target.dataset.d;
-if(!id)return;
-CU=CU.filter(function(c){return String(c.id)!==String(id)});
-save();rC();
+if(e.target.dataset.del){var id=Number(e.target.dataset.del);if(!confirm('حذف شود؟'))return;CU=CU.filter(function(c){return c.id!==id});cSave();cRenderAll();refreshLossForms();return}
+var tr=e.target.closest('tr');if(tr&&tr.dataset.id)openDrawer(Number(tr.dataset.id));
+});
+document.getElementById('crmPipelineView').addEventListener('click',function(e){
+var card=e.target.closest('.crm-card');if(card&&card.dataset.id)openDrawer(Number(card.dataset.id));
+});
+document.getElementById('crmAddBtn').addEventListener('click',function(){openDrawer('new')});
+
+['crmSearch','crmTierFilter','crmCityFilter','crmStatusFilter','crmSortBy'].forEach(function(id){document.getElementById(id).addEventListener('input',cRenderTable)});
+['crmSearch','crmTierFilter','crmCityFilter','crmStatusFilter','crmSortBy'].forEach(function(id){document.getElementById(id).addEventListener('input',cRenderPipeline)});
+
+document.querySelectorAll('.crm-view-toggle button').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('.crm-view-toggle button').forEach(function(x){x.classList.remove('active')});
+b.classList.add('active');
+var v=b.dataset.view;
+document.getElementById('crmTableView').style.display=v==='table'?'block':'none';
+document.getElementById('crmPipelineView').style.display=v==='pipeline'?'grid':'none';
+})});
+
+document.getElementById('crmExportBtn').addEventListener('click',function(){
+var arr=cFilter();
+var rows=[['نام','نوع','شهر','مالک','دسته','وضعیت','فروش ماهانه','بدهی','سقف اعتبار','آخرین خرید (روز)','چرخه خرید','ریسک','اقدام بعدی','تاریخ']];
+arr.forEach(function(c){rows.push([c.name,c.type,c.city,c.owner||'',gradeTier(c.monthlyAvg),c.status,c.monthlyAvg,c.debt,c.creditLimit,c.lastOrderDays,c.avgInterval,churnOf(c).label,c.nextAction||'',c.nextDate||''])});
+var csv=rows.map(function(r){return r.map(function(x){return '"'+String(x).replace(/"/g,'""')+'"'}).join(',')}).join('\n');
+var blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});
+var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download='مشتریان.csv';document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
 });
 
-rC();
+var citySel=document.getElementById('crmCityFilter');
+CITIES.forEach(function(ct){var o=document.createElement('option');o.value=ct;o.textContent=ct;citySel.appendChild(o)});
+
+/* ================= LOSS REASONS ================= */
+var lossReasonChart=null,lossByChart=null;
+
+function refreshLossForms(){
+var sel=document.getElementById('lossCustomer');
+if(!sel)return;
+sel.innerHTML='<option value="">انتخاب مشتری...</option>'+CU.map(function(c){return '<option value="'+c.id+'">'+esc(c.name)+' — '+esc(c.city)+'</option>'}).join('');
+var bySel=document.getElementById('lossBy');
+if(bySel){
+var owners={};
+CU.forEach(function(c){if(c.owner)owners[c.owner]=1});
+['علی رضایی','حسین موسوی','محمد کریمی','رضا احمدی','امیر حسینی','سعید نوری'].forEach(function(o){owners[o]=1});
+bySel.innerHTML=Object.keys(owners).map(function(o){return '<option>'+esc(o)+'</option>'}).join('');
+}
+var d=document.getElementById('lossDate');
+if(d&&!d.value){var today=new Date();d.value=today.toLocaleDateString('fa-IR')}
+}
+
+function renderLossTable(){
+var body=document.getElementById('lossBody');
+var empty=document.getElementById('lossEmpty');
+if(!body)return;
+var sorted=LR.slice().sort(function(a,b){return b.id-a.id});
+if(sorted.length===0){body.innerHTML='';empty.style.display='block'}
+else{
+empty.style.display='none';
+body.innerHTML=sorted.map(function(r){
+var c=CU.find(function(x){return x.id===r.customerId});
+var cname=c?c.name:'—';
+var ccity=c?c.city:'—';
+return '<tr><td><strong>'+esc(cname)+'</strong></td><td>'+esc(ccity)+'</td><td><span class="badge b-red">'+esc(r.reason)+'</span></td><td style="font-size:12px;max-width:260px">'+esc(r.notes||'')+'</td><td><span class="badge b-blue">'+esc(r.by||'—')+'</span></td><td style="font-size:12px">'+esc(r.date||'—')+'</td><td class="money" style="color:#dc2626;font-weight:700">'+fMoney(r.lostValue||0)+'</td><td><button class="btn-link" data-loss-del="'+r.id+'">حذف</button></td></tr>';
+}).join('');
+}
+}
+
+function renderLossKPIs(){
+if(!document.getElementById('lrTotal'))return;
+document.getElementById('lrTotal').textContent=LR.length.toLocaleString('fa-IR');
+var uniq={};LR.forEach(function(r){uniq[r.customerId]=1});
+document.getElementById('lrUnique').textContent=Object.keys(uniq).length.toLocaleString('fa-IR');
+var counts={};LR.forEach(function(r){counts[r.reason]=(counts[r.reason]||0)+1});
+var top='—',max=0;
+Object.keys(counts).forEach(function(k){if(counts[k]>max){max=counts[k];top=k}});
+document.getElementById('lrTop').textContent=top;
+var lostSum=LR.reduce(function(s,r){return s+(Number(r.lostValue)||0)},0);
+document.getElementById('lrValue').textContent=lostSum>=1000000000?fN(lostSum/1000000000,1)+' میلیارد':fN(lostSum/1000000,0)+' میلیون';
+}
+
+function renderLossCharts(){
+if(!document.getElementById('lossReasonChart'))return;
+var counts={};LR.forEach(function(r){counts[r.reason]=(counts[r.reason]||0)+1});
+var labels=Object.keys(counts);var data=labels.map(function(k){return counts[k]});
+var palette=['#ef4444','#f59e0b','#3b82f6','#8b5cf6','#0d9488','#f97316','#14b8a6','#ec4899','#64748b'];
+if(lossReasonChart)lossReasonChart.destroy();
+lossReasonChart=new Chart(document.getElementById('lossReasonChart'),{type:'doughnut',data:{labels:labels,datasets:[{data:data,backgroundColor:palette.slice(0,labels.length),borderWidth:4,borderColor:'#fff',hoverOffset:6}]},options:{responsive:!0,maintainAspectRatio:!1,cutout:'55%',plugins:{legend:{position:'bottom',rtl:!0,textDirection:'rtl',labels:{padding:10,boxWidth:10,boxHeight:10,usePointStyle:!0}},tooltip:{rtl:!0,textDirection:'rtl',callbacks:{label:function(c){return ' '+c.label+': '+fN(c.parsed,0)+' مورد'}}}}}});
+
+var byCounts={};LR.forEach(function(r){byCounts[r.by||'نامشخص']=(byCounts[r.by||'نامشخص']||0)+1});
+var byLabels=Object.keys(byCounts);var byData=byLabels.map(function(k){return byCounts[k]});
+var byPalette=['#0d9488','#14b8a6','#f59e0b','#3b82f6','#8b5cf6','#f97316'];
+if(lossByChart)lossByChart.destroy();
+lossByChart=new Chart(document.getElementById('lossByChart'),{type:'bar',data:{labels:byLabels,datasets:[{label:'تعداد ثبت',data:byData,backgroundColor:byPalette.slice(0,byLabels.length),borderRadius:6,borderSkipped:!1}]},options:{responsive:!0,maintainAspectRatio:!1,indexAxis:'y',plugins:{legend:{display:!1},tooltip:{rtl:!0,textDirection:'rtl',callbacks:{label:function(c){return ' '+fN(c.parsed.x,0)+' مورد'}}}},scales:{x:{beginAtZero:!0,ticks:{callback:function(v){return fN(v,0)}},grid:{color:'#f1f5f9'},border:{display:!1}},y:{grid:{display:!1},border:{display:!1}}}}});
+}
+
+function renderLossAll(){renderLossKPIs();renderLossTable();renderLossCharts()}
+
+var lossForm=document.getElementById('lossForm');
+if(lossForm){
+lossForm.addEventListener('submit',function(e){
+e.preventDefault();
+var f=new FormData(e.target);
+var cid=Number(f.get('customerId'));
+if(!cid){alert('مشتری را انتخاب کنید');return}
+var reason=f.get('reason');
+var by=f.get('by');
+var date=(f.get('date')||'').trim();
+var notes=(f.get('notes')||'').trim();
+var cust=CU.find(function(c){return c.id===cid});
+var lostValue=cust?Number(cust.monthlyAvg)||0:0;
+var rec={id:Date.now(),customerId:cid,reason:reason,by:by,date:date||new Date().toLocaleDateString('fa-IR'),notes:notes,lostValue:lostValue};
+LR.unshift(rec);lSave();renderLossAll();
+e.target.reset();refreshLossForms();
+});
+document.getElementById('lossBody').addEventListener('click',function(e){
+var id=e.target.dataset.lossDel;if(!id)return;
+if(!confirm('این دلیل حذف شود؟'))return;
+LR=LR.filter(function(r){return String(r.id)!==String(id)});
+lSave();renderLossAll();
+});
+}
+
+refreshLossForms();
+cRenderAll();
+renderLossAll();
 })();
