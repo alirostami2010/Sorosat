@@ -2,29 +2,29 @@ window.addEventListener('error',function(e){try{var d=document.getElementById('_
 (function(){
 'use strict';
 if(typeof Chart==='undefined'){throw new Error('کتابخانه نمودار لود نشد')}
+
 var Q=document.querySelectorAll('.tab-btn'),P=document.querySelectorAll('.tab-panel');
-var SI=0,AI=0,FI=0,WI=0;
-Q.forEach(function(b){b.addEventListener('click',function(){
-Q.forEach(function(x){x.classList.remove('active')});
-P.forEach(function(p){p.classList.remove('active')});
-b.classList.add('active');
-document.getElementById(b.dataset.tab).classList.add('active');
-if(b.dataset.tab==='sales'&&!SI){SI=1;setTimeout(iS,50)}
-if(b.dataset.tab==='advanced'&&!AI){AI=1;setTimeout(iA,50)}
-if(b.dataset.tab==='forecast'&&!FI){FI=1;setTimeout(iF,50)}
-if(b.dataset.tab==='warehouse'&&!WI){WI=1;setTimeout(iW,50)}
-})});
+var SI=0,AI=0,FI=0,WI=0,KI=0;
+
+function goTab(name){
+Q.forEach(function(x){x.classList.toggle('active',x.dataset.tab===name)});
+P.forEach(function(p){p.classList.toggle('active',p.id===name)});
+if(name==='sales'&&!SI){SI=1;setTimeout(iS,50)}
+if(name==='advanced'&&!AI){AI=1;setTimeout(iA,50)}
+if(name==='forecast'&&!FI){FI=1;setTimeout(iF,50)}
+if(name==='warehouse'&&!WI){WI=1;setTimeout(iW,50)}
+if(name==='kpi'&&!KI){KI=1;setTimeout(iK,50)}
+}
+
+Q.forEach(function(b){b.addEventListener('click',function(){goTab(b.dataset.tab)})});
+
+document.querySelectorAll('[data-nav]').forEach(function(el){
+el.addEventListener('click',function(){goTab(el.dataset.nav)});
+});
 
 var printBtn=document.getElementById('execPrintBtn');
 if(printBtn){printBtn.addEventListener('click',function(){
-var tabs=document.querySelectorAll('.tab-btn');
-var panels=document.querySelectorAll('.tab-panel');
-tabs.forEach(function(t){t.classList.remove('active')});
-panels.forEach(function(p){p.classList.remove('active')});
-var execTab=document.querySelector('[data-tab="executive"]');
-var execPanel=document.getElementById('executive');
-if(execTab)execTab.classList.add('active');
-if(execPanel)execPanel.classList.add('active');
+goTab('executive');
 setTimeout(function(){window.print()},150);
 })}
 
@@ -73,9 +73,9 @@ var SE=[
 {m:'دی',mt:1},{m:'بهمن',mt:1},{m:'اسفند',mt:2.2}
 ];
 
-try{new Chart(document.getElementById('salesChart'),{type:'line',data:{labels:['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور'],datasets:[{label:'فروش',data:[820,910,880,1040,980,1120],borderColor:'#0d9488',backgroundColor:function(c){var g=c.chart.ctx.createLinearGradient(0,0,0,280);g.addColorStop(0,'rgba(13,148,136,.22)');g.addColorStop(1,'rgba(13,148,136,0)');return g},fill:!0,tension:.4,borderWidth:2.5,pointRadius:4,pointBackgroundColor:'#0d9488',pointBorderColor:'#fff',pointBorderWidth:2}]},options:{responsive:!0,maintainAspectRatio:!1,plugins:{legend:{rtl:!0,textDirection:'rtl',labels:{boxWidth:10,boxHeight:10,usePointStyle:!0}}},scales:{y:{ticks:{callback:function(v){return v.toLocaleString('fa-IR')}},grid:{color:'#f1f5f9'},border:{display:!1}},x:{ticks:{maxRotation:0},grid:{display:!1},border:{display:!1}}}}})}catch(e){console.warn(e)}
+try{new Chart(document.getElementById('salesChart'),{type:'line',data:{labels:['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور'],datasets:[{label:'فروش',data:[820,910,880,1040,980,1120],borderColor:'#0d9488',backgroundColor:function(c){var g=c.chart.ctx.createLinearGradient(0,0,0,280);g.addColorStop(0,'rgba(13,148,136,.22)');g.addColorStop(1,'rgba(13,148,136,0)');return g},fill:!0,tension:.4,borderWidth:2.5,pointRadius:4,pointBackgroundColor:'#0d9488',pointBorderColor:'#fff',pointBorderWidth:2}]},options:{responsive:!0,maintainAspectRatio:!1,plugins:{legend:{display:!1},tooltip:{rtl:!0,textDirection:'rtl',callbacks:{label:function(c){return ' '+fN(c.parsed.y,0)+' میلیارد ریال'}}}},scales:{y:{ticks:{callback:function(v){return fN(v,0)}},grid:{color:'#f1f5f9'},border:{display:!1}},x:{ticks:{maxRotation:0},grid:{display:!1},border:{display:!1}}}}})}catch(e){console.warn(e)}
 
-try{new Chart(document.getElementById('channelChart'),{type:'doughnut',data:{labels:['خشکبارفروشی','سوپرمارکت','عمده‌فروش','آنلاین'],datasets:[{data:[42,28,20,10],backgroundColor:['#0d9488','#14b8a6','#f59e0b','#3b82f6'],borderWidth:4,borderColor:'#fff',hoverOffset:6}]},options:{responsive:!0,maintainAspectRatio:!1,cutout:'65%',plugins:{legend:{position:'bottom',rtl:!0,textDirection:'rtl',labels:{padding:12,boxWidth:10,boxHeight:10,usePointStyle:!0}}}}})}catch(e){console.warn(e)}
+try{new Chart(document.getElementById('dashTargetChart'),{type:'doughnut',data:{labels:['محقق شده','باقی‌مانده'],datasets:[{data:[160.6,14.4],backgroundColor:['#0d9488','#e2e8f0'],borderWidth:0,cutout:'78%'}]},options:{responsive:!0,maintainAspectRatio:!1,plugins:{legend:{display:!1},tooltip:{rtl:!0,textDirection:'rtl',callbacks:{label:function(c){return ' '+c.label+': '+fN(c.parsed,1)+' میلیارد'}}}}}})}catch(e){console.warn(e)}
 
 function rSP(){
 var s=SP.slice().sort(function(a,b){return (b.a/b.t)-(a.a/a.t)});
@@ -127,7 +127,6 @@ try{new Chart(document.getElementById('seasonChart'),{type:'bar',data:{labels:SE
 try{new Chart(document.getElementById('forecastChart'),{type:'line',data:{labels:['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'],datasets:[{label:'واقعی',data:[118,124,135,148,152,160.6,null,null,null,null,null,null],borderColor:'#0d9488',backgroundColor:function(c){var g=c.chart.ctx.createLinearGradient(0,0,0,280);g.addColorStop(0,'rgba(13,148,136,.25)');g.addColorStop(1,'rgba(13,148,136,0)');return g},fill:!0,tension:.4,borderWidth:3,pointRadius:5,pointBackgroundColor:'#0d9488',pointBorderColor:'#fff',pointBorderWidth:2},{label:'پیش‌بینی',data:[null,null,null,null,null,160.6,112,108,155,102,105,220],borderColor:'#f59e0b',backgroundColor:'rgba(245,158,11,.08)',fill:!0,tension:.4,borderWidth:3,borderDash:[6,4],pointRadius:5,pointBackgroundColor:'#f59e0b',pointBorderColor:'#fff',pointBorderWidth:2}]},options:{responsive:!0,maintainAspectRatio:!1,plugins:{legend:{rtl:!0,textDirection:'rtl',labels:{boxWidth:10,boxHeight:10,usePointStyle:!0}}},scales:{y:{ticks:{callback:function(v){return fN(v,0)+' میلیارد'}},grid:{color:'#f1f5f9'},border:{display:!1}},x:{grid:{display:!1},border:{display:!1},ticks:{maxRotation:45,font:{size:10}}}}}})}catch(e){console.warn(e)}
 }
 
-/* ================= WAREHOUSE ================= */
 function iW(){
 try{
 var al=[
@@ -184,6 +183,93 @@ return '<tr><td><strong>'+x.r+'</strong></td><td>'+x.c+'</td><td><span class="ba
 new Chart(document.getElementById('whTurnoverChart'),{type:'line',data:{labels:['مهر','آبان','آذر','دی','بهمن','اسفند'],datasets:[{label:'گردش موجودی',data:[4.8,5.0,5.1,5.4,5.2,5.2],borderColor:'#0d9488',backgroundColor:function(c){var g=c.chart.ctx.createLinearGradient(0,0,0,280);g.addColorStop(0,'rgba(13,148,136,.22)');g.addColorStop(1,'rgba(13,148,136,0)');return g},fill:!0,tension:.4,borderWidth:2.5,pointRadius:5,pointBackgroundColor:'#0d9488',pointBorderColor:'#fff',pointBorderWidth:2}]},options:{responsive:!0,maintainAspectRatio:!1,plugins:{legend:{display:!1}},scales:{y:{beginAtZero:!0,ticks:{callback:function(v){return fN(v,1)}},grid:{color:'#f1f5f9'},border:{display:!1}},x:{grid:{display:!1},border:{display:!1}}}}});
 new Chart(document.getElementById('whDeliveryChart'),{type:'bar',data:{labels:['مسیر ۱','مسیر ۲','مسیر ۳','مسیر ۴','مسیر ۵','مسیر ۶'],datasets:[{label:'تحویل به‌موقع',data:[96,93,88,91,94,85],backgroundColor:[96,93,88,91,94,85].map(function(v){return v>=93?'#0d9488':v>=88?'#f59e0b':'#ef4444'}),borderRadius:6,borderSkipped:!1}]},options:{responsive:!0,maintainAspectRatio:!1,plugins:{legend:{display:!1}},scales:{y:{beginAtZero:!0,max:100,ticks:{callback:function(v){return fN(v,0)+'٪'}},grid:{color:'#f1f5f9'},border:{display:!1}},x:{grid:{display:!1},border:{display:!1}}}}});
 }catch(e){console.warn('warehouse',e)}
+}
+
+/* ================= KPI ================= */
+var kpiCategories=[
+{icon:'💼',title:'شاخص‌های فروش',sub:'عملکرد فروش و تحقق هدف منطقه',color:'#ccfbf1',icolor:'#0f766e',items:[
+{n:'تحقق هدف فروش',t:'۱۰۰٪',c:91.8,w:25,y:'',hi:!0},
+{n:'رشد فروش',t:'+۱۵٪',c:14,w:15,hi:!0,y:''},
+{n:'مشتری فعال',t:'۲۲۰',c:84.5,w:10},
+{n:'ویزیت موفق',t:'۲,۰۰۰',c:89.6,w:10},
+{n:'تحقق هدف ویزیتور برتر',t:'۱۰۰٪',c:109,w:10,hi:!0}
+]},
+{icon:'💰',title:'شاخص‌های مالی',sub:'وصول مطالبات، مرجوعی و اعتبار',color:'#fef3c7',icolor:'#92400e',items:[
+{n:'وصول مطالبات',t:'۹۵٪',c:91,w:20},
+{n:'نرخ مرجوعی',t:'زیر ۲٪',c:71.4,w:15},
+{n:'نسبت بدهی به فروش',t:'زیر ۸٪',c:9,w:10,inv:!0},
+{n:'کالای راکد',t:'زیر ۵٪',c:59,w:10,inv:!0}
+]},
+{icon:'📦',title:'شاخص‌های عملیاتی',sub:'انبار، پخش و تحویل',color:'#dbeafe',icolor:'#1e40af',items:[
+{n:'تحویل به‌موقع',t:'۹۵٪',c:96,w:15,hi:!0},
+{n:'دقت موجودی',t:'۹۸٪',c:98.2,w:15,hi:!0},
+{n:'پیروی FEFO',t:'۹۵٪',c:96,w:10,hi:!0},
+{n:'گردش موجودی',t:'۶ بار',c:86.7,w:10},
+{n:'تکمیل سفارش',t:'۹۵٪',c:94.3,w:10}
+]},
+{icon:'❤️',title:'شاخص‌های مشتری',sub:'رضایت، وفاداری و نگه‌داشت',color:'#fce7f3',icolor:'#9d174d',items:[
+{n:'نرخ نگه‌داشت مشتری',t:'۹۵٪',c:93.8,w:15},
+{n:'Perfect Store',t:'۸۵',c:94.8,w:10},
+{n:'نرخ ریزش',t:'زیر ۵٪',c:81,w:10,inv:!0},
+{n:'مشتریان در خطر',t:'زیر ۱۰',c:60,w:10,inv:!0}
+]},
+{icon:'👥',title:'شاخص‌های تیم',sub:'عملکرد و انگیزش ویزیتورها',color:'#ede9fe',icolor:'#5b21b6',items:[
+{n:'ویزیتور بالای هدف',t:'۸۰٪',c:66.7,w:15},
+{n:'رضایت تیم',t:'۸۰+',c:78,w:10},
+{n:'نرخ ترک تیم',t:'زیر ۱۰٪',c:92,w:10,inv:!0},
+{n:'آموزش تکمیل‌شده',t:'۱۰۰٪',c:85,w:10}
+]}
+];
+
+function kpiStatus(c){if(c>=95)return['excellent','عالی'];if(c>=85)return['good','خوب'];if(c>=70)return['warn','قابل قبول'];return['danger','نیاز به اقدام']}
+function kpiBadge(c){if(c>=95)return'b-green';if(c>=85)return'b-blue';if(c>=70)return'b-yellow';return'b-red'}
+
+function iK(){
+try{
+var totals={excellent:0,good:0,warn:0,danger:0};
+var weightedSum=0,weightTotal=0;
+kpiCategories.forEach(function(cat){
+cat.items.forEach(function(it){
+var st=kpiStatus(it.c)[0];
+totals[st]++;
+weightedSum+=it.c*it.w;weightTotal+=it.w;
+})});
+var score=Math.round(weightedSum/weightTotal);
+
+var sumItems=document.querySelectorAll('.kpi-summary-item');
+if(sumItems.length===3){
+sumItems[0].querySelector('.val').textContent=totals.excellent.toLocaleString('fa-IR');
+sumItems[1].querySelector('.val').textContent=(totals.good+totals.warn).toLocaleString('fa-IR');
+sumItems[2].querySelector('.val').textContent=totals.danger.toLocaleString('fa-IR');
+}
+
+var scoreNum=document.querySelector('.kpi-score-num');
+if(scoreNum)scoreNum.textContent=score.toLocaleString('fa-IR');
+var ring=document.querySelector('.kpi-score-ring circle:last-of-type');
+if(ring){var dash=345.6*(1-score/100);ring.setAttribute('stroke-dashoffset',dash)}
+var scoreSub=document.querySelector('.kpi-score-sub');
+if(scoreSub)scoreSub.textContent='میانگین وزنی '+weightTotal+' شاخص کلیدی';
+
+var html=kpiCategories.map(function(cat){
+var catSum=0,catW=0;
+cat.items.forEach(function(it){catSum+=it.c*it.w;catW+=it.w});
+var catScore=Math.round(catSum/catW);
+var st=kpiStatus(catScore);
+var rows=cat.items.map(function(it){
+var st2=kpiStatus(it.c);
+return '<tr><td><strong>'+it.n+'</strong></td><td>'+it.t+'</td><td style="font-weight:700">'+fN(it.c,1)+'٪</td><td><div class="progress '+progC(it.c)+'"><span style="width:'+Math.min(100,it.c)+'%"></span></div></td><td>'+fN(it.w,0)+'٪</td><td><span class="badge '+kpiBadge(it.c)+'">'+st2[1]+'</span></td></tr>';
+}).join('');
+return '<div class="kpi-category"><div class="kpi-category-header"><div class="kpi-category-icon" style="background:'+cat.color+';color:'+cat.icolor+'">'+cat.icon+'</div><div class="kpi-category-info"><div class="kpi-category-title">'+cat.title+'</div><div class="kpi-category-sub">'+cat.sub+'</div></div><div class="kpi-category-badge '+st[0]+'">'+fN(catScore,0)+'</div></div><div class="card table-wrap"><table><thead><tr><th>شاخص</th><th>هدف</th><th>عملکرد فعلی</th><th>پیشرفت</th><th>وزن</th><th>وضعیت</th></tr></thead><tbody>'+rows+'</tbody></table></div></div>';
+}).join('');
+document.getElementById('kpiCategories').innerHTML=html;
+
+new Chart(document.getElementById('kpiTrendChart'),{type:'line',data:{labels:['مهر','آبان','آذر','دی','بهمن','اسفند'],datasets:[
+{label:'فروش',data:[78,82,88,85,83,91.8],borderColor:'#0d9488',backgroundColor:'rgba(13,148,136,.08)',fill:!0,tension:.4,borderWidth:2.5,pointRadius:4,pointBackgroundColor:'#0d9488',pointBorderColor:'#fff',pointBorderWidth:2},
+{label:'وصول',data:[85,86,88,89,89,91],borderColor:'#3b82f6',backgroundColor:'transparent',fill:!1,tension:.4,borderWidth:2.5,pointRadius:4,pointBackgroundColor:'#3b82f6',pointBorderColor:'#fff',pointBorderWidth:2},
+{label:'تحویل',data:[86,88,89,90,90,91.2],borderColor:'#10b981',backgroundColor:'transparent',fill:!1,tension:.4,borderWidth:2.5,pointRadius:4,pointBackgroundColor:'#10b981',pointBorderColor:'#fff',pointBorderWidth:2},
+{label:'رضایت',data:[70,73,75,76,74,78],borderColor:'#f59e0b',backgroundColor:'transparent',fill:!1,tension:.4,borderWidth:2.5,pointRadius:4,pointBackgroundColor:'#f59e0b',pointBorderColor:'#fff',pointBorderWidth:2}
+]},options:{responsive:!0,maintainAspectRatio:!1,plugins:{legend:{rtl:!0,textDirection:'rtl',labels:{boxWidth:10,boxHeight:10,usePointStyle:!0,padding:14}},tooltip:{rtl:!0,textDirection:'rtl',callbacks:{label:function(c){return ' '+c.dataset.label+': '+fN(c.parsed.y,1)+'٪'}}}},scales:{y:{beginAtZero:!0,max:100,ticks:{callback:function(v){return fN(v,0)+'٪'}},grid:{color:'#f1f5f9'},border:{display:!1}},x:{grid:{display:!1},border:{display:!1}}}}});
+}catch(e){console.warn('kpi',e)}
 }
 
 /* ================= CRM ================= */
