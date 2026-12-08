@@ -72,7 +72,6 @@
 <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">استاندارد قفسه</span><span class="mini-delta flat">هدف ۸۵</span></div><div class="mini-stat-bottom"><span class="mini-value">۸۰.۶</span><span class="mini-bars warn"><span style="height:60%"></span><span style="height:68%"></span><span style="height:72%"></span><span style="height:75%"></span><span style="height:80%"></span></span></div></div>
 <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">در خطر ریزش</span><span class="mini-delta down">هشدار</span></div><div class="mini-stat-bottom"><span class="mini-value">۵</span><span class="mini-bars down"><span style="height:35%"></span><span style="height:45%"></span><span style="height:55%"></span><span style="height:65%"></span><span style="height:75%"></span></span></div></div>
 </div>
-
 <div class="grid two-col" style="margin-top:18px">
 <div class="card health-card">
 <div class="health-ring"><svg width="130" height="130" viewBox="0 0 130 130"><circle cx="65" cy="65" r="55" fill="none" stroke="#eef2f7" stroke-width="10"/><circle cx="65" cy="65" r="55" fill="none" stroke="url(#hg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="345.6" stroke-dashoffset="48.4"/><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#14b8a6"/><stop offset="100%" stop-color="#0d9488"/></linearGradient></defs></svg><div class="health-ring-inner"><div><div class="health-score">۸۶</div><div class="health-label">از ۱۰۰</div></div></div></div>
@@ -85,13 +84,10 @@
 <div class="insight warn">مرجوعی رامسر و تنکابن ۴.۱٪ — بالاتر از آستانه مجاز</div>
 </div></div>
 </div>
-
 <h2 class="section-title">تحلیل گردش کالا — فروش به فروشگاه و مصرف‌کننده</h2>
 <div class="card table-wrap"><table><thead><tr><th>ویزیتور</th><th>منطقه</th><th>فروش به فروشگاه</th><th>فروش به مصرف‌کننده</th><th>گپ</th><th>گپ٪</th><th>وضعیت</th></tr></thead><tbody id="sellinBody"></tbody></table></div>
-
 <h2 class="section-title">اجرای استاندارد قفسه</h2>
 <div class="perfect-grid" id="perfectGrid"></div>
-
 <h2 class="section-title">پیش‌بینی ریزش مشتری</h2>
 <div class="card table-wrap"><table><thead><tr><th>مشتری</th><th>شهر</th><th>آخرین خرید</th><th>عادت خرید</th><th>نسبت</th><th>سطح ریسک</th><th>اقدام</th></tr></thead><tbody id="churnBody"></tbody></table></div>
 </section>
@@ -110,27 +106,72 @@
 </section>
 
 <section id="crm" class="tab-panel">
-<div class="mini-stat-grid four">
+<div class="mini-stat-grid five">
 <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">کل مشتریان</span><span class="mini-delta flat">در منطقه</span></div><div class="mini-stat-bottom"><span class="mini-value" id="crmTotal">۰</span></div></div>
 <div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">فعال</span><span class="mini-delta up">▲</span></div><div class="mini-stat-bottom"><span class="mini-value" id="crmActive">۰</span></div></div>
-<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">پتانسیل بالا</span><span class="mini-delta flat">۷۰+</span></div><div class="mini-stat-bottom"><span class="mini-value" id="crmHigh">۰</span></div></div>
-<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">نیازمند وصول</span><span class="mini-delta down">بدهکار</span></div><div class="mini-stat-bottom"><span class="mini-value" id="crmOverdue">۰</span></div></div>
+<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">در خطر ریزش</span><span class="mini-delta down">هشدار</span></div><div class="mini-stat-bottom"><span class="mini-value" id="crmAtRisk">۰</span></div></div>
+<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">بدهکار</span><span class="mini-delta down">وصول</span></div><div class="mini-stat-bottom"><span class="mini-value" id="crmDebtor">۰</span></div></div>
+<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">ارزش پورتفوی</span><span class="mini-delta up">ماهانه</span></div><div class="mini-stat-bottom"><span class="mini-value" id="crmPortfolio">۰</span></div></div>
 </div>
-<div class="card" style="margin-top:16px">
-<div class="crm-form-header"><h3>افزودن مشتری</h3><span>ستاره‌دار الزامی</span></div>
-<form id="customerForm" class="crm-form">
-<input name="name" placeholder="نام مشتری *" required>
-<select name="type"><option>خشکبارفروشی</option><option>سوپرمارکت</option><option>هایپر</option><option>عمده‌فروش</option><option>رستوران/کافه</option><option>آنلاین</option></select>
-<input name="city" placeholder="شهر / محله">
-<input name="phone" placeholder="تلفن">
-<select name="status"><option>جدید</option><option>در مذاکره</option><option>فعال</option><option>بدهکار</option><option>غیرفعال</option></select>
-<input name="potential" type="number" min="0" max="100" value="50" placeholder="پتانسیل ۰ تا ۱۰۰">
-<input name="next" placeholder="اقدام بعدی">
-<textarea name="notes" placeholder="یادداشت"></textarea>
-<button class="btn btn-primary" type="submit">افزودن مشتری</button>
+<div class="card crm-toolbar">
+<div class="crm-filters">
+<input type="text" id="crmSearch" placeholder="جستجو نام یا تلفن...">
+<select id="crmTierFilter"><option value="">همه دسته‌ها</option><option value="الف">دسته الف</option><option value="ب">دسته ب</option><option value="ج">دسته ج</option></select>
+<select id="crmCityFilter"><option value="">همه شهرها</option></select>
+<select id="crmStatusFilter"><option value="">همه وضعیت‌ها</option><option>جدید</option><option>در مذاکره</option><option>فعال</option><option>بدهکار</option><option>غیرفعال</option></select>
+<select id="crmSortBy"><option value="value">بیشترین ارزش</option><option value="risk">بیشترین ریسک</option><option value="debt">بیشترین بدهی</option><option value="recent">آخرین خرید</option><option value="name">نام (الفبا)</option></select>
+</div>
+<div class="crm-actions">
+<div class="crm-view-toggle">
+<button class="active" data-view="table">جدول</button>
+<button data-view="pipeline">پایپ‌لاین</button>
+</div>
+<button class="btn btn-primary" id="crmAddBtn">+ مشتری جدید</button>
+<button class="btn" id="crmExportBtn" style="background:#f1f5f9;color:var(--text)">خروجی CSV</button>
+</div>
+</div>
+<div id="crmTableView" class="card table-wrap crm-table" style="margin-top:14px">
+<table><thead><tr><th>مشتری</th><th>مالک</th><th>دسته</th><th>فروش ماهانه</th><th>آخرین خرید</th><th>ریسک</th><th>بدهی/سقف</th><th>اقدام بعدی</th><th></th></tr></thead><tbody id="crmBody"></tbody></table>
+<div id="crmEmpty" class="crm-empty" style="display:none">مشتری با این فیلترها یافت نشد</div>
+</div>
+<div id="crmPipelineView" class="crm-pipeline" style="display:none"></div>
+
+<h2 class="section-title">دلایل از دست رفتن فروش</h2>
+<div class="mini-stat-grid four">
+<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">کل موارد</span><span class="mini-delta down">ثبت‌شده</span></div><div class="mini-stat-bottom"><span class="mini-value" id="lrTotal">۰</span></div></div>
+<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">مشتریان یکتا</span><span class="mini-delta flat">دارای دلیل</span></div><div class="mini-stat-bottom"><span class="mini-value" id="lrUnique">۰</span></div></div>
+<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">بیشترین دلیل</span><span class="mini-delta down">اصلی</span></div><div class="mini-stat-bottom"><span class="mini-value" id="lrTop" style="font-size:13.5px">—</span></div></div>
+<div class="mini-stat"><div class="mini-stat-top"><span class="mini-label">فروش از دست رفته</span><span class="mini-delta down">ماهانه</span></div><div class="mini-stat-bottom"><span class="mini-value" id="lrValue">۰</span></div></div>
+</div>
+<div class="card" style="margin-top:14px">
+<div class="crm-form-header"><h3>ثبت دلیل جدید</h3><span>دلیل عدم خرید مشتری را ثبت کنید</span></div>
+<form id="lossForm" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+<select name="customerId" id="lossCustomer" required></select>
+<select name="reason" required>
+<option>قیمت بالا</option>
+<option>کیفیت پایین</option>
+<option>رقیب قوی‌تر</option>
+<option>تحویل دیر</option>
+<option>تنوع کم</option>
+<option>مشکل پرداخت</option>
+<option>انتظارات برآورده نشده</option>
+<option>عدم پیگیری</option>
+<option>سایر</option>
+</select>
+<select name="by" id="lossBy" required></select>
+<input name="date" id="lossDate" placeholder="تاریخ">
+<textarea name="notes" placeholder="توضیحات" style="grid-column:span 2;min-height:44px"></textarea>
+<button class="btn btn-primary" type="submit" style="grid-column:1/-1">ثبت دلیل</button>
 </form>
 </div>
-<div class="card table-wrap" style="margin-top:16px"><table><thead><tr><th>مشتری</th><th>نوع</th><th>شهر</th><th>تلفن</th><th>وضعیت</th><th>پتانسیل</th><th>اقدام بعدی</th><th></th></tr></thead><tbody id="crmBody"></tbody></table></div>
+<div class="grid two-col" style="margin-top:14px">
+<div class="card"><div class="chart-header">سهم دلایل از دست رفتن</div><div class="chart-box" style="height:300px"><canvas id="lossReasonChart"></canvas></div></div>
+<div class="card"><div class="chart-header">تعداد ثبت به تفکیک ویزیتور</div><div class="chart-box" style="height:300px"><canvas id="lossByChart"></canvas></div></div>
+</div>
+<div class="card table-wrap" style="margin-top:14px">
+<table><thead><tr><th>مشتری</th><th>شهر</th><th>دلیل</th><th>توضیحات</th><th>ثبت‌کننده</th><th>تاریخ ثبت</th><th>فروش از دست رفته</th><th></th></tr></thead><tbody id="lossBody"></tbody></table>
+<div id="lossEmpty" class="crm-empty" style="display:none">هنوز دلیلی ثبت نشده است</div>
+</div>
 </section>
 
 <section id="kpi" class="tab-panel">
@@ -146,6 +187,22 @@
 
 </main>
 </div>
+
+<div class="crm-drawer" id="crmDrawer">
+<div class="crm-drawer-overlay" id="crmDrawerOverlay"></div>
+<div class="crm-drawer-content">
+<div class="crm-drawer-header">
+<div><h3 id="crmDrawerTitle">مشتری</h3><p id="crmDrawerSubtitle"></p></div>
+<button class="crm-drawer-close" id="crmDrawerClose">✕</button>
+</div>
+<div class="crm-drawer-body" id="crmDrawerBody"></div>
+<div class="crm-drawer-footer">
+<button class="btn btn-primary" id="crmSaveBtn">ذخیره</button>
+<button class="btn" id="crmDeleteBtn" style="background:#fee2e2;color:#991b1b">حذف</button>
+</div>
+</div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="script.js"></script>
 </body>
