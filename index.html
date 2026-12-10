@@ -21,6 +21,7 @@
 <button class="tab-btn" data-tab="warehouse">انبار و پخش</button>
 <button class="tab-btn" data-tab="crm">مشتریان</button>
 <button class="tab-btn" data-tab="kpi">شاخص‌ها</button>
+<button class="tab-btn tab-locked" data-tab="maniacs">🔒 دیوانگان فروش</button>
 </nav>
 <main>
 
@@ -470,6 +471,303 @@
 <div id="kpiCategories"></div>
 <h2 class="section-title">روند شاخص‌های کلیدی در ۶ ماه</h2>
 <div class="card"><div class="chart-box" style="height:340px"><canvas id="kpiTrendChart"></canvas></div></div>
+  </section>
+  
+<section id="maniacs" class="tab-panel maniacs-page">
+
+<div class="maniacs-hero">
+  <div class="maniacs-hero-badge">پیشنهاد استراتژیک · فراتر از مدل‌های سنتی پخش</div>
+  <h1>🚀 دیوانگان فروش</h1>
+  <p class="maniacs-hero-lead">سیستمی که فروش را از <strong>فشار</strong> به <strong>انگیزه</strong>، از <strong>معامله</strong> به <strong>رابطه</strong>، و از <strong>هزینه</strong> به <strong>سرمایه‌گذاری</strong> تبدیل می‌کند — بدون افزودن یک ریال به هزینه کل.</p>
+  <div class="maniacs-hero-stats">
+    <div class="hero-stat"><strong>−۶۵٪</strong><span>هزینه سفارش‌گیری</span></div>
+    <div class="hero-stat"><strong>+۳۷٪</strong><span>پوشش فروشگاه</span></div>
+    <div class="hero-stat"><strong>+۲۵٪</strong><span>رشد فروش</span></div>
+    <div class="hero-stat"><strong>۳.۲ ماه</strong><span>بازگشت سرمایه</span></div>
+  </div>
+</div>
+
+<div class="maniacs-chapter">
+  <div class="maniacs-chapter-head">
+    <span class="chapter-num">۰۱</span>
+    <div><h2>چرا سیستم فعلی می‌شکند؟</h2><p>نه به‌خاطر ضعف مدیر — به‌خاطر ضعف طراحی</p></div>
+  </div>
+  <div class="maniacs-problems">
+    <div class="problem-card"><div class="problem-emoji">💸</div><h3>هزینه بالا، بهره‌وری پایین</h3><p>۳ ویزیتور برای ۶۰ فروشگاه — هر ویزیت ۳۰ دقیقه که فقط ۵ دقیقه واقعاً فروش است. ۲۵ دقیقه بقیه، لجستیک.</p></div>
+    <div class="problem-card"><div class="problem-emoji">🎯</div><h3>فشار به‌جای سیستم</h3><p>ویزیتور مجبور است فقط بفروشد — چون حقوقش به فروش است. نتیجه: فروشگاه تحت فشار، مرجوعی، ضعف رابطه.</p></div>
+    <div class="problem-card"><div class="problem-emoji">📦</div><h3>قفسه رها</h3><p>هفته‌ای یک‌بار سرکشی، چیدمان به‌هم می‌ریزد. محصول به گوشه می‌رود. رقیب جای آن را می‌گیرد.</p></div>
+    <div class="problem-card"><div class="problem-emoji">🔄</div><h3>چرخه استخدام و استعفا</h3><p>۶۰-۸۰٪ ویزیتورهای تازه‌وارد در ۳ ماه اول بیرون می‌روند. هزینه جایگزینی: ۳ تا ۵ برابر حقوق ماهانه.</p></div>
+    <div class="problem-card"><div class="problem-emoji">💔</div><h3>رابطه سرد</h3><p>فروشگاه ما را «فروشنده» می‌بیند، نه «شریک». با کوچک‌ترین تخفیف رقیب، جابه‌جا می‌شود.</p></div>
+  </div>
+</div>
+
+<div class="maniacs-chapter maniacs-chapter-dark">
+  <div class="maniacs-chapter-head">
+    <span class="chapter-num">۰۲</span>
+    <div><h2>فلسفه ما</h2><p>چهار تقابلی که همه چیز را تغییر می‌دهد</p></div>
+  </div>
+  <div class="maniacs-quote-hero">
+    <div class="quote-marks">«</div>
+    <p>مدیران قوی تیمی می‌سازند که درونش <strong>دیوانگان فروش</strong> باشند — آدم‌هایی که خودشان می‌خواهند بفروشند، نه آدم‌هایی که مجبورشان می‌کنیم.</p>
+  </div>
+  <div class="maniacs-compare-grid">
+    <div class="compare-pair">
+      <div class="cmp-bad"><span class="cmp-label">مدیر سنتی</span><span class="cmp-text">فشار می‌آورد</span></div>
+      <div class="cmp-arrow">←</div>
+      <div class="cmp-good"><span class="cmp-label">مدیر حرفه‌ای</span><span class="cmp-text">سیستم را روان می‌کند</span></div>
+    </div>
+    <div class="compare-pair">
+      <div class="cmp-bad"><span class="cmp-label">مدیر پایبند</span><span class="cmp-text">در سیستم قدیمی می‌ماند</span></div>
+      <div class="cmp-arrow">←</div>
+      <div class="cmp-good"><span class="cmp-label">مدیر پیشرو</span><span class="cmp-text">سیستم جدید ارائه می‌دهد</span></div>
+    </div>
+    <div class="compare-pair">
+      <div class="cmp-bad"><span class="cmp-label">مدیر معمولی</span><span class="cmp-text">منتظر معجزه تیم است</span></div>
+      <div class="cmp-arrow">←</div>
+      <div class="cmp-good"><span class="cmp-label">مدیر قوی</span><span class="cmp-text">حاضر است و مشکل را حل می‌کند</span></div>
+    </div>
+    <div class="compare-pair">
+      <div class="cmp-bad"><span class="cmp-label">فرهنگ تخفیف</span><span class="cmp-text">معامله — بعد از ۵٪ عادی می‌شود</span></div>
+      <div class="cmp-arrow">←</div>
+      <div class="cmp-good"><span class="cmp-label">فرهنگ هدیه</span><span class="cmp-text">رابطه — حتی بعد از قطع شدن می‌ماند</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="maniacs-chapter">
+  <div class="maniacs-chapter-head">
+    <span class="chapter-num">۰۳</span>
+    <div><h2>معماری: یک سیستم، سه لایه</h2><p>هر لایه، روش خودش — نه روش یکسان برای همه</p></div>
+  </div>
+  <div class="maniacs-tier-visual">
+    <div class="tier-visual tier-a">
+      <div class="tier-visual-emoji">👔</div>
+      <div class="tier-visual-content">
+        <h3>دسته الف + زنجیره‌ای</h3>
+        <div class="tier-visual-meta">۱۸ فروشگاه · ۸۰٪ درآمد</div>
+        <div class="tier-visual-method">ویزیتور ارشد · هفتگی · عمیق · زمان کافی</div>
+      </div>
+      <div class="tier-visual-indicator">💎</div>
+    </div>
+    <div class="tier-visual tier-b">
+      <div class="tier-visual-emoji">👨‍💼</div>
+      <div class="tier-visual-content">
+        <h3>دسته ب (میانی)</h3>
+        <div class="tier-visual-meta">۲۲ فروشگاه · ۱۵٪ درآمد</div>
+        <div class="tier-visual-method">ویزیتور · دو هفته‌ای · دوره‌ای</div>
+      </div>
+      <div class="tier-visual-indicator">📊</div>
+    </div>
+    <div class="tier-visual tier-c">
+      <div class="tier-visual-emoji">👩‍💼</div>
+      <div class="tier-visual-content">
+        <h3>دسته ج (خرد)</h3>
+        <div class="tier-visual-meta">۴۰ فروشگاه · ۵٪ درآمد</div>
+        <div class="tier-visual-method">اپراتور خانم · واتساپ · ویزیت فقط در مشکل</div>
+      </div>
+      <div class="tier-visual-indicator">💬</div>
+    </div>
+  </div>
+</div>
+
+<div class="maniacs-chapter">
+  <div class="maniacs-chapter-head">
+    <span class="chapter-num">۰۴</span>
+    <div><h2>۱۵ ایده، ۵ ستون</h2><p>هر ستون، بخشی از یک ساختمان واحد</p></div>
+  </div>
+
+<div class="maniacs-pillar">
+  <div class="pillar-head"><div class="pillar-icon" style="background:#fef3c7;color:#92400e">💰</div><div><h3>ستون اقتصاد</h3><p>هزینه کمتر، سرمایه بیشتر</p></div></div>
+  <div class="pillar-items">
+    <div class="pillar-item"><span class="pillar-num">۸</span><div><strong>انتقال هزینه از سفارش‌گیری به خروجی کالا</strong><p>ستون فقرات همه ایده‌ها. هزینه‌ای که صرف گشت حضوری می‌شد، به پک، هدیه و قفسه تبدیل می‌شود.</p></div></div>
+    <div class="pillar-item"><span class="pillar-num">۱</span><div><strong>پک مصرفی فروشگاه‌دار — تخفیف کالایی پله‌ای</strong><p>فروشگاه‌دار خودش مصرف‌کننده می‌شود — اعتماد از تجربه می‌آید، نه از تخفیف.</p></div></div>
+    <div class="pillar-item"><span class="pillar-num">۶</span><div><strong>هدیه چهارلایه — بهانه آشنایی، نه معامله</strong><p>فروشگاه، مالک، پرسنل، مشتری آینده. هر لایه یک حس متفاوت می‌سازد.</p></div></div>
+  </div>
+</div>
+
+<div class="maniacs-pillar">
+  <div class="pillar-head"><div class="pillar-icon" style="background:#dbeafe;color:#1e40af">💬</div><div><h3>ستون ارتباط</h3><p>اپراتور، ربات، بازخورد</p></div></div>
+  <div class="pillar-items">
+    <div class="pillar-item"><span class="pillar-num">۲</span><div><strong>اپراتور خانم برای دسته خرد</strong><p>یک نفر، ۴۰ فروشگاه — با تلفن، واتساپ، و ویزیت فقط در شرایط ضروری.</p></div></div>
+    <div class="pillar-item"><span class="pillar-num">۴</span><div><strong>ربات Mini App — دکمه سفارش + شمارنده پله</strong><p>سفارش در همان چت، با شمارنده لحظه‌ای «چقدر تا پله بعدی».</p></div></div>
+    <div class="pillar-item"><span class="pillar-num">۵</span><div><strong>دکمه «حرفی داری؟» — ارسال مخفی به مدیر</strong><p>فروشگاه فکر می‌کند فقط اپراتور می‌بیند — راحت حرف می‌زند؛ مدیر همه را می‌بیند.</p></div></div>
+  </div>
+</div>
+
+<div class="maniacs-pillar">
+  <div class="pillar-head"><div class="pillar-icon" style="background:#fce7f3;color:#9d174d">🎁</div><div><h3>ستون انگیزش</h3><p>برای ویزیتور، پرسنل، فروشگاه</p></div></div>
+  <div class="pillar-items">
+    <div class="pillar-item"><span class="pillar-num">۱۲</span><div><strong>حقوق سه‌اولویت — پوشش، قفسه، فروش</strong><p>فروش، اولویت سوم است. ویزیتور به‌جای فشار به فروشگاه، به‌جای پوشش و رابطه می‌رود.</p></div></div>
+    <div class="pillar-item"><span class="pillar-num">۱۵</span><div><strong>برنامه‌های انگیزشی پرسنل و خانواده</strong><p>ماساژ، استخر، کنسرت، تولد — با خانواده. همسر ویزیتور، شریک تصمیم اوست.</p></div></div>
+    <div class="pillar-item"><span class="pillar-num">۷</span><div><strong>هدیه غیرمشروط به مشتریان آینده</strong><p>قبل از اولین ریال خرید. جسورانه‌ترین حرکت — پیام «به تو ایمان دارم، حتی وقتی هنوز مشتری من نیستی».</p></div></div>
+  </div>
+</div>
+
+<div class="maniacs-pillar">
+  <div class="pillar-head"><div class="pillar-icon" style="background:#ccfbf1;color:#0f766e">🚚</div><div><h3>ستون عملیات</h3><p>راننده = مرچندایزر، ویزیتور = فروش</p></div></div>
+  <div class="pillar-items">
+    <div class="pillar-item"><span class="pillar-num">۹</span><div><strong>مامور پخش = مرچندایزر میدانی</strong><p>هر تحویل: عکس قفسه + چیدمان + گزارش. قفسه هرگز رها نمی‌شود.</p></div></div>
+    <div class="pillar-item"><span class="pillar-num">۱۰</span><div><strong>تفکیک کامل فروش از مالی</strong><p>ویزیتور فقط می‌فروشد — پول، تحویل، معوقات، همه با راننده. فشار اقتصادی از دوش ویزیتور برداشته می‌شود.</p></div></div>
+    <div class="pillar-item"><span class="pillar-num">۱۳</span><div><strong>فروشنده بدون کاتالوگ</strong><p>فقط موبایل + نمونه + یک محصول. تمرکز بر عمق، نه کاتالوگ ۵۰ صفحه‌ای که مشتری را گیج می‌کند.</p></div></div>
+  </div>
+</div>
+
+<div class="maniacs-pillar">
+  <div class="pillar-head"><div class="pillar-icon" style="background:#ede9fe;color:#5b21b6">🌱</div><div><h3>ستون پرورش</h3><p>ساختن دیوانه فروش، نه استخدام آن</p></div></div>
+  <div class="pillar-items">
+    <div class="pillar-item"><span class="pillar-num">۱۴</span><div><strong>دوره مصونیت ۲ ماهه تازه‌وارد</strong><p>از پوشش ارزیابی می‌شود، نه از ریال. اهداف غیرقابل دسترس ممنوع.</p></div></div>
+    <div class="pillar-item"><span class="pillar-num">۳</span><div><strong>تفکیک لایه‌ها در آموزش</strong><p>هر لایه مشتری، روش ارتباط خودش را دارد — نه روش یکسان.</p></div></div>
+    <div class="pillar-item"><span class="pillar-num">۱۱</span><div><strong>آزادی کامل ویزیتور</strong><p>ساعت کرکره، نه ساعت کارمندی. عصر اگر بخواهد — چون آن ساعت رقیب نیست، فقط اوست.</p></div></div>
+  </div>
+</div>
+
+</div>
+
+<div class="maniacs-chapter maniacs-chapter-dark">
+  <div class="maniacs-chapter-head">
+    <span class="chapter-num">۰۵</span>
+    <div><h2>اعداد و ارقام</h2><p>نه شعار — مقایسه دقیق با مدل فعلی</p></div>
+  </div>
+  <div class="maniacs-numbers-grid">
+    <div class="num-cell header">شاخص</div>
+    <div class="num-cell header">امروز</div>
+    <div class="num-cell header">پس از سیستم</div>
+    <div class="num-cell header">تغییر</div>
+
+    <div class="num-cell">نفرات فروش میدانی</div>
+    <div class="num-cell">۳ ویزیتور</div>
+    <div class="num-cell">۱ ویزیتور + ۱ اپراتور</div>
+    <div class="num-cell up">−۴۰٪ هزینه</div>
+
+    <div class="num-cell">فروشگاه تحت پوشش</div>
+    <div class="num-cell">۶۰</div>
+    <div class="num-cell">۸۰-۱۰۰</div>
+    <div class="num-cell up">+۳۷٪</div>
+
+    <div class="num-cell">ویزیت هفتگی</div>
+    <div class="num-cell">۱۴ ویزیت</div>
+    <div class="num-cell">۳۰ ویزیت</div>
+    <div class="num-cell up">+۱۱۴٪</div>
+
+    <div class="num-cell">تکمیل کامیون</div>
+    <div class="num-cell">۶۵٪</div>
+    <div class="num-cell">۹۵٪</div>
+    <div class="num-cell up">+۳۰٪</div>
+
+    <div class="num-cell">دوره بازدید</div>
+    <div class="num-cell">۱۴-۳۰ روز</div>
+    <div class="num-cell">۵-۷ روز</div>
+    <div class="num-cell up">−۶۰٪</div>
+
+    <div class="num-cell">مرجوعی</div>
+    <div class="num-cell">۲.۸٪</div>
+    <div class="num-cell">۱.۵٪</div>
+    <div class="num-cell up">−۴۶٪</div>
+
+    <div class="num-cell">نرخ ترک ویزیتور</div>
+    <div class="num-cell">۷۰٪ در سال</div>
+    <div class="num-cell">۲۵٪ در سال</div>
+    <div class="num-cell up">−۶۴٪</div>
+  </div>
+  <div class="maniacs-roi-card">
+    <div class="roi-left">
+      <div class="roi-emoji">💰</div>
+      <div>
+        <div class="roi-label">بازگشت سرمایه</div>
+        <div class="roi-title">۳.۲ ماه</div>
+      </div>
+    </div>
+    <div class="roi-right">
+      <p>سرمایه‌ای که در پک، هدیه، شلف و سیستم صرف می‌شود، در کمتر از چهار ماه از محل <strong>صرفه‌جویی ویزیتور</strong> جبران می‌شود. بعد از آن، هر ریال سود خالص است.</p>
+    </div>
+  </div>
+</div>
+
+<div class="maniacs-chapter">
+  <div class="maniacs-chapter-head">
+    <span class="chapter-num">۰۶</span>
+    <div><h2>دفاعیه — ۶ پرسش، ۶ پاسخ</h2><p>هر تردید، با منطق پاسخ می‌گیرد</p></div>
+  </div>
+  <div class="maniacs-qa">
+    <div class="qa-card">
+      <div class="qa-q">❓ اگر با حذف ۸۰٪ ویزیتورها فروش بریزد؟</div>
+      <div class="qa-a">سیستم سه فازی است. <strong>فاز ۱</strong> بدون حذف ویزیتور. <strong>فاز ۲</strong> فقط دسته ج. <strong>فاز ۳</strong> فقط اگر نتایج دو فاز قبل مثبت بود. اگر در هر مرحله نشانه‌ای از ریزش دیده شد، همان‌جا متوقف می‌شود.</div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-q">❓ اگر راننده از چیدمان و عکس امتناع کند؟</div>
+      <div class="qa-a">سه لایه انگیزش: حقوق گره‌خورده به KPI چیدمان، پاداش ماهانه «راننده برتر»، و قرارداد که چیدمان را «بخشی از وظیفه» تعریف می‌کند. <strong>راننده، این را به‌عنوان فرصت درآمد می‌بیند، نه بار اضافه.</strong></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-q">❓ اگر فروشگاه پک را بفروشد نه بخورد؟</div>
+      <div class="qa-a">بسته‌بندی شخصی با نام فروشگاه‌دار — <strong>غیرقابل فروش</strong>. بازرسی راننده در تحویل بعدی. اگر در قفسه بود، پاداش ماه بعد قطع می‌شود. نتیجه: پک همیشه مصرف می‌شود.</div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-q">❓ اگر رقیب همین سیستم را کپی کند؟</div>
+      <div class="qa-a">سه دلیل: <strong>اول</strong>، سرمایه اولیه برای ساخت سیستم ندارد — ۶ ماه زمان لازم است. <strong>دوم</strong>، اعتماد فروشگاه برای هدیه ندارد — اعتماد، یک‌شبه ساخته نمی‌شود. <strong>سوم</strong>، فرهنگ هدیه ندارد — رقیب در ذهنش هر ریال باید برگردد، در ذهن ما هر هدیه یک رابطه می‌سازد. <strong>سه، از دو، شکست می‌خورد.</strong></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-q">❓ اگر مدیر مالی بگوید چرا اول هزینه می‌کنیم؟</div>
+      <div class="qa-a">ترتیب برعکس، شکست می‌خورد. اگر اول ویزیتور کم کنیم و سیستم جایگزین آماده نباشد، فروش یک‌شبه ۴۰٪ می‌ریزد. اگر اول سیستم را بسازیم و بعد ویزیتور را کم کنیم، دو ماه هزینه موازی است — <strong>این دو ماه، دوره سرمایه‌گذاری است، نه دوره ضرر</strong>. بازگشت: ۳.۲ ماه.</div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-q">❓ اگر پس از ۶ ماه فروش رشد نکند؟</div>
+      <div class="qa-a">سه شاخص سنجش: (۱) درصد سفارش خودکار، (۲) درصد فروشگاه‌هایی که پله رد می‌کنند، (۳) رشد گروه آزمایشی در مقایسه با گروه کنترل. اگر این سه پایین بود — مدل به‌سرعت متوقف و اصلاح می‌شود. <strong>تعهد ما نتیجه است، نه اصرار بر سیستم.</strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="maniacs-chapter">
+  <div class="maniacs-chapter-head">
+    <span class="chapter-num">۰۷</span>
+    <div><h2>نقشه راه ۹۰ روز</h2><p>سه فاز، سه سنجش، سه تصمیم</p></div>
+  </div>
+  <div class="maniacs-timeline">
+    <div class="tl-item tl-phase-1">
+      <div class="tl-marker">۱</div>
+      <div class="tl-body">
+        <div class="tl-head"><h3>هفته ۱-۴ — آماده‌سازی</h3><span class="tl-badge" style="background:#fef3c7;color:#92400e">سرمایه‌گذاری خالص</span></div>
+        <p>اپراتور خانم استخدام می‌شود. ربات Mini App راه می‌افتد. هیچ ویزیتوری حذف نمی‌شود. هدف: زیرساخت آماده.</p>
+      </div>
+    </div>
+    <div class="tl-item tl-phase-2">
+      <div class="tl-marker">۲</div>
+      <div class="tl-body">
+        <div class="tl-head"><h3>هفته ۵-۸ — آزمایش کنترل‌شده</h3><span class="tl-badge" style="background:#dbeafe;color:#1e40af">نخستین برد</span></div>
+        <p>۱۵ فروشگاه دسته ج به اپراتور سپرده می‌شود. ۱ ویزیتور آزاد می‌شود. پک پله ۱ برای ۱۵ فروشگاه الف شروع می‌شود. <strong>گروه کنترل انتخاب می‌شود.</strong></p>
+      </div>
+    </div>
+    <div class="tl-item tl-phase-3">
+      <div class="tl-marker">۳</div>
+      <div class="tl-body">
+        <div class="tl-head"><h3>هفته ۹-۱۲ — سنجش و گسترش</h3><span class="tl-badge" style="background:#dcfce7;color:#166534">تصمیم بر اساس داده</span></div>
+        <p>مقایسه گروه آزمایشی و کنترل. اگر موفق → گسترش. اگر ناموفق → اصلاح قبل از بحران. <strong>هیچ تصمیم بزرگی بدون داده گرفته نمی‌شود.</strong></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="maniacs-closing">
+  <div class="closing-quote">
+    <div class="closing-marks">«</div>
+    <p>من نیامده‌ام تیم فروش را فشار بدهم.<br><strong>آمده‌ام تیمی بسازم که درونش دیوانه‌های فروش باشند</strong> — آدم‌هایی که خودشان می‌خواهند بفروشند، نه آدم‌هایی که من مجبورشان کنم.<br>و من کنارشان خواهم بود — نه بالای سرشان.</p>
+  </div>
+  <div class="closing-actions">
+    <div class="closing-action">
+      <div class="closing-action-num">۱</div>
+      <div><strong>تصویب فاز ۱</strong><p>۳ ماه، ۱۵ فروشگاه آزمایشی، صفر حذف بزرگ</p></div>
+    </div>
+    <div class="closing-action">
+      <div class="closing-action-num">۲</div>
+      <div><strong>سرمایه اولیه</strong><p>۱۵۰ میلیون تومان — بازگشت ۳.۲ ماهه</p></div>
+    </div>
+    <div class="closing-action">
+      <div class="closing-action-num">۳</div>
+      <div><strong>جلسه سنجش</strong><p>پایان ماه سوم — تصمیم گسترش با داده واقعی</p></div>
+    </div>
+  </div>
+  <div class="closing-signature">تنها سؤالی که می‌ماند: <strong>شما، مدیر کدام نوع هستید؟</strong></div>
+</div>
+
 </section>
 
 </main>
@@ -488,6 +786,20 @@
 <button class="btn" id="crmDeleteBtn" style="background:#fee2e2;color:#991b1b">حذف</button>
 </div>
 </div>
+</div>
+
+<div class="maniacs-modal" id="maniacsModal">
+  <div class="maniacs-modal-box">
+    <div class="maniacs-modal-icon">🔒</div>
+    <h2>دسترسی محدود</h2>
+    <p class="maniacs-modal-sub">این صفحه فقط برای مدیران سطح ارشد است<br>برای ورود، رمز را وارد کنید</p>
+    <input type="password" id="maniacsPassword" placeholder="رمز" maxlength="20" autocomplete="off">
+    <div class="maniacs-error" id="maniacsError">رمز اشتباه است</div>
+    <div class="maniacs-modal-actions">
+      <button class="btn maniacs-cancel" id="maniacsCancel">انصراف</button>
+      <button class="btn maniacs-unlock" id="maniacsUnlock">ورود</button>
+    </div>
+  </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
