@@ -5,6 +5,8 @@ if(typeof Chart==='undefined'){throw new Error('کتابخانه نمودار ل
 
 var Q=document.querySelectorAll('.tab-btn'),P=document.querySelectorAll('.tab-panel');
 var SI=0,AI=0,FI=0,WI=0,KI=0;
+var MANIACS_PASS='1';
+var MANIACS_UNLOCKED=false;
 
 function goTab(name){
 Q.forEach(function(x){x.classList.toggle('active',x.dataset.tab===name)});
@@ -16,8 +18,48 @@ if(name==='warehouse'&&!WI){WI=1;setTimeout(iW,50)}
 if(name==='kpi'){setTimeout(iK,50)}
 }
 
-Q.forEach(function(b){b.addEventListener('click',function(){goTab(b.dataset.tab)})});
+function openManiacsModal(){
+var m=document.getElementById('maniacsModal');
+var i=document.getElementById('maniacsPassword');
+var e=document.getElementById('maniacsError');
+if(!m)return;
+m.classList.add('open');
+if(e)e.classList.remove('show');
+if(i){i.value='';setTimeout(function(){i.focus()},60)}
+}
+function closeManiacsModal(){
+var m=document.getElementById('maniacsModal');
+if(m)m.classList.remove('open');
+}
+function tryManiacsUnlock(){
+var i=document.getElementById('maniacsPassword');
+var e=document.getElementById('maniacsError');
+var v=i?i.value.trim():'';
+if(v===MANIACS_PASS){
+MANIACS_UNLOCKED=true;
+closeManiacsModal();
+goTab('maniacs');
+}else{
+if(e)e.classList.add('show');
+if(i){i.value='';i.focus()}
+}
+}
+
+Q.forEach(function(b){b.addEventListener('click',function(){
+var t=b.dataset.tab;
+if(t==='maniacs'&&!MANIACS_UNLOCKED){openManiacsModal();return}
+goTab(t);
+})});
 document.querySelectorAll('[data-nav]').forEach(function(el){el.addEventListener('click',function(){goTab(el.dataset.nav)})});
+
+var mUnlock=document.getElementById('maniacsUnlock');
+if(mUnlock)mUnlock.addEventListener('click',tryManiacsUnlock);
+var mCancel=document.getElementById('maniacsCancel');
+if(mCancel)mCancel.addEventListener('click',closeManiacsModal);
+var mModal=document.getElementById('maniacsModal');
+if(mModal)mModal.addEventListener('click',function(e){if(e.target===mModal)closeManiacsModal()});
+var mInput=document.getElementById('maniacsPassword');
+if(mInput)mInput.addEventListener('keydown',function(e){if(e.key==='Enter')tryManiacsUnlock()});
 
 var printBtn=document.getElementById('execPrintBtn');
 if(printBtn){printBtn.addEventListener('click',function(){goTab('executive');setTimeout(function(){window.print()},150)})}
@@ -298,14 +340,14 @@ var CKEY='ajil_crm_v2';
 var LKEY='ajil_loss_v1';
 var CITIES=['ساری','بابل','آمل','قائم‌شهر','چالوس','نوشهر','رامسر','تنکابن','بابلسر','جویبار','بهشهر','نکا','لاریجان','کلاردشت'];
 var CSEED=[
-{id:1,name:'فروشگاه آجیل یاس',type:'خشکبارفروشی',city:'ساری',phone:'09121111111',owner:'علی رضایی',status:'فعال',potential:80,creditLimit:500000000,debt:120000000,monthlyAvg:12000000000,lastOrderDays:5,avgInterval:10,nextAction:'پیگیری سفارش نوروز',nextDate:'۱۴۰۳/۱۲/۲۵',notes:'خوش‌حساب',history:[{date:'۱۴۰۳/۱۲/۲۰',type:'سفارش',note:'سفارش ۵ میلیارد ریال'},{date:'۱۴۰۳/۱۲/۱۸',type:'تماس',note:'پیگیری سفارش عید'}]},
-{id:2,name:'سوپرمارکت البرز',type:'سوپرمارکت',city:'بابل',phone:'09352222222',owner:'حسین موسوی',status:'در مذاکره',potential:60,creditLimit:200000000,debt:0,monthlyAvg:3000000000,lastOrderDays:22,avgInterval:12,nextAction:'ارسال پیش‌فاکتور',nextDate:'۱۴۰۳/۱۲/۲۸',notes:'بسته کوچک',history:[{date:'۱۴۰۳/۱۲/۱۵',type:'تماس',note:'علاقه به بسته نوروزی'}]},
-{id:3,name:'عمده‌فروش بازار آمل',type:'عمده‌فروش',city:'آمل',phone:'01213333333',owner:'محمد کریمی',status:'بدهکار',potential:90,creditLimit:800000000,debt:750000000,monthlyAvg:15000000000,lastOrderDays:18,avgInterval:10,nextAction:'وصول چک',nextDate:'۱۴۰۳/۱۲/۲۲',notes:'کنترل اعتبار',history:[{date:'۱۴۰۳/۱۲/۲۰',type:'یادداشت',note:'چک ۵۰۰ میلیون با تاریخ ۲۲'}]},
+{id:1,name:'فروشگاه آجیل یاس',type:'خشکبارفروشی',city:'ساری',phone:'09121111111',owner:'علی رضایی',status:'فعال',potential:80,creditLimit:500000000,debt:120000000,monthlyAvg:12000000000,lastOrderDays:5,avgInterval:10,nextAction:'پیگیری سفارش نوروز',nextDate:'۱۴۰۳/۱۲/۲۵',notes:'خوشحساب',history:[{date:'۱۴۰۳/۱۲/۲۰',type:'سفارش',note:'سفارش ۵ میلیارد ریال'},{date:'۱۴۰۳/۱۲/۱۸',type:'تماس',note:'پیگیری سفارش عید'}]},
+{id:2,name:'سوپرمارکت البرز',type:'سوپرمارکت',city:'بابل',phone:'09352222222',owner:'حسین موسوی',status:'در مذاکره',potential:60,creditLimit:200000000,debt:0,monthlyAvg:3000000000,lastOrderDays:22,avgInterval:12,nextAction:'ارسال پیشفاکتور',nextDate:'۱۴۰۳/۱۲/۲۸',notes:'بسته کوچک',history:[{date:'۱۴۰۳/۱۲/۱۵',type:'تماس',note:'علاقه به بسته نوروزی'}]},
+{id:3,name:'عمدهفروش بازار آمل',type:'عمدهفروش',city:'آمل',phone:'01213333333',owner:'محمد کریمی',status:'بدهکار',potential:90,creditLimit:800000000,debt:750000000,monthlyAvg:15000000000,lastOrderDays:18,avgInterval:10,nextAction:'وصول چک',nextDate:'۱۴۰۳/۱۲/۲۲',notes:'کنترل اعتبار',history:[{date:'۱۴۰۳/۱۲/۲۰',type:'یادداشت',note:'چک ۵۰۰ میلیون با تاریخ ۲۲'}]},
 {id:4,name:'کافه رستوران ساحل',type:'رستوران/کافه',city:'چالوس',phone:'09194444444',owner:'امیر حسینی',status:'فعال',potential:55,creditLimit:150000000,debt:0,monthlyAvg:2000000000,lastOrderDays:5,avgInterval:7,nextAction:'بسته تابستانه',nextDate:'۱۴۰۳/۱۲/۳۰',notes:'تیر-شهریور',history:[]},
-{id:5,name:'هایپر شهر',type:'هایپر',city:'قائم‌شهر',phone:'01235555555',owner:'رضا احمدی',status:'جدید',potential:70,creditLimit:100000000,debt:0,monthlyAvg:0,lastOrderDays:0,avgInterval:0,nextAction:'جلسه معرفی',nextDate:'۱۴۰۳/۱۲/۲۵',notes:'پتانسیل بالا',history:[]},
+{id:5,name:'هایپر شهر',type:'هایپر',city:'قائمشهر',phone:'01235555555',owner:'رضا احمدی',status:'جدید',potential:70,creditLimit:100000000,debt:0,monthlyAvg:0,lastOrderDays:0,avgInterval:0,nextAction:'جلسه معرفی',nextDate:'۱۴۰۳/۱۲/۲۵',notes:'پتانسیل بالا',history:[]},
 {id:6,name:'سوپرمارکت کاسپین',type:'سوپرمارکت',city:'بابلسر',phone:'09366666666',owner:'حسین موسوی',status:'فعال',potential:65,creditLimit:200000000,debt:50000000,monthlyAvg:4500000000,lastOrderDays:6,avgInterval:9,nextAction:'کمپین نوروز',nextDate:'۱۴۰۴/۰۱/۰۵',notes:'خرید منظم',history:[]},
 {id:7,name:'خشکبار و سوغات رامسر',type:'خشکبارفروشی',city:'رامسر',phone:'09117777777',owner:'سعید نوری',status:'فعال',potential:85,creditLimit:400000000,debt:0,monthlyAvg:8000000000,lastOrderDays:8,avgInterval:10,nextAction:'بسته سوغات',nextDate:'۱۴۰۴/۰۱/۰۳',notes:'فصلی قوی',history:[]},
-{id:8,name:'بازار روز تنکابن',type:'عمده‌فروش',city:'تنکابن',phone:'09148888888',owner:'سعید نوری',status:'در مذاکره',potential:55,creditLimit:100000000,debt:0,monthlyAvg:1000000000,lastOrderDays:25,avgInterval:14,nextAction:'ارسال نمونه',nextDate:'۱۴۰۳/۱۲/۲۶',notes:'بازار عمده',history:[]},
+{id:8,name:'بازار روز تنکابن',type:'عمدهفروش',city:'تنکابن',phone:'09148888888',owner:'سعید نوری',status:'در مذاکره',potential:55,creditLimit:100000000,debt:0,monthlyAvg:1000000000,lastOrderDays:25,avgInterval:14,nextAction:'ارسال نمونه',nextDate:'۱۴۰۳/۱۲/۲۶',notes:'بازار عمده',history:[]},
 {id:9,name:'میوه خشک ساری',type:'خشکبارفروشی',city:'ساری',phone:'09129999999',owner:'علی رضایی',status:'فعال',potential:70,creditLimit:300000000,debt:0,monthlyAvg:6000000000,lastOrderDays:3,avgInterval:10,nextAction:'پیگیری',nextDate:'۱۴۰۴/۰۱/۰۲',notes:'',history:[]},
 {id:10,name:'رستوران دریا',type:'رستوران/کافه',city:'نوشهر',phone:'09191234567',owner:'امیر حسینی',status:'جدید',potential:45,creditLimit:0,debt:0,monthlyAvg:0,lastOrderDays:0,avgInterval:0,nextAction:'تماس اول',nextDate:'۱۴۰۳/۱۲/۲۷',notes:'',history:[]},
 {id:11,name:'هایپر خزر',type:'هایپر',city:'بابلسر',phone:'01142345678',owner:'حسین موسوی',status:'غیرفعال',potential:30,creditLimit:100000000,debt:0,monthlyAvg:0,lastOrderDays:90,avgInterval:15,nextAction:'بررسی مجدد',nextDate:'',notes:'از دست رفته',history:[]}
@@ -317,11 +359,11 @@ function cSave(){try{localStorage.setItem(CKEY,JSON.stringify(CU))}catch(e){}}
 var LOSS_SEED=[
 {id:1001,customerId:2,reason:'قیمت بالا',notes:'مشتری معتقد بود قیمت پسته از رقیب ۱۵٪ بالاتر است',by:'حسین موسوی',date:'۱۴۰۳/۱۲/۱۵',lostValue:1500000000},
 {id:1002,customerId:3,reason:'مشکل پرداخت',notes:'به دلیل چک برگشتی قبلی، سفارش جدید را رد کرد',by:'محمد کریمی',date:'۱۴۰۳/۱۲/۱۸',lostValue:5000000000},
-{id:1003,customerId:5,reason:'رقیب قوی‌تر',notes:'رقیب با تخفیف ویژه و اعتبار ۳۰ روزه وارد شده',by:'رضا احمدی',date:'۱۴۰۳/۱۲/۲۰',lostValue:800000000},
+{id:1003,customerId:5,reason:'رقیب قویتر',notes:'رقیب با تخفیف ویژه و اعتبار ۳۰ روزه وارد شده',by:'رضا احمدی',date:'۱۴۰۳/۱۲/۲۰',lostValue:800000000},
 {id:1004,customerId:8,reason:'تحویل دیر',notes:'دو بار سفارش با تأخیر ۳ روزه رسید',by:'سعید نوری',date:'۱۴۰۳/۱۲/۲۲',lostValue:1200000000},
-{id:1005,customerId:10,reason:'عدم پیگیری',notes:'هیچ‌کس بعد از تماس اول پیگیری نکرد',by:'امیر حسینی',date:'۱۴۰۳/۱۲/۲۳',lostValue:600000000},
+{id:1005,customerId:10,reason:'عدم پیگیری',notes:'هیچکس بعد از تماس اول پیگیری نکرد',by:'امیر حسینی',date:'۱۴۰۳/۱۲/۲۳',lostValue:600000000},
 {id:1006,customerId:11,reason:'کیفیت پایین',notes:'شکایت از رطوبت و بوی نامطبوع گردو',by:'حسین موسوی',date:'۱۴۰۳/۱۲/۱۰',lostValue:2000000000},
-{id:1007,customerId:2,reason:'تنوع کم',notes:'بسته‌بندی‌های کوچک و تک‌نفره نداشتیم',by:'حسین موسوی',date:'۱۴۰۳/۱۲/۲۴',lostValue:900000000}
+{id:1007,customerId:2,reason:'تنوع کم',notes:'بستهبندیهای کوچک و تکنفره نداشتیم',by:'حسین موسوی',date:'۱۴۰۳/۱۲/۲۴',lostValue:900000000}
 ];
 var LR;
 try{LR=JSON.parse(localStorage.getItem(LKEY))||LOSS_SEED}catch(e){LR=LOSS_SEED}
@@ -408,7 +450,7 @@ var timeline=h.length?h.map(function(x){return '<div class="crm-timeline-item"><
 document.getElementById('crmDrawerBody').innerHTML=
 '<div class="crm-section"><div class="crm-section-title">اطلاعات اصلی</div><div class="crm-form-grid">'+
 '<div><label>نام</label><input id="f_name" value="'+esc(d?d.name:'')+'"></div>'+
-'<div><label>نوع</label><select id="f_type"><option>خشکبارفروشی</option><option>سوپرمارکت</option><option>هایپر</option><option>عمده‌فروش</option><option>رستوران/کافه</option><option>آنلاین</option></select></div>'+
+'<div><label>نوع</label><select id="f_type"><option>خشکبارفروشی</option><option>سوپرمارکت</option><option>هایپر</option><option>عمدهفروش</option><option>رستوران/کافه</option><option>آنلاین</option></select></div>'+
 '<div><label>شهر</label><select id="f_city">'+CITIES.map(function(ct){return '<option'+(d&&d.city===ct?' selected':'')+'>'+ct+'</option>'}).join('')+'</select></div>'+
 '<div><label>تلفن</label><input id="f_phone" value="'+esc(d?d.phone:'')+'"></div>'+
 '<div><label>ویزیتور مالک</label><input id="f_owner" value="'+esc(d?d.owner:'')+'" placeholder="مثلاً علی رضایی"></div>'+
@@ -586,14 +628,11 @@ refreshLossForms();
 cRenderAll();
 renderLossAll();
 
-/* Fallback: force KPI render after page load in case click didn't trigger */
 setTimeout(function(){
 try{
 var d=document.getElementById('kpiCategories');
 if(!d)return;
-if(d.innerHTML.replace(/\s/g,'').length<50){
-iK();
-}
+if(d.innerHTML.replace(/\s/g,'').length<50){iK();}
 }catch(e){console.warn('kpi-fallback',e)}
 },600);
 
